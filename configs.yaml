@@ -1,0 +1,67 @@
+folders:
+  data: 'data'
+  figures: 'figures'
+  logs: 'logs'
+  models: 'models'
+  notebooks: 'notebooks'
+  optimisations: 'optimisations'
+  others: 'others'
+  results: 'results'
+
+general:
+  seed: 123
+  feature_threshold: 5        # minimum number of features before we use an autoencoder
+  n_background_samples: 500   # just a placeholder if we do not give any background samples to the ESS method
+
+# default configs for ae building
+ae:
+  hyperparams:
+    hidden_layers: [64, 16, 8]
+    latent_dim: 4
+    activation: 'leaky_relu'
+    dropout_rate: 0.0
+    l1_reg: 0.0001
+    l2_reg: 0.0001
+    lr: 0.0001
+  fitting:
+    epochs: 500
+    batch_size: 32
+    validation_split: 0.2
+    shuffle: True
+    patience: 50
+    callbacks: 
+      early_stopping:
+        monitor: 'val_loss'
+        patience: 50
+        mode: 'min'
+        restore_best_weights: True
+  opt:
+    epochs: 20
+    patience: 5
+    n_trials: 250
+    opt_patience: 35
+
+baseline_models:
+  opt:
+    n_trials: 250
+    patience: 20
+
+decode:
+  base_hyperparams:
+    max_depth: 20
+    imp_threshold: 0.00001
+    n_steps: 'auto'
+    adaptive: True
+    min_samples_split: 2
+    min_impurity_decrease: 0.00001
+    class_weights: None
+    criterium: 'soft_log_loss'
+  opt:
+    n_trials: 250
+    patience: 20
+
+latent_space_synth_ds_sizes:
+  2: 5000
+  3: 25000
+  4: 50000
+  5: 50000
