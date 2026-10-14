@@ -1,0 +1,128 @@
+{
+    "logreg": {
+        "average_rank": {
+            "prelim": 3.4732142857142856,
+            "dt": 3.732142857142857,
+            "trepan": 3.767857142857143,
+            "alpa": 4.0625,
+            "decode_optimised": 4.071428571428571,
+            "bat": 4.276785714285714,
+            "decode": 4.616071428571429
+        },
+        "winners_count": {
+            "dt": 16,
+            "trepan": 18,
+            "alpa": 14,
+            "bat": 10,
+            "prelim": 17,
+            "decode": 13,
+            "decode_optimised": 16
+        },
+        "retained_datasets": 56
+    },
+    "gaussian": {
+        "average_rank": {
+            "prelim": 3.343137254901961,
+            "dt": 3.450980392156863,
+            "alpa": 3.7058823529411766,
+            "trepan": 3.8627450980392157,
+            "bat": 3.9215686274509802,
+            "decode_optimised": 4.705882352941177,
+            "decode": 5.009803921568627
+        },
+        "winners_count": {
+            "dt": 12,
+            "trepan": 14,
+            "alpa": 13,
+            "bat": 16,
+            "prelim": 17,
+            "decode": 7,
+            "decode_optimised": 10
+        },
+        "retained_datasets": 51
+    },
+    "rf": {
+        "average_rank": {
+            "prelim": 3.0306122448979593,
+            "dt": 3.2653061224489797,
+            "alpa": 3.8469387755102042,
+            "bat": 4.255102040816326,
+            "decode_optimised": 4.3979591836734695,
+            "trepan": 4.510204081632653,
+            "decode": 4.6938775510204085
+        },
+        "winners_count": {
+            "dt": 22,
+            "trepan": 10,
+            "alpa": 16,
+            "bat": 12,
+            "prelim": 22,
+            "decode": 9,
+            "decode_optimised": 12
+        },
+        "retained_datasets": 49
+    },
+    "svm": {
+        "average_rank": {
+            "prelim": 3.3,
+            "dt": 3.3833333333333333,
+            "alpa": 3.7,
+            "trepan": 4.1,
+            "bat": 4.233333333333333,
+            "decode": 4.533333333333333,
+            "decode_optimised": 4.75
+        },
+        "winners_count": {
+            "dt": 11,
+            "trepan": 7,
+            "alpa": 9,
+            "bat": 9,
+            "prelim": 11,
+            "decode": 6,
+            "decode_optimised": 6
+        },
+        "retained_datasets": 30
+    },
+    "knn": {
+        "average_rank": {
+            "dt": 3.160377358490566,
+            "prelim": 3.4150943396226414,
+            "alpa": 3.452830188679245,
+            "trepan": 4.349056603773585,
+            "bat": 4.349056603773585,
+            "decode_optimised": 4.537735849056604,
+            "decode": 4.735849056603773
+        },
+        "winners_count": {
+            "dt": 15,
+            "trepan": 9,
+            "alpa": 17,
+            "bat": 9,
+            "prelim": 17,
+            "decode": 9,
+            "decode_optimised": 7
+        },
+        "retained_datasets": 53
+    },
+    "mlp": {
+        "average_rank": {
+            "alpa": 3.207547169811321,
+            "prelim": 3.2264150943396226,
+            "dt": 3.650943396226415,
+            "trepan": 4.216981132075472,
+            "bat": 4.39622641509434,
+            "decode_optimised": 4.490566037735849,
+            "decode": 4.811320754716981
+        },
+        "winners_count": {
+            "dt": 15,
+            "trepan": 10,
+            "alpa": 21,
+            "bat": 9,
+            "prelim": 19,
+            "decode": 7,
+            "decode_optimised": 11
+        },
+        "retained_datasets": 53
+    }
+}

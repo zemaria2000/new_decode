@@ -1,0 +1,140 @@
+{
+    "logreg": {
+        "average_rank": {
+            "prelim": 3.3392857142857144,
+            "trepan": 3.7767857142857144,
+            "alpa": 4.089285714285714,
+            "dt": 4.169642857142857,
+            "bat": 4.625,
+            "decode_unlimited": 4.892857142857143,
+            "decode_optimised": 5.267857142857143,
+            "decode": 5.839285714285714
+        },
+        "winners_count": {
+            "dt": 16,
+            "trepan": 23,
+            "alpa": 15,
+            "bat": 14,
+            "prelim": 23,
+            "decode": 12,
+            "decode_optimised": 12,
+            "decode_unlimited": 16
+        },
+        "retained_datasets": 56
+    },
+    "gaussian": {
+        "average_rank": {
+            "trepan": 3.704081632653061,
+            "prelim": 3.7551020408163267,
+            "dt": 3.8877551020408165,
+            "alpa": 3.9489795918367347,
+            "bat": 4.581632653061225,
+            "decode_unlimited": 4.928571428571429,
+            "decode_optimised": 5.540816326530612,
+            "decode": 5.653061224489796
+        },
+        "winners_count": {
+            "dt": 12,
+            "trepan": 24,
+            "alpa": 11,
+            "bat": 12,
+            "prelim": 16,
+            "decode": 7,
+            "decode_optimised": 9,
+            "decode_unlimited": 13
+        },
+        "retained_datasets": 49
+    },
+    "rf": {
+        "average_rank": {
+            "prelim": 3.5208333333333335,
+            "trepan": 3.9895833333333335,
+            "decode_unlimited": 4.135416666666667,
+            "dt": 4.427083333333333,
+            "alpa": 4.541666666666667,
+            "decode_optimised": 4.708333333333333,
+            "bat": 4.791666666666667,
+            "decode": 5.885416666666667
+        },
+        "winners_count": {
+            "dt": 12,
+            "trepan": 20,
+            "alpa": 14,
+            "bat": 9,
+            "prelim": 20,
+            "decode": 10,
+            "decode_optimised": 17,
+            "decode_unlimited": 20
+        },
+        "retained_datasets": 48
+    },
+    "svm": {
+        "average_rank": {
+            "prelim": 3.283333333333333,
+            "trepan": 3.6,
+            "dt": 3.8333333333333335,
+            "alpa": 3.95,
+            "bat": 4.966666666666667,
+            "decode_unlimited": 5.216666666666667,
+            "decode": 5.233333333333333,
+            "decode_optimised": 5.916666666666667
+        },
+        "winners_count": {
+            "dt": 10,
+            "trepan": 14,
+            "alpa": 11,
+            "bat": 5,
+            "prelim": 12,
+            "decode": 6,
+            "decode_optimised": 4,
+            "decode_unlimited": 6
+        },
+        "retained_datasets": 30
+    },
+    "knn": {
+        "average_rank": {
+            "prelim": 3.8627450980392157,
+            "bat": 4.215686274509804,
+            "alpa": 4.362745098039215,
+            "dt": 4.4411764705882355,
+            "decode_unlimited": 4.4411764705882355,
+            "trepan": 4.5,
+            "decode_optimised": 4.921568627450981,
+            "decode": 5.254901960784314
+        },
+        "winners_count": {
+            "dt": 15,
+            "trepan": 14,
+            "alpa": 10,
+            "bat": 13,
+            "prelim": 18,
+            "decode": 11,
+            "decode_optimised": 12,
+            "decode_unlimited": 16
+        },
+        "retained_datasets": 51
+    },
+    "mlp": {
+        "average_rank": {
+            "prelim": 3.81,
+            "alpa": 3.93,
+            "bat": 4.23,
+            "dt": 4.28,
+            "decode_unlimited": 4.35,
+            "trepan": 4.58,
+            "decode": 5.41,
+            "decode_optimised": 5.41
+        },
+        "winners_count": {
+            "dt": 9,
+            "trepan": 17,
+            "alpa": 16,
+            "bat": 14,
+            "prelim": 18,
+            "decode": 7,
+            "decode_optimised": 8,
+            "decode_unlimited": 16
+        },
+        "retained_datasets": 50
+    }
+}

@@ -1,0 +1,140 @@
+{
+    "logreg": {
+        "average_rank": {
+            "prelim": 3.919642857142857,
+            "dt": 4.178571428571429,
+            "trepan": 4.223214285714286,
+            "decode_optimised": 4.535714285714286,
+            "decode_unlimited": 4.544642857142857,
+            "alpa": 4.553571428571429,
+            "bat": 4.821428571428571,
+            "decode": 5.223214285714286
+        },
+        "winners_count": {
+            "dt": 16,
+            "trepan": 18,
+            "alpa": 14,
+            "bat": 9,
+            "prelim": 16,
+            "decode": 12,
+            "decode_optimised": 15,
+            "decode_unlimited": 16
+        },
+        "retained_datasets": 56
+    },
+    "gaussian": {
+        "average_rank": {
+            "prelim": 3.5816326530612246,
+            "dt": 3.795918367346939,
+            "alpa": 4.061224489795919,
+            "trepan": 4.26530612244898,
+            "bat": 4.3979591836734695,
+            "decode_unlimited": 5.112244897959184,
+            "decode_optimised": 5.204081632653061,
+            "decode": 5.581632653061225
+        },
+        "winners_count": {
+            "dt": 12,
+            "trepan": 13,
+            "alpa": 13,
+            "bat": 15,
+            "prelim": 16,
+            "decode": 5,
+            "decode_optimised": 8,
+            "decode_unlimited": 8
+        },
+        "retained_datasets": 49
+    },
+    "rf": {
+        "average_rank": {
+            "prelim": 3.3854166666666665,
+            "dt": 3.6354166666666665,
+            "alpa": 4.260416666666667,
+            "decode_unlimited": 4.645833333333333,
+            "bat": 4.802083333333333,
+            "decode_optimised": 4.916666666666667,
+            "trepan": 5.052083333333333,
+            "decode": 5.302083333333333
+        },
+        "winners_count": {
+            "dt": 21,
+            "trepan": 9,
+            "alpa": 15,
+            "bat": 11,
+            "prelim": 21,
+            "decode": 9,
+            "decode_optimised": 11,
+            "decode_unlimited": 10
+        },
+        "retained_datasets": 48
+    },
+    "svm": {
+        "average_rank": {
+            "prelim": 3.5833333333333335,
+            "dt": 3.6666666666666665,
+            "alpa": 4.05,
+            "trepan": 4.5,
+            "bat": 4.683333333333334,
+            "decode": 4.983333333333333,
+            "decode_unlimited": 5.166666666666667,
+            "decode_optimised": 5.366666666666666
+        },
+        "winners_count": {
+            "dt": 11,
+            "trepan": 6,
+            "alpa": 8,
+            "bat": 8,
+            "prelim": 10,
+            "decode": 5,
+            "decode_optimised": 5,
+            "decode_unlimited": 8
+        },
+        "retained_datasets": 30
+    },
+    "knn": {
+        "average_rank": {
+            "dt": 3.5,
+            "alpa": 3.8627450980392157,
+            "prelim": 3.9019607843137254,
+            "trepan": 4.7745098039215685,
+            "bat": 4.784313725490196,
+            "decode_unlimited": 4.862745098039215,
+            "decode_optimised": 5.009803921568627,
+            "decode": 5.303921568627451
+        },
+        "winners_count": {
+            "dt": 15,
+            "trepan": 9,
+            "alpa": 16,
+            "bat": 8,
+            "prelim": 14,
+            "decode": 8,
+            "decode_optimised": 6,
+            "decode_unlimited": 10
+        },
+        "retained_datasets": 51
+    },
+    "mlp": {
+        "average_rank": {
+            "prelim": 3.59,
+            "alpa": 3.6,
+            "dt": 4.17,
+            "trepan": 4.66,
+            "decode_unlimited": 4.69,
+            "bat": 4.86,
+            "decode_optimised": 5.04,
+            "decode": 5.39
+        },
+        "winners_count": {
+            "dt": 13,
+            "trepan": 9,
+            "alpa": 16,
+            "bat": 7,
+            "prelim": 17,
+            "decode": 6,
+            "decode_optimised": 9,
+            "decode_unlimited": 12
+        },
+        "retained_datasets": 50
+    }
+}

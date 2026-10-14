@@ -225,8 +225,8 @@ data/**
 !data/filtered_datasets.yaml
 !data/failed_datasets.yml
 |data/all_summary_stats.tsv
-results/**
-!results/.gitkeep
+# results/**
+# !results/.gitkeep
 figures/PREVIOUS_FIGS/**
 logs/**
 !logs/.gitkeep
