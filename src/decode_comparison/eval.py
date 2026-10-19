@@ -119,7 +119,7 @@ def xai_test(y_true, y_pred, surr_pred, n_classes):
     """
     fid = fidelity_score(bb_preds = y_pred, surr_preds = surr_pred)
     correct = correctness_score(y_true = y_true, surr_preds = surr_pred)
-    kappa = cohen_kappa_score(y1 = y_pred, y2 = surr_pred)
+    kappa = cohen_kappa_score(y1 = y_pred, y2 = surr_pred, replace_undefined_by = 1.0)
     jaccard_per_class = jaccard_similarity(bb_preds = y_pred, surr_preds = surr_pred, n_classes = n_classes, return_global = False)
     jaccard = np.round(np.mean(jaccard_per_class), 3)
 
@@ -222,7 +222,7 @@ def neighbour_fidelity_test(synth_ds, scaler, synth_bb_preds, synth_surrogate_pr
     jaccard = jaccard_similarity(bb_preds = synth_bb_preds[boundary_samples_idx], surr_preds = synth_surrogate_preds[boundary_samples_idx], n_classes = ds_info.n_classes, return_global = False)
     jaccard_global = np.round(np.mean(jaccard), 3)
     # Cohen's kappa
-    kappa = cohen_kappa_score(y1 = synth_bb_preds[boundary_samples_idx], y2 = synth_surrogate_preds[boundary_samples_idx])
+    kappa = cohen_kappa_score(y1 = synth_bb_preds[boundary_samples_idx], y2 = synth_surrogate_preds[boundary_samples_idx], replace_undefined_by = 1.0)
 
     return {
         'fidelity': fid,
