@@ -75,7 +75,7 @@ def _fit_bat(bb_model, trainX, trainY, seed, categorical_features_idxs, bat_hype
                   teacher = bb_model)
     return bat_model
 
-def _fit_alpa(bb_model, trainX, seed, dt_hyperparams, alpa_hyperparams):
+def _fit_alpa(bb_model, trainX, seed, categorical_features_idxs, dt_hyperparams, alpa_hyperparams):
     """
         Fit an ALPA surrogate model
     """
@@ -84,6 +84,7 @@ def _fit_alpa(bb_model, trainX, seed, dt_hyperparams, alpa_hyperparams):
     alpa_model = ALPA(blackbox = bb_model,
                       whitebox = DecisionTreeClassifier(random_state = seed, **dt_hyperparams),
                       random_state = seed,
+                      categorical_indices = categorical_features_idxs,
                       **alpa_hyperparams)
     alpa_model.fit(X = trainX)
     return alpa_model
@@ -116,7 +117,7 @@ def fit_model(model_name: str,
         raise ValueError(f"Model name {model_name} is not supported. Please choose from ['dt', 'decode', 'trepan', 'prelim', 'alpa', 'bat'].")
     
     # Create auxiliary variables if required
-    if model_name.lower() in ['trepan', 'bat']:
+    if model_name.lower() in ['trepan', 'bat', 'alpa']:
         # extract categorical feature indexes from the ds_info object
         cat_feature_idxs = [i for i, ft in enumerate(ds_info.feature_types) if ft == 'C']
     # Scaling the data
@@ -131,7 +132,7 @@ def fit_model(model_name: str,
     if model_name.lower() == 'prelim':
         return _fit_prelim(bb_model, trainX_scaled, trainY, seed, dt_hyperparams, method_hyperparams)
     if model_name.lower() == 'alpa':
-        return _fit_alpa(bb_model, trainX_scaled, seed, dt_hyperparams, method_hyperparams)
+        return _fit_alpa(bb_model, trainX_scaled, seed, cat_feature_idxs, dt_hyperparams, method_hyperparams)
     if model_name.lower() == 'bat':
         return _fit_bat(bb_model, trainX_scaled, trainY, seed, cat_feature_idxs, method_hyperparams)
 
