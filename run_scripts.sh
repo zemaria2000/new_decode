@@ -1,4 +1,4 @@
-#!/bin/bash
+!/bin/bash
 YAML_FILE="data/filtered_datasets.yaml"
 
 while IFS= read -r dataset; do
@@ -19,5 +19,8 @@ python scripts/02_create_datasets.py
 python scripts/opt/decode_opt.py
 # python scripts/03_test_framework.py
 python scripts/multiple_surrogates/unified_tests.py
+
+python scripts/multiple_surrogates/prelim_variations.py
+python scripts/multiple_surrogates/pruning_decode_tests.py
 
 # Scripts de teste

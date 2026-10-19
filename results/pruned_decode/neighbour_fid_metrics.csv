@@ -1,0 +1,825 @@
+dataset,model,surrogate,fidelity,jaccard_global,jaccard_per_class,kappa
+Hill_Valley_with_noise,logreg,pruned_decode_5,0.568,0.395,[0.424 0.367],0.202
+Hill_Valley_with_noise,logreg,pruned_decode_7,0.614,0.442,[0.452 0.433],0.272
+Hill_Valley_with_noise,gaussian,pruned_decode_5,1.0,1.0,[1. 1.],
+Hill_Valley_with_noise,gaussian,pruned_decode_7,1.0,1.0,[1. 1.],
+Hill_Valley_with_noise,rf,pruned_decode_5,0.672,0.506,[0.486 0.525],0.343
+Hill_Valley_with_noise,rf,pruned_decode_7,0.914,0.841,[0.844 0.839],0.828
+Hill_Valley_with_noise,svm,pruned_decode_5,0.467,0.234,[0.    0.467],0.0
+Hill_Valley_with_noise,svm,pruned_decode_7,0.467,0.234,[0.    0.467],0.0
+Hill_Valley_with_noise,knn,pruned_decode_5,0.55,0.32,[0.119 0.52 ],0.07
+Hill_Valley_with_noise,knn,pruned_decode_7,0.565,0.383,[0.301 0.465],0.118
+Hill_Valley_with_noise,mlp,pruned_decode_5,0.521,0.35,[0.308 0.392],0.039
+Hill_Valley_with_noise,mlp,pruned_decode_7,0.521,0.35,[0.308 0.392],0.039
+Hill_Valley_without_noise,logreg,pruned_decode_5,0.733,0.548,[0.429 0.667],0.444
+Hill_Valley_without_noise,logreg,pruned_decode_7,0.733,0.548,[0.429 0.667],0.444
+Hill_Valley_without_noise,gaussian,pruned_decode_5,0.714,0.5,[0.333 0.667],0.364
+Hill_Valley_without_noise,gaussian,pruned_decode_7,0.714,0.5,[0.333 0.667],0.364
+Hill_Valley_without_noise,rf,pruned_decode_5,0.581,0.408,[0.38  0.436],0.163
+Hill_Valley_without_noise,rf,pruned_decode_7,0.559,0.379,[0.307 0.451],0.119
+Hill_Valley_without_noise,svm,pruned_decode_5,,1.0,[1. 1.],
+Hill_Valley_without_noise,svm,pruned_decode_7,,1.0,[1. 1.],
+Hill_Valley_without_noise,knn,pruned_decode_5,0.531,0.334,[0.47  0.197],0.08
+Hill_Valley_without_noise,knn,pruned_decode_7,0.547,0.358,[0.465 0.251],0.107
+Hill_Valley_without_noise,mlp,pruned_decode_5,0.56,0.357,[0.5   0.214],0.143
+Hill_Valley_without_noise,mlp,pruned_decode_7,0.52,0.34,[0.429 0.25 ],0.057
+adult,logreg,pruned_decode_5,0.795,0.659,[0.676 0.642],0.591
+adult,logreg,pruned_decode_7,0.817,0.689,[0.713 0.665],0.637
+adult,gaussian,pruned_decode_5,0.747,0.596,[0.593 0.599],0.494
+adult,gaussian,pruned_decode_7,0.837,0.718,[0.698 0.737],0.672
+adult,rf,pruned_decode_5,0.714,0.532,[0.635 0.429],0.429
+adult,rf,pruned_decode_7,0.75,0.588,[0.659 0.516],0.501
+adult,svm,pruned_decode_5,0.604,0.42,[0.334 0.506],0.187
+adult,svm,pruned_decode_7,0.627,0.428,[0.3   0.556],0.222
+adult,knn,pruned_decode_5,0.517,0.338,[0.424 0.251],0.089
+adult,knn,pruned_decode_7,0.539,0.361,[0.434 0.288],0.127
+adult,mlp,pruned_decode_5,0.67,0.5,[0.548 0.451],0.349
+adult,mlp,pruned_decode_7,0.72,0.562,[0.586 0.537],0.445
+agaricus_lepiota,logreg,pruned_decode_5,0.632,0.446,[0.353 0.539],0.24
+agaricus_lepiota,logreg,pruned_decode_7,0.789,0.648,[0.607 0.688],0.572
+agaricus_lepiota,gaussian,pruned_decode_5,0.66,0.474,[0.573 0.375],0.338
+agaricus_lepiota,gaussian,pruned_decode_7,0.699,0.537,[0.53  0.544],0.398
+agaricus_lepiota,rf,pruned_decode_5,0.579,0.406,[0.386 0.427],0.195
+agaricus_lepiota,rf,pruned_decode_7,0.719,0.558,[0.595 0.521],0.434
+agaricus_lepiota,svm,pruned_decode_5,0.743,0.584,[0.53  0.638],0.479
+agaricus_lepiota,svm,pruned_decode_7,0.822,0.696,[0.67  0.723],0.642
+agaricus_lepiota,knn,pruned_decode_5,0.748,0.595,[0.564 0.626],0.493
+agaricus_lepiota,knn,pruned_decode_7,0.741,0.584,[0.539 0.628],0.477
+agaricus_lepiota,mlp,pruned_decode_5,0.626,0.441,[0.531 0.351],0.238
+agaricus_lepiota,mlp,pruned_decode_7,0.626,0.441,[0.531 0.351],0.238
+allbp,logreg,pruned_decode_5,0.661,0.649,[1.    0.369 0.577],0.299
+allbp,logreg,pruned_decode_7,0.75,0.731,[1.    0.56  0.633],0.494
+allbp,gaussian,pruned_decode_5,0.642,0.648,[1.    0.472 0.472],0.336
+allbp,gaussian,pruned_decode_7,0.698,0.689,[1.    0.5   0.568],0.412
+allbp,rf,pruned_decode_5,0.762,0.726,[1.    0.483 0.694],0.472
+allbp,rf,pruned_decode_7,0.762,0.726,[1.    0.483 0.694],0.472
+allbp,svm,pruned_decode_5,0.661,0.629,[1.    0.278 0.61 ],0.287
+allbp,svm,pruned_decode_7,0.661,0.629,[1.    0.278 0.61 ],0.287
+allbp,knn,pruned_decode_5,0.732,0.688,[1.    0.389 0.676],0.401
+allbp,knn,pruned_decode_7,0.732,0.688,[1.    0.389 0.676],0.401
+allbp,mlp,pruned_decode_5,0.677,0.673,[1.    0.474 0.545],0.351
+allbp,mlp,pruned_decode_7,0.677,0.673,[1.    0.474 0.545],0.351
+allhyper,logreg,pruned_decode_5,0.63,0.59,[0.485 1.    0.409 0.464],0.413
+allhyper,logreg,pruned_decode_7,0.802,0.73,[0.7   1.    0.5   0.719],0.645
+allhyper,gaussian,pruned_decode_5,,1.0,[1. 1. 1. 1.],
+allhyper,gaussian,pruned_decode_7,,1.0,[1. 1. 1. 1.],
+allhyper,rf,pruned_decode_5,0.652,0.663,[0.    1.    1.    0.652],0.0
+allhyper,rf,pruned_decode_7,0.652,0.663,[0.    1.    1.    0.652],0.0
+allhyper,svm,pruned_decode_5,0.535,0.428,[0.    1.    0.234 0.477],0.119
+allhyper,svm,pruned_decode_7,0.535,0.428,[0.    1.    0.234 0.477],0.119
+allhyper,knn,pruned_decode_5,,1.0,[1. 1. 1. 1.],
+allhyper,knn,pruned_decode_7,,1.0,[1. 1. 1. 1.],
+allhyper,mlp,pruned_decode_5,,1.0,[1. 1. 1. 1.],
+allhyper,mlp,pruned_decode_7,,1.0,[1. 1. 1. 1.],
+allhypo,logreg,pruned_decode_5,0.546,0.311,[0.242 0.5   0.192],0.215
+allhypo,logreg,pruned_decode_7,0.638,0.403,[0.494 0.503 0.212],0.376
+allhypo,gaussian,pruned_decode_5,1.0,1.0,[1. 1. 1.],1.0
+allhypo,gaussian,pruned_decode_7,1.0,1.0,[1. 1. 1.],1.0
+allhypo,rf,pruned_decode_5,0.778,0.593,[0.    0.778 1.   ],0.0
+allhypo,rf,pruned_decode_7,0.778,0.593,[0.    0.778 1.   ],0.0
+allhypo,svm,pruned_decode_5,0.505,0.168,[0.    0.505 0.   ],0.0
+allhypo,svm,pruned_decode_7,0.505,0.168,[0.    0.505 0.   ],0.0
+allhypo,knn,pruned_decode_5,0.717,0.572,[0.    0.717 1.   ],0.0
+allhypo,knn,pruned_decode_7,0.711,0.573,[0.01 0.71 1.  ],-0.003
+allhypo,mlp,pruned_decode_5,0.545,0.3,[0.172 0.488 0.24 ],0.149
+allhypo,mlp,pruned_decode_7,0.55,0.34,[0.174 0.458 0.389],0.22
+allrep,logreg,pruned_decode_5,0.585,0.395,[0.54  0.421 0.542 0.076],0.411
+allrep,logreg,pruned_decode_7,0.694,0.535,[0.593 0.556 0.6   0.39 ],0.566
+allrep,gaussian,pruned_decode_5,0.576,0.312,[0.34  0.    0.455 0.455],0.336
+allrep,gaussian,pruned_decode_7,0.799,0.718,[0.662 0.96  0.66  0.591],0.675
+allrep,rf,pruned_decode_5,0.837,0.69,[0.619 0.719 0.621 0.803],0.767
+allrep,rf,pruned_decode_7,0.943,0.87,[0.783 0.852 0.895 0.951],0.916
+allrep,svm,pruned_decode_5,0.5,0.369,[1.    0.    0.    0.477],0.111
+allrep,svm,pruned_decode_7,0.5,0.369,[1.    0.    0.    0.477],0.111
+allrep,knn,pruned_decode_5,0.844,0.461,[0.844 0.    0.    1.   ],0.0
+allrep,knn,pruned_decode_7,0.844,0.461,[0.844 0.    0.    1.   ],0.0
+allrep,mlp,pruned_decode_5,0.63,0.73,[0.444 1.    0.474 1.   ],0.262
+allrep,mlp,pruned_decode_7,0.63,0.73,[0.444 1.    0.474 1.   ],0.262
+analcatdata_aids,logreg,pruned_decode_5,0.942,0.89,[0.897 0.883],0.884
+analcatdata_aids,logreg,pruned_decode_7,0.957,0.917,[0.922 0.912],0.914
+analcatdata_aids,gaussian,pruned_decode_5,0.974,0.948,[0.959 0.937],0.946
+analcatdata_aids,gaussian,pruned_decode_7,0.974,0.948,[0.959 0.937],0.946
+analcatdata_aids,rf,pruned_decode_5,0.952,0.906,[0.922 0.889],0.901
+analcatdata_aids,rf,pruned_decode_7,0.976,0.952,[0.96  0.943],0.95
+analcatdata_aids,svm,pruned_decode_5,0.835,0.716,[0.721 0.712],0.669
+analcatdata_aids,svm,pruned_decode_7,0.835,0.716,[0.721 0.712],0.669
+analcatdata_aids,knn,pruned_decode_5,0.663,0.496,[0.488 0.504],0.327
+analcatdata_aids,knn,pruned_decode_7,0.725,0.568,[0.574 0.563],0.45
+analcatdata_aids,mlp,pruned_decode_5,0.79,0.651,[0.677 0.624],0.576
+analcatdata_aids,mlp,pruned_decode_7,0.844,0.728,[0.75  0.705],0.685
+analcatdata_asbestos,logreg,pruned_decode_5,0.571,0.394,[0.455 0.333],0.143
+analcatdata_asbestos,logreg,pruned_decode_7,0.571,0.34,[0.538 0.143],0.143
+analcatdata_asbestos,gaussian,pruned_decode_5,0.636,0.464,[0.429 0.5  ],0.267
+analcatdata_asbestos,gaussian,pruned_decode_7,0.727,0.562,[0.625 0.5  ],0.476
+analcatdata_asbestos,rf,pruned_decode_5,0.587,0.374,[0.536 0.212],0.165
+analcatdata_asbestos,rf,pruned_decode_7,0.698,0.522,[0.604 0.441],0.393
+analcatdata_asbestos,svm,pruned_decode_5,0.524,0.262,[0.    0.524],0.0
+analcatdata_asbestos,svm,pruned_decode_7,0.524,0.262,[0.    0.524],0.0
+analcatdata_asbestos,knn,pruned_decode_5,0.538,0.298,[0.077 0.52 ],0.077
+analcatdata_asbestos,knn,pruned_decode_7,0.577,0.394,[0.312 0.476],0.154
+analcatdata_asbestos,mlp,pruned_decode_5,0.485,0.312,[0.232 0.391],-0.026
+analcatdata_asbestos,mlp,pruned_decode_7,0.583,0.385,[0.259 0.511],0.17
+analcatdata_authorship,logreg,pruned_decode_5,0.735,0.558,[0.778 0.57  0.255 0.631],0.64
+analcatdata_authorship,logreg,pruned_decode_7,0.838,0.723,[0.778 0.609 0.763 0.741],0.783
+analcatdata_authorship,gaussian,pruned_decode_5,0.729,0.573,[0.547 0.552 0.597 0.595],0.632
+analcatdata_authorship,gaussian,pruned_decode_7,0.725,0.571,[0.547 0.552 0.623 0.562],0.629
+analcatdata_authorship,rf,pruned_decode_5,0.66,0.493,[0.541 0.528 0.433 0.471],0.538
+analcatdata_authorship,rf,pruned_decode_7,0.702,0.548,[0.605 0.566 0.43  0.59 ],0.599
+analcatdata_authorship,svm,pruned_decode_5,0.686,0.52,[0.625 0.573 0.404 0.479],0.573
+analcatdata_authorship,svm,pruned_decode_7,0.788,0.653,[0.742 0.609 0.603 0.658],0.715
+analcatdata_authorship,knn,pruned_decode_5,0.651,0.472,[0.492 0.505 0.368 0.524],0.522
+analcatdata_authorship,knn,pruned_decode_7,0.753,0.594,[0.623 0.72  0.439 0.593],0.662
+analcatdata_authorship,mlp,pruned_decode_5,0.697,0.52,[0.706 0.494 0.26  0.621],0.586
+analcatdata_authorship,mlp,pruned_decode_7,0.739,0.588,[0.679 0.53  0.556 0.589],0.648
+analcatdata_bankruptcy,logreg,pruned_decode_5,0.753,0.602,[0.577 0.628],0.503
+analcatdata_bankruptcy,logreg,pruned_decode_7,0.798,0.663,[0.65  0.676],0.595
+analcatdata_bankruptcy,gaussian,pruned_decode_5,0.677,0.511,[0.497 0.525],0.352
+analcatdata_bankruptcy,gaussian,pruned_decode_7,0.728,0.572,[0.558 0.587],0.456
+analcatdata_bankruptcy,rf,pruned_decode_5,0.926,0.861,[0.851 0.872],0.851
+analcatdata_bankruptcy,rf,pruned_decode_7,0.958,0.919,[0.915 0.922],0.915
+analcatdata_bankruptcy,svm,pruned_decode_5,0.661,0.472,[0.364 0.579],0.299
+analcatdata_bankruptcy,svm,pruned_decode_7,0.703,0.542,[0.52  0.563],0.405
+analcatdata_bankruptcy,knn,pruned_decode_5,0.577,0.398,[0.334 0.462],0.141
+analcatdata_bankruptcy,knn,pruned_decode_7,0.621,0.448,[0.412 0.483],0.236
+analcatdata_bankruptcy,mlp,pruned_decode_5,0.688,0.519,[0.468 0.57 ],0.367
+analcatdata_bankruptcy,mlp,pruned_decode_7,0.688,0.519,[0.468 0.57 ],0.367
+analcatdata_boxing1,logreg,pruned_decode_5,0.679,0.512,[0.48  0.544],0.357
+analcatdata_boxing1,logreg,pruned_decode_7,0.815,0.686,[0.667 0.706],0.629
+analcatdata_boxing1,gaussian,pruned_decode_5,0.519,0.306,[0.133 0.48 ],0.064
+analcatdata_boxing1,gaussian,pruned_decode_7,0.593,0.421,[0.421 0.421],0.186
+analcatdata_boxing1,rf,pruned_decode_5,0.932,0.872,[0.872 0.872],0.863
+analcatdata_boxing1,rf,pruned_decode_7,0.932,0.872,[0.872 0.872],0.863
+analcatdata_boxing1,svm,pruned_decode_5,0.487,0.244,[0.487 0.   ],0.0
+analcatdata_boxing1,svm,pruned_decode_7,0.487,0.244,[0.487 0.   ],0.0
+analcatdata_boxing1,knn,pruned_decode_5,0.778,0.63,[0.68  0.579],0.556
+analcatdata_boxing1,knn,pruned_decode_7,0.889,0.798,[0.818 0.778],0.778
+analcatdata_boxing1,mlp,pruned_decode_5,0.63,0.446,[0.531 0.362],0.256
+analcatdata_boxing1,mlp,pruned_decode_7,0.753,0.603,[0.623 0.583],0.505
+analcatdata_boxing2,logreg,pruned_decode_5,0.728,0.572,[0.564 0.58 ],0.455
+analcatdata_boxing2,logreg,pruned_decode_7,0.869,0.768,[0.762 0.774],0.738
+analcatdata_boxing2,gaussian,pruned_decode_5,0.64,0.47,[0.443 0.496],0.28
+analcatdata_boxing2,gaussian,pruned_decode_7,0.638,0.46,[0.398 0.523],0.274
+analcatdata_boxing2,rf,pruned_decode_5,0.959,0.921,[0.92  0.922],0.918
+analcatdata_boxing2,rf,pruned_decode_7,0.959,0.921,[0.92  0.922],0.918
+analcatdata_boxing2,svm,pruned_decode_5,0.64,0.44,[0.57  0.311],0.278
+analcatdata_boxing2,svm,pruned_decode_7,0.64,0.44,[0.57  0.311],0.278
+analcatdata_boxing2,knn,pruned_decode_5,0.783,0.643,[0.629 0.657],0.566
+analcatdata_boxing2,knn,pruned_decode_7,0.809,0.678,[0.657 0.699],0.617
+analcatdata_boxing2,mlp,pruned_decode_5,0.571,0.399,[0.382 0.416],0.143
+analcatdata_boxing2,mlp,pruned_decode_7,0.631,0.46,[0.488 0.433],0.261
+analcatdata_creditscore,logreg,pruned_decode_5,0.85,0.739,[0.74  0.738],0.7
+analcatdata_creditscore,logreg,pruned_decode_7,0.85,0.739,[0.74  0.738],0.7
+analcatdata_creditscore,gaussian,pruned_decode_5,0.903,0.774,[0.667 0.88 ],0.737
+analcatdata_creditscore,gaussian,pruned_decode_7,0.903,0.774,[0.667 0.88 ],0.737
+analcatdata_creditscore,rf,pruned_decode_5,0.995,0.99,[0.99  0.989],0.99
+analcatdata_creditscore,rf,pruned_decode_7,0.995,0.99,[0.99  0.989],0.99
+analcatdata_creditscore,svm,pruned_decode_5,0.599,0.422,[0.479 0.365],0.213
+analcatdata_creditscore,svm,pruned_decode_7,0.721,0.562,[0.536 0.589],0.439
+analcatdata_creditscore,knn,pruned_decode_5,0.587,0.408,[0.343 0.474],0.164
+analcatdata_creditscore,knn,pruned_decode_7,0.651,0.482,[0.474 0.491],0.302
+analcatdata_creditscore,mlp,pruned_decode_5,0.844,0.73,[0.745 0.715],0.688
+analcatdata_creditscore,mlp,pruned_decode_7,0.888,0.798,[0.802 0.795],0.776
+analcatdata_cyyoung8092,logreg,pruned_decode_5,0.684,0.52,[0.52 0.52],0.369
+analcatdata_cyyoung8092,logreg,pruned_decode_7,0.766,0.619,[0.642 0.597],0.531
+analcatdata_cyyoung8092,gaussian,pruned_decode_5,0.665,0.496,[0.468 0.524],0.335
+analcatdata_cyyoung8092,gaussian,pruned_decode_7,0.749,0.598,[0.579 0.617],0.502
+analcatdata_cyyoung8092,rf,pruned_decode_5,0.675,0.5,[0.567 0.434],0.342
+analcatdata_cyyoung8092,rf,pruned_decode_7,0.825,0.702,[0.698 0.706],0.651
+analcatdata_cyyoung8092,svm,pruned_decode_5,0.614,0.44,[0.483 0.397],0.224
+analcatdata_cyyoung8092,svm,pruned_decode_7,0.614,0.44,[0.483 0.397],0.224
+analcatdata_cyyoung8092,knn,pruned_decode_5,0.592,0.409,[0.491 0.327],0.163
+analcatdata_cyyoung8092,knn,pruned_decode_7,0.646,0.468,[0.539 0.397],0.277
+analcatdata_cyyoung8092,mlp,pruned_decode_5,0.605,0.432,[0.462 0.402],0.21
+analcatdata_cyyoung8092,mlp,pruned_decode_7,0.628,0.458,[0.452 0.464],0.256
+analcatdata_cyyoung9302,logreg,pruned_decode_5,0.614,0.439,[0.393 0.485],0.222
+analcatdata_cyyoung9302,logreg,pruned_decode_7,0.698,0.536,[0.544 0.528],0.398
+analcatdata_cyyoung9302,gaussian,pruned_decode_5,0.63,0.46,[0.466 0.454],0.262
+analcatdata_cyyoung9302,gaussian,pruned_decode_7,0.728,0.572,[0.595 0.548],0.459
+analcatdata_cyyoung9302,rf,pruned_decode_5,0.915,0.843,[0.845 0.842],0.83
+analcatdata_cyyoung9302,rf,pruned_decode_7,0.952,0.909,[0.908 0.909],0.904
+analcatdata_cyyoung9302,svm,pruned_decode_5,0.546,0.368,[0.302 0.435],0.08
+analcatdata_cyyoung9302,svm,pruned_decode_7,0.546,0.368,[0.302 0.435],0.08
+analcatdata_cyyoung9302,knn,pruned_decode_5,0.794,0.659,[0.65  0.667],0.597
+analcatdata_cyyoung9302,knn,pruned_decode_7,0.794,0.659,[0.65  0.667],0.597
+analcatdata_cyyoung9302,mlp,pruned_decode_5,0.0,0.0,[0. 0.],0.0
+analcatdata_cyyoung9302,mlp,pruned_decode_7,0.0,0.0,[0. 0.],0.0
+analcatdata_germangss,logreg,pruned_decode_5,0.992,0.962,[1.    0.873 0.991 0.985],0.989
+analcatdata_germangss,logreg,pruned_decode_7,0.992,0.962,[1.    0.873 0.991 0.985],0.989
+analcatdata_germangss,gaussian,pruned_decode_5,0.904,0.827,[0.71  0.858 0.917 0.823],0.867
+analcatdata_germangss,gaussian,pruned_decode_7,0.927,0.865,[0.801 0.871 0.922 0.865],0.899
+analcatdata_germangss,rf,pruned_decode_5,0.658,0.419,[0.483 0.146 0.487 0.56 ],0.463
+analcatdata_germangss,rf,pruned_decode_7,0.711,0.459,[0.579 0.15  0.477 0.63 ],0.546
+analcatdata_germangss,svm,pruned_decode_5,0.612,0.454,[0.49  0.41  0.575 0.342],0.46
+analcatdata_germangss,svm,pruned_decode_7,0.629,0.473,[0.444 0.521 0.519 0.409],0.492
+analcatdata_germangss,knn,pruned_decode_5,0.456,0.246,[0.398 0.079 0.304 0.204],0.196
+analcatdata_germangss,knn,pruned_decode_7,0.563,0.357,[0.458 0.279 0.317 0.374],0.347
+analcatdata_germangss,mlp,pruned_decode_5,0.524,0.314,[0.39  0.206 0.3   0.361],0.244
+analcatdata_germangss,mlp,pruned_decode_7,0.572,0.366,[0.448 0.257 0.361 0.398],0.338
+analcatdata_happiness,logreg,pruned_decode_5,0.498,0.328,[0.339 0.295 0.35 ],0.197
+analcatdata_happiness,logreg,pruned_decode_7,0.502,0.335,[0.335 0.33  0.34 ],0.211
+analcatdata_happiness,gaussian,pruned_decode_5,0.672,0.52,[0.399 0.584 0.576],0.517
+analcatdata_happiness,gaussian,pruned_decode_7,0.771,0.639,[0.595 0.602 0.72 ],0.647
+analcatdata_happiness,rf,pruned_decode_5,0.839,0.727,[0.724 0.71  0.747],0.747
+analcatdata_happiness,rf,pruned_decode_7,0.914,0.839,[0.797 0.888 0.833],0.866
+analcatdata_happiness,svm,pruned_decode_5,0.596,0.405,[0.47  0.31  0.434],0.323
+analcatdata_happiness,svm,pruned_decode_7,0.649,0.487,[0.472 0.379 0.609],0.443
+analcatdata_happiness,knn,pruned_decode_5,0.473,0.303,[0.336 0.281 0.291],0.15
+analcatdata_happiness,knn,pruned_decode_7,0.588,0.422,[0.42  0.401 0.444],0.332
+analcatdata_happiness,mlp,pruned_decode_5,0.587,0.379,[0.495 0.38  0.261],0.32
+analcatdata_happiness,mlp,pruned_decode_7,0.74,0.579,[0.6   0.602 0.535],0.58
+analcatdata_japansolvent,logreg,pruned_decode_5,0.746,0.588,[0.535 0.641],0.481
+analcatdata_japansolvent,logreg,pruned_decode_7,0.779,0.638,[0.639 0.637],0.562
+analcatdata_japansolvent,gaussian,pruned_decode_5,0.627,0.409,[0.577 0.241],0.198
+analcatdata_japansolvent,gaussian,pruned_decode_7,0.762,0.609,[0.657 0.561],0.513
+analcatdata_japansolvent,rf,pruned_decode_5,0.93,0.869,[0.865 0.873],0.86
+analcatdata_japansolvent,rf,pruned_decode_7,0.957,0.917,[0.913 0.921],0.913
+analcatdata_japansolvent,svm,pruned_decode_5,0.733,0.575,[0.537 0.613],0.461
+analcatdata_japansolvent,svm,pruned_decode_7,0.767,0.621,[0.603 0.64 ],0.533
+analcatdata_japansolvent,knn,pruned_decode_5,0.665,0.496,[0.52  0.473],0.328
+analcatdata_japansolvent,knn,pruned_decode_7,0.682,0.517,[0.536 0.498],0.364
+analcatdata_japansolvent,mlp,pruned_decode_5,0.68,0.514,[0.535 0.494],0.367
+analcatdata_japansolvent,mlp,pruned_decode_7,0.738,0.584,[0.592 0.577],0.48
+analcatdata_lawsuit,logreg,pruned_decode_5,0.643,0.473,[0.463 0.483],0.285
+analcatdata_lawsuit,logreg,pruned_decode_7,0.746,0.595,[0.605 0.585],0.493
+analcatdata_lawsuit,gaussian,pruned_decode_5,0.573,0.391,[0.47  0.312],0.133
+analcatdata_lawsuit,gaussian,pruned_decode_7,0.638,0.456,[0.538 0.374],0.263
+analcatdata_lawsuit,rf,pruned_decode_5,0.916,0.845,[0.851 0.84 ],0.833
+analcatdata_lawsuit,rf,pruned_decode_7,0.951,0.907,[0.904 0.91 ],0.902
+analcatdata_lawsuit,svm,pruned_decode_5,0.584,0.412,[0.428 0.397],0.171
+analcatdata_lawsuit,svm,pruned_decode_7,0.588,0.406,[0.485 0.328],0.184
+analcatdata_lawsuit,knn,pruned_decode_5,0.597,0.422,[0.474 0.369],0.196
+analcatdata_lawsuit,knn,pruned_decode_7,0.661,0.494,[0.495 0.492],0.322
+analcatdata_lawsuit,mlp,pruned_decode_5,0.608,0.433,[0.476 0.39 ],0.225
+analcatdata_lawsuit,mlp,pruned_decode_7,0.701,0.539,[0.529 0.549],0.401
+ann_thyroid,logreg,pruned_decode_5,0.751,0.601,[0.578 0.539 0.687],0.614
+ann_thyroid,logreg,pruned_decode_7,0.811,0.682,[0.649 0.662 0.736],0.705
+ann_thyroid,gaussian,pruned_decode_5,0.711,0.558,[0.473 0.545 0.656],0.542
+ann_thyroid,gaussian,pruned_decode_7,0.795,0.661,[0.606 0.659 0.719],0.674
+ann_thyroid,rf,pruned_decode_5,0.915,0.851,[0.885 0.827 0.841],0.864
+ann_thyroid,rf,pruned_decode_7,0.928,0.868,[0.879 0.86  0.866],0.885
+ann_thyroid,svm,pruned_decode_5,0.639,0.468,[0.516 0.329 0.559],0.446
+ann_thyroid,svm,pruned_decode_7,0.659,0.495,[0.546 0.379 0.559],0.47
+ann_thyroid,knn,pruned_decode_5,0.611,0.427,[0.477 0.292 0.513],0.41
+ann_thyroid,knn,pruned_decode_7,0.693,0.534,[0.589 0.469 0.543],0.533
+ann_thyroid,mlp,pruned_decode_5,0.682,0.5,[0.463 0.464 0.573],0.486
+ann_thyroid,mlp,pruned_decode_7,0.817,0.682,[0.638 0.704 0.705],0.709
+appendicitis,logreg,pruned_decode_5,0.748,0.597,[0.599 0.596],0.497
+appendicitis,logreg,pruned_decode_7,0.851,0.74,[0.745 0.735],0.702
+appendicitis,gaussian,pruned_decode_5,0.648,0.476,[0.513 0.439],0.294
+appendicitis,gaussian,pruned_decode_7,0.69,0.527,[0.538 0.516],0.38
+appendicitis,rf,pruned_decode_5,0.82,0.694,[0.686 0.703],0.64
+appendicitis,rf,pruned_decode_7,0.879,0.784,[0.779 0.79 ],0.759
+appendicitis,svm,pruned_decode_5,0.68,0.514,[0.494 0.535],0.36
+appendicitis,svm,pruned_decode_7,0.713,0.546,[0.606 0.487],0.428
+appendicitis,knn,pruned_decode_5,0.605,0.424,[0.499 0.35 ],0.206
+appendicitis,knn,pruned_decode_7,0.633,0.462,[0.436 0.488],0.268
+appendicitis,mlp,pruned_decode_5,0.643,0.471,[0.511 0.43 ],0.29
+appendicitis,mlp,pruned_decode_7,0.685,0.52,[0.545 0.495],0.373
+backache,logreg,pruned_decode_5,0.551,0.358,[0.241 0.476],0.206
+backache,logreg,pruned_decode_7,0.49,0.291,[0.138 0.444],0.116
+backache,rf,pruned_decode_5,0.664,0.496,[0.519 0.474],0.332
+backache,rf,pruned_decode_7,0.671,0.498,[0.559 0.437],0.325
+backache,svm,pruned_decode_5,0.559,0.28,[0.    0.559],0.0
+backache,svm,pruned_decode_7,0.559,0.28,[0.    0.559],0.0
+backache,knn,pruned_decode_5,,1.0,[1. 1.],
+backache,knn,pruned_decode_7,,1.0,[1. 1.],
+backache,mlp,pruned_decode_5,0.545,0.325,[0.507 0.143],0.02
+backache,mlp,pruned_decode_7,0.634,0.462,[0.495 0.43 ],0.264
+banana,logreg,pruned_decode_5,0.995,0.991,[0.991 0.991],0.991
+banana,logreg,pruned_decode_7,0.995,0.991,[0.991 0.991],0.991
+banana,gaussian,pruned_decode_5,0.585,0.413,[0.404 0.422],0.17
+banana,gaussian,pruned_decode_7,0.641,0.466,[0.416 0.517],0.281
+banana,rf,pruned_decode_5,0.668,0.502,[0.499 0.505],0.336
+banana,rf,pruned_decode_7,0.733,0.578,[0.575 0.582],0.466
+banana,svm,pruned_decode_5,0.572,0.401,[0.411 0.391],0.145
+banana,svm,pruned_decode_7,0.67,0.504,[0.5   0.508],0.34
+banana,knn,pruned_decode_5,0.56,0.386,[0.432 0.339],0.116
+banana,knn,pruned_decode_7,0.609,0.434,[0.477 0.392],0.214
+banana,mlp,pruned_decode_5,0.566,0.395,[0.39 0.4 ],0.132
+banana,mlp,pruned_decode_7,0.616,0.444,[0.426 0.462],0.231
+biomed,logreg,pruned_decode_5,0.678,0.512,[0.5   0.524],0.355
+biomed,logreg,pruned_decode_7,0.733,0.578,[0.569 0.588],0.466
+biomed,gaussian,pruned_decode_5,0.793,0.657,[0.67  0.643],0.589
+biomed,gaussian,pruned_decode_7,0.85,0.74,[0.733 0.746],0.701
+biomed,rf,pruned_decode_5,0.67,0.502,[0.469 0.536],0.348
+biomed,rf,pruned_decode_7,0.766,0.62,[0.622 0.619],0.532
+biomed,svm,pruned_decode_5,0.616,0.434,[0.512 0.357],0.222
+biomed,svm,pruned_decode_7,0.683,0.516,[0.555 0.478],0.363
+biomed,knn,pruned_decode_5,0.617,0.446,[0.435 0.457],0.237
+biomed,knn,pruned_decode_7,0.623,0.452,[0.441 0.463],0.248
+biomed,mlp,pruned_decode_5,0.595,0.422,[0.448 0.396],0.186
+biomed,mlp,pruned_decode_7,0.669,0.502,[0.5   0.505],0.339
+breast_cancer,logreg,pruned_decode_5,1.0,1.0,[1. 1.],1.0
+breast_cancer,logreg,pruned_decode_7,1.0,1.0,[1. 1.],1.0
+breast_cancer,gaussian,pruned_decode_5,0.833,0.56,[0.3   0.821],0.38
+breast_cancer,gaussian,pruned_decode_7,0.905,0.724,[0.556 0.892],0.663
+breast_cancer,rf,pruned_decode_5,0.903,0.821,[0.842 0.8  ],0.805
+breast_cancer,rf,pruned_decode_7,0.968,0.935,[0.947 0.923],0.933
+breast_cancer,svm,pruned_decode_5,0.9,0.818,[0.812 0.824],0.802
+breast_cancer,svm,pruned_decode_7,0.9,0.818,[0.812 0.824],0.802
+breast_cancer,knn,pruned_decode_5,0.942,0.89,[0.9  0.88],0.884
+breast_cancer,knn,pruned_decode_7,0.942,0.89,[0.9  0.88],0.884
+breast_cancer,mlp,pruned_decode_5,0.542,0.37,[0.4  0.34],0.158
+breast_cancer,mlp,pruned_decode_7,0.764,0.613,[0.57  0.657],0.523
+bupa,logreg,pruned_decode_5,0.682,0.517,[0.525 0.509],0.363
+bupa,logreg,pruned_decode_7,0.803,0.671,[0.683 0.658],0.606
+bupa,gaussian,pruned_decode_5,0.644,0.458,[0.359 0.556],0.275
+bupa,gaussian,pruned_decode_7,0.644,0.458,[0.359 0.556],0.275
+bupa,rf,pruned_decode_5,0.929,0.867,[0.861 0.873],0.858
+bupa,rf,pruned_decode_7,0.949,0.903,[0.898 0.907],0.897
+bupa,svm,pruned_decode_5,0.69,0.526,[0.509 0.542],0.38
+bupa,svm,pruned_decode_7,0.784,0.644,[0.651 0.637],0.567
+bupa,knn,pruned_decode_5,0.653,0.483,[0.451 0.515],0.305
+bupa,knn,pruned_decode_7,0.702,0.54,[0.532 0.549],0.403
+bupa,mlp,pruned_decode_5,0.66,0.492,[0.485 0.5  ],0.32
+bupa,mlp,pruned_decode_7,0.707,0.546,[0.538 0.555],0.414
+calendarDOW,logreg,pruned_decode_5,0.459,0.296,[0.375 0.219 0.359 0.283 0.245],0.303
+calendarDOW,logreg,pruned_decode_7,0.551,0.367,[0.35  0.256 0.427 0.386 0.417],0.416
+calendarDOW,gaussian,pruned_decode_5,0.634,0.458,[0.438 0.432 0.434 0.478 0.51 ],0.539
+calendarDOW,gaussian,pruned_decode_7,0.715,0.557,[0.513 0.479 0.622 0.594 0.579],0.642
+calendarDOW,rf,pruned_decode_5,0.713,0.54,[0.643 0.478 0.098 0.614 0.865],0.643
+calendarDOW,rf,pruned_decode_7,0.866,0.777,[0.643 0.97  0.682 0.727 0.865],0.832
+calendarDOW,svm,pruned_decode_5,0.526,0.324,[0.281 0.038 0.463 0.359 0.477],0.392
+calendarDOW,svm,pruned_decode_7,0.571,0.363,[0.369 0.039 0.5   0.418 0.489],0.444
+calendarDOW,knn,pruned_decode_5,0.43,0.265,[0.269 0.292 0.242 0.306 0.217],0.265
+calendarDOW,knn,pruned_decode_7,0.557,0.369,[0.176 0.308 0.486 0.398 0.477],0.432
+calendarDOW,mlp,pruned_decode_5,0.428,0.255,[0.314 0.308 0.263 0.262 0.126],0.264
+calendarDOW,mlp,pruned_decode_7,0.504,0.322,[0.361 0.404 0.353 0.322 0.17 ],0.373
+cars,logreg,pruned_decode_5,0.6,0.42,[0.405 0.351 0.505],0.393
+cars,logreg,pruned_decode_7,0.655,0.485,[0.446 0.475 0.533],0.478
+cars,gaussian,pruned_decode_5,0.635,0.453,[0.508 0.294 0.556],0.402
+cars,gaussian,pruned_decode_7,0.69,0.518,[0.562 0.422 0.571],0.491
+cars,rf,pruned_decode_5,0.724,0.547,[0.605 0.419 0.616],0.559
+cars,rf,pruned_decode_7,0.782,0.628,[0.662 0.511 0.711],0.656
+cars,svm,pruned_decode_5,0.507,0.342,[0.353 0.228 0.445],0.264
+cars,svm,pruned_decode_7,0.525,0.357,[0.369 0.258 0.445],0.291
+cars,knn,pruned_decode_5,0.526,0.36,[0.315 0.396 0.368],0.289
+cars,knn,pruned_decode_7,0.553,0.381,[0.385 0.394 0.363],0.309
+cars,mlp,pruned_decode_5,0.561,0.387,[0.381 0.302 0.479],0.341
+cars,mlp,pruned_decode_7,0.639,0.471,[0.454 0.437 0.523],0.458
+churn,logreg,pruned_decode_5,0.877,0.78,[0.783 0.778],0.754
+churn,logreg,pruned_decode_7,0.937,0.882,[0.886 0.877],0.874
+churn,gaussian,pruned_decode_5,0.902,0.82,[0.837 0.804],0.802
+churn,gaussian,pruned_decode_7,0.928,0.865,[0.876 0.855],0.856
+churn,rf,pruned_decode_5,0.632,0.461,[0.435 0.487],0.277
+churn,rf,pruned_decode_7,0.711,0.55,[0.569 0.532],0.421
+churn,svm,pruned_decode_5,0.689,0.519,[0.466 0.572],0.385
+churn,svm,pruned_decode_7,0.689,0.519,[0.466 0.572],0.385
+churn,knn,pruned_decode_5,0.637,0.462,[0.515 0.41 ],0.266
+churn,knn,pruned_decode_7,0.741,0.588,[0.603 0.574],0.482
+churn,mlp,pruned_decode_5,0.791,0.653,[0.668 0.638],0.58
+churn,mlp,pruned_decode_7,0.851,0.739,[0.762 0.716],0.7
+clean1,gaussian,pruned_decode_5,0.682,0.516,[0.536 0.496],0.364
+clean1,gaussian,pruned_decode_7,0.734,0.564,[0.645 0.484],0.445
+clean1,rf,pruned_decode_5,0.912,0.838,[0.844 0.832],0.824
+clean1,rf,pruned_decode_7,0.923,0.856,[0.862 0.851],0.845
+clean1,mlp,pruned_decode_5,0.77,0.626,[0.633 0.619],0.54
+clean1,mlp,pruned_decode_7,0.782,0.641,[0.653 0.629],0.563
+clean2,gaussian,pruned_decode_5,0.652,0.326,[0.652 0.   ],0.0
+clean2,gaussian,pruned_decode_7,0.665,0.363,[0.657 0.069],0.068
+clean2,rf,pruned_decode_5,0.998,0.997,[0.997 0.997],0.997
+clean2,rf,pruned_decode_7,0.998,0.997,[0.997 0.997],0.997
+cloud,logreg,pruned_decode_5,0.583,0.428,[0.378 0.377 0.549 0.407],0.427
+cloud,logreg,pruned_decode_7,0.66,0.517,[0.502 0.471 0.665 0.429],0.538
+cloud,gaussian,pruned_decode_5,0.598,0.426,[0.412 0.425 0.371 0.498],0.444
+cloud,gaussian,pruned_decode_7,0.675,0.514,[0.513 0.472 0.456 0.615],0.556
+cloud,rf,pruned_decode_5,0.551,0.396,[0.333 0.354 0.437 0.458],0.379
+cloud,rf,pruned_decode_7,0.675,0.516,[0.466 0.512 0.511 0.577],0.549
+cloud,svm,pruned_decode_5,0.498,0.624,[1.    1.    0.    0.498],0.0
+cloud,svm,pruned_decode_7,0.498,0.624,[1.    1.    0.    0.498],0.0
+cloud,knn,pruned_decode_5,0.487,0.32,[0.245 0.333 0.346 0.355],0.304
+cloud,knn,pruned_decode_7,0.549,0.368,[0.238 0.408 0.417 0.41 ],0.387
+cloud,mlp,pruned_decode_5,0.519,0.356,[0.307 0.37  0.419 0.326],0.341
+cloud,mlp,pruned_decode_7,0.599,0.42,[0.32  0.447 0.453 0.461],0.446
+coil2000,logreg,pruned_decode_5,0.619,0.448,[0.437 0.459],0.24
+coil2000,logreg,pruned_decode_7,0.608,0.433,[0.479 0.387],0.211
+coil2000,gaussian,pruned_decode_5,0.571,0.384,[0.286 0.483],0.096
+coil2000,gaussian,pruned_decode_7,0.614,0.43,[0.341 0.518],0.193
+coil2000,rf,pruned_decode_5,,1.0,[1. 1.],
+coil2000,rf,pruned_decode_7,,1.0,[1. 1.],
+coil2000,svm,pruned_decode_5,0.587,0.294,[0.587 0.   ],0.0
+coil2000,svm,pruned_decode_7,0.587,0.294,[0.587 0.   ],0.0
+coil2000,knn,pruned_decode_5,,1.0,[1. 1.],
+coil2000,knn,pruned_decode_7,,1.0,[1. 1.],
+coil2000,mlp,pruned_decode_5,0.735,0.535,[0.681 0.389],0.411
+coil2000,mlp,pruned_decode_7,0.699,0.52,[0.609 0.432],0.365
+dis,logreg,pruned_decode_5,0.527,0.34,[0.448 0.232],0.039
+dis,logreg,pruned_decode_7,0.632,0.462,[0.465 0.458],0.264
+dis,gaussian,pruned_decode_5,0.746,0.594,[0.576 0.613],0.492
+dis,gaussian,pruned_decode_7,0.804,0.672,[0.68  0.664],0.608
+dis,rf,pruned_decode_5,0.888,0.798,[0.794 0.803],0.776
+dis,rf,pruned_decode_7,0.888,0.798,[0.794 0.803],0.776
+dis,svm,pruned_decode_5,0.466,0.299,[0.242 0.356],-0.031
+dis,svm,pruned_decode_7,0.466,0.299,[0.242 0.356],-0.031
+dis,knn,pruned_decode_5,,1.0,[1. 1.],
+dis,knn,pruned_decode_7,,1.0,[1. 1.],
+dis,mlp,pruned_decode_5,0.5,0.25,[0.  0.5],0.0
+dis,mlp,pruned_decode_7,0.5,0.25,[0.  0.5],0.0
+ecoli,logreg,pruned_decode_5,0.611,0.436,[0.422 0.488 0.409 0.427 0.433],0.503
+ecoli,logreg,pruned_decode_7,0.681,0.515,[0.482 0.55  0.493 0.549 0.502],0.593
+ecoli,gaussian,pruned_decode_5,0.619,0.273,[0.    0.46  0.441 0.465 0.   ],0.428
+ecoli,gaussian,pruned_decode_7,0.685,0.427,[0.353 0.542 0.508 0.519 0.214],0.523
+ecoli,rf,pruned_decode_5,0.775,0.619,[0.607 0.709 0.665 0.559 0.553],0.711
+ecoli,rf,pruned_decode_7,0.853,0.73,[0.744 0.81  0.798 0.667 0.633],0.812
+ecoli,svm,pruned_decode_5,0.628,0.445,[0.488 0.522 0.395 0.387 0.433],0.522
+ecoli,svm,pruned_decode_7,0.671,0.497,[0.573 0.544 0.468 0.435 0.464],0.579
+ecoli,knn,pruned_decode_5,0.602,0.43,[0.408 0.472 0.368 0.539 0.362],0.49
+ecoli,knn,pruned_decode_7,0.667,0.499,[0.495 0.531 0.406 0.585 0.476],0.573
+ecoli,mlp,pruned_decode_5,0.592,0.418,[0.401 0.439 0.423 0.422 0.407],0.483
+ecoli,mlp,pruned_decode_7,0.697,0.535,[0.564 0.526 0.514 0.524 0.549],0.619
+flags,logreg,pruned_decode_5,0.484,0.281,[0.108 0.4   0.146 0.419 0.333],0.344
+flags,logreg,pruned_decode_7,0.533,0.341,[0.262 0.533 0.171 0.297 0.44 ],0.402
+flags,gaussian,pruned_decode_5,0.93,0.703,[0.895 0.75  1.    0.    0.868],0.871
+flags,gaussian,pruned_decode_7,0.899,0.673,[0.859 0.75  1.    0.    0.757],0.804
+flags,rf,pruned_decode_5,0.506,0.282,[0.474 0.391 0.25  0.293 0.   ],0.31
+flags,rf,pruned_decode_7,0.654,0.374,[0.654 0.611 0.25  0.353 0.   ],0.523
+flags,svm,pruned_decode_5,0.429,0.262,[0.34  0.264 0.444 0.167 0.097],0.139
+flags,svm,pruned_decode_7,0.406,0.291,[0.141 0.264 0.444 0.167 0.438],0.194
+flags,knn,pruned_decode_5,0.369,0.115,[0.043 0.389 0.061 0.    0.083],0.053
+flags,knn,pruned_decode_7,0.403,0.256,[0.318 0.212 0.    0.    0.75 ],0.1
+flags,mlp,pruned_decode_5,0.478,0.29,[0.354 0.462 0.267 0.    0.367],0.322
+flags,mlp,pruned_decode_7,0.536,0.304,[0.371 0.472 0.108 0.376 0.193],0.374
+glass2,logreg,pruned_decode_5,0.627,0.45,[0.385 0.514],0.24
+glass2,logreg,pruned_decode_7,0.653,0.484,[0.496 0.472],0.313
+glass2,gaussian,pruned_decode_5,0.73,0.566,[0.505 0.627],0.452
+glass2,gaussian,pruned_decode_7,0.78,0.633,[0.584 0.681],0.554
+glass2,rf,pruned_decode_5,0.858,0.751,[0.745 0.757],0.716
+glass2,rf,pruned_decode_7,0.85,0.738,[0.723 0.753],0.699
+glass2,svm,pruned_decode_5,0.607,0.396,[0.241 0.551],0.18
+glass2,svm,pruned_decode_7,0.691,0.527,[0.51  0.544],0.38
+glass2,knn,pruned_decode_5,0.645,0.473,[0.432 0.514],0.285
+glass2,knn,pruned_decode_7,0.691,0.526,[0.5   0.552],0.379
+glass2,mlp,pruned_decode_5,0.581,0.388,[0.276 0.501],0.143
+glass2,mlp,pruned_decode_7,0.622,0.443,[0.374 0.512],0.233
+haberman,logreg,pruned_decode_5,0.884,0.792,[0.79  0.793],0.767
+haberman,logreg,pruned_decode_7,0.884,0.792,[0.79  0.793],0.767
+haberman,gaussian,pruned_decode_5,0.842,0.726,[0.741 0.71 ],0.682
+haberman,gaussian,pruned_decode_7,0.884,0.792,[0.793 0.792],0.769
+haberman,rf,pruned_decode_5,0.878,0.783,[0.787 0.779],0.756
+haberman,rf,pruned_decode_7,0.906,0.828,[0.83  0.827],0.812
+haberman,svm,pruned_decode_5,0.595,0.404,[0.298 0.511],0.194
+haberman,svm,pruned_decode_7,0.595,0.404,[0.298 0.511],0.194
+haberman,knn,pruned_decode_5,0.588,0.406,[0.327 0.484],0.167
+haberman,knn,pruned_decode_7,0.637,0.46,[0.399 0.522],0.269
+haberman,mlp,pruned_decode_5,0.559,0.382,[0.322 0.443],0.116
+haberman,mlp,pruned_decode_7,0.608,0.426,[0.35  0.503],0.213
+hepatitis,logreg,pruned_decode_5,0.759,0.611,[0.606 0.616],0.518
+hepatitis,logreg,pruned_decode_7,0.847,0.734,[0.75  0.718],0.694
+hepatitis,gaussian,pruned_decode_5,0.619,0.448,[0.465 0.43 ],0.241
+hepatitis,gaussian,pruned_decode_7,0.635,0.465,[0.45 0.48],0.27
+hepatitis,rf,pruned_decode_5,0.569,0.387,[0.307 0.467],0.128
+hepatitis,rf,pruned_decode_7,0.724,0.565,[0.537 0.593],0.445
+hepatitis,svm,pruned_decode_5,0.554,0.277,[0.    0.554],0.0
+hepatitis,svm,pruned_decode_7,0.554,0.277,[0.    0.554],0.0
+hepatitis,knn,pruned_decode_5,0.591,0.408,[0.491 0.324],0.188
+hepatitis,knn,pruned_decode_7,0.646,0.477,[0.483 0.471],0.293
+hepatitis,mlp,pruned_decode_5,0.534,0.355,[0.275 0.434],0.076
+hepatitis,mlp,pruned_decode_7,0.637,0.464,[0.417 0.51 ],0.279
+hypothyroid,logreg,pruned_decode_5,0.678,0.512,[0.487 0.536],0.353
+hypothyroid,logreg,pruned_decode_7,0.711,0.55,[0.574 0.527],0.425
+hypothyroid,gaussian,pruned_decode_5,0.9,0.816,[0.8   0.833],0.798
+hypothyroid,gaussian,pruned_decode_7,0.9,0.816,[0.8   0.833],0.798
+hypothyroid,rf,pruned_decode_5,1.0,1.0,[1. 1.],1.0
+hypothyroid,rf,pruned_decode_7,1.0,1.0,[1. 1.],1.0
+hypothyroid,svm,pruned_decode_5,0.549,0.374,[0.323 0.425],0.106
+hypothyroid,svm,pruned_decode_7,0.549,0.374,[0.323 0.425],0.106
+hypothyroid,knn,pruned_decode_5,0.941,0.875,[0.833 0.917],0.866
+hypothyroid,knn,pruned_decode_7,0.941,0.875,[0.833 0.917],0.866
+hypothyroid,mlp,pruned_decode_5,0.565,0.282,[0.    0.565],0.0
+hypothyroid,mlp,pruned_decode_7,0.565,0.282,[0.    0.565],0.0
+ionosphere,logreg,pruned_decode_5,0.726,0.568,[0.588 0.549],0.454
+ionosphere,logreg,pruned_decode_7,0.788,0.651,[0.654 0.647],0.578
+ionosphere,gaussian,pruned_decode_5,0.707,0.53,[0.44  0.619],0.384
+ionosphere,gaussian,pruned_decode_7,0.764,0.61,[0.554 0.667],0.514
+ionosphere,rf,pruned_decode_5,0.834,0.714,[0.701 0.727],0.667
+ionosphere,rf,pruned_decode_7,0.869,0.768,[0.749 0.786],0.737
+ionosphere,svm,pruned_decode_5,0.796,0.656,[0.619 0.694],0.587
+ionosphere,svm,pruned_decode_7,0.852,0.742,[0.735 0.748],0.703
+ionosphere,knn,pruned_decode_5,0.681,0.516,[0.512 0.52 ],0.368
+ionosphere,knn,pruned_decode_7,0.718,0.559,[0.585 0.533],0.454
+ionosphere,mlp,pruned_decode_5,0.695,0.532,[0.508 0.556],0.388
+ionosphere,mlp,pruned_decode_7,0.735,0.58,[0.585 0.576],0.471
+iris,logreg,pruned_decode_5,0.714,0.558,[0.627 0.536 0.51 ],0.561
+iris,logreg,pruned_decode_7,0.831,0.712,[0.742 0.711 0.682],0.739
+iris,gaussian,pruned_decode_5,0.747,0.601,[0.616 0.59  0.598],0.573
+iris,gaussian,pruned_decode_7,0.811,0.688,[0.706 0.68  0.677],0.68
+iris,rf,pruned_decode_5,0.943,0.892,[0.924 0.886 0.866],0.913
+iris,rf,pruned_decode_7,0.943,0.892,[0.924 0.886 0.866],0.913
+iris,svm,pruned_decode_5,0.632,0.456,[0.375 0.475 0.519],0.404
+iris,svm,pruned_decode_7,0.685,0.522,[0.434 0.514 0.619],0.499
+iris,knn,pruned_decode_5,0.641,0.454,[0.356 0.494 0.512],0.417
+iris,knn,pruned_decode_7,0.714,0.543,[0.441 0.566 0.621],0.539
+iris,mlp,pruned_decode_5,0.567,0.39,[0.311 0.403 0.457],0.316
+iris,mlp,pruned_decode_7,0.652,0.482,[0.418 0.482 0.547],0.449
+irish,logreg,pruned_decode_5,0.618,0.447,[0.442 0.452],0.236
+irish,logreg,pruned_decode_7,0.669,0.502,[0.499 0.506],0.338
+irish,gaussian,pruned_decode_5,0.603,0.432,[0.429 0.434],0.206
+irish,gaussian,pruned_decode_7,0.684,0.518,[0.551 0.484],0.37
+irish,rf,pruned_decode_5,0.942,0.89,[0.888 0.892],0.883
+irish,rf,pruned_decode_7,0.978,0.956,[0.954 0.959],0.956
+irish,svm,pruned_decode_5,0.709,0.549,[0.528 0.57 ],0.417
+irish,svm,pruned_decode_7,0.753,0.603,[0.592 0.614],0.505
+irish,knn,pruned_decode_5,0.626,0.455,[0.465 0.445],0.251
+irish,knn,pruned_decode_7,0.702,0.542,[0.533 0.55 ],0.405
+irish,mlp,pruned_decode_5,0.872,0.774,[0.774 0.773],0.746
+irish,mlp,pruned_decode_7,0.928,0.864,[0.857 0.872],0.855
+labor,logreg,pruned_decode_5,0.864,0.76,[0.75  0.769],0.727
+labor,logreg,pruned_decode_7,0.864,0.76,[0.75  0.769],0.727
+labor,gaussian,pruned_decode_5,0.889,0.8,[0.8 0.8],0.78
+labor,gaussian,pruned_decode_7,0.889,0.8,[0.8 0.8],0.78
+labor,rf,pruned_decode_5,1.0,1.0,[1. 1.],1.0
+labor,rf,pruned_decode_7,1.0,1.0,[1. 1.],1.0
+labor,svm,pruned_decode_5,0.612,0.439,[0.472 0.406],0.322
+labor,svm,pruned_decode_7,0.653,0.484,[0.5   0.469],0.38
+labor,knn,pruned_decode_5,0.375,0.231,[0.231 0.231],-0.231
+labor,knn,pruned_decode_7,0.469,0.304,[0.346 0.261],-0.071
+labor,mlp,pruned_decode_5,0.593,0.422,[0.429 0.415],0.187
+labor,mlp,pruned_decode_7,0.525,0.35,[0.282 0.417],0.046
+lupus,logreg,pruned_decode_5,0.969,0.94,[0.938 0.943],0.938
+lupus,logreg,pruned_decode_7,0.969,0.94,[0.938 0.943],0.938
+lupus,gaussian,pruned_decode_5,0.739,0.584,[0.612 0.557],0.477
+lupus,gaussian,pruned_decode_7,0.828,0.706,[0.719 0.692],0.655
+lupus,rf,pruned_decode_5,0.672,0.466,[0.611 0.321],0.315
+lupus,rf,pruned_decode_7,0.749,0.587,[0.654 0.52 ],0.486
+lupus,svm,pruned_decode_5,0.491,0.246,[0.491 0.   ],0.0
+lupus,svm,pruned_decode_7,0.491,0.246,[0.491 0.   ],0.0
+lupus,knn,pruned_decode_5,0.688,0.524,[0.533 0.516],0.377
+lupus,knn,pruned_decode_7,0.688,0.524,[0.533 0.516],0.377
+lupus,mlp,pruned_decode_5,0.596,0.416,[0.485 0.346],0.191
+lupus,mlp,pruned_decode_7,0.669,0.502,[0.499 0.505],0.337
+magic,logreg,pruned_decode_5,0.841,0.726,[0.74  0.711],0.682
+magic,logreg,pruned_decode_7,0.856,0.748,[0.762 0.734],0.712
+magic,gaussian,pruned_decode_5,0.543,0.272,[0.    0.543],0.0
+magic,gaussian,pruned_decode_7,0.543,0.272,[0.    0.543],0.0
+magic,rf,pruned_decode_5,0.693,0.451,[0.243 0.659],0.27
+magic,rf,pruned_decode_7,0.693,0.451,[0.243 0.659],0.27
+magic,svm,pruned_decode_5,0.712,0.552,[0.53  0.573],0.434
+magic,svm,pruned_decode_7,0.815,0.686,[0.705 0.667],0.628
+magic,knn,pruned_decode_5,0.679,0.498,[0.408 0.588],0.332
+magic,knn,pruned_decode_7,0.729,0.563,[0.497 0.629],0.441
+magic,mlp,pruned_decode_5,0.648,0.452,[0.329 0.575],0.259
+magic,mlp,pruned_decode_7,0.671,0.479,[0.362 0.596],0.309
+mushroom,logreg,pruned_decode_5,0.631,0.458,[0.5   0.415],0.338
+mushroom,logreg,pruned_decode_7,0.752,0.592,[0.526 0.657],0.484
+mushroom,gaussian,pruned_decode_5,0.745,0.59,[0.632 0.548],0.483
+mushroom,gaussian,pruned_decode_7,0.718,0.558,[0.592 0.523],0.431
+mushroom,rf,pruned_decode_5,0.683,0.518,[0.536 0.5  ],0.384
+mushroom,rf,pruned_decode_7,0.683,0.51,[0.573 0.448],0.35
+mushroom,svm,pruned_decode_5,0.469,0.306,[0.322 0.291],-0.025
+mushroom,svm,pruned_decode_7,0.497,0.33,[0.327 0.333],0.015
+mushroom,knn,pruned_decode_5,0.603,0.432,[0.432 0.432],0.226
+mushroom,knn,pruned_decode_7,0.625,0.451,[0.407 0.495],0.243
+mushroom,mlp,pruned_decode_5,0.469,0.302,[0.25  0.355],-0.071
+mushroom,mlp,pruned_decode_7,0.602,0.428,[0.392 0.464],0.205
+new_thyroid,logreg,pruned_decode_5,0.702,0.533,[0.487 0.538 0.573],0.534
+new_thyroid,logreg,pruned_decode_7,0.787,0.635,[0.57  0.648 0.687],0.661
+new_thyroid,gaussian,pruned_decode_5,0.771,0.634,[0.57  0.674 0.657],0.62
+new_thyroid,gaussian,pruned_decode_7,0.839,0.717,[0.7   0.705 0.747],0.733
+new_thyroid,rf,pruned_decode_5,0.951,0.884,[0.906 0.816 0.929],0.916
+new_thyroid,rf,pruned_decode_7,0.964,0.911,[0.931 0.853 0.948],0.938
+new_thyroid,svm,pruned_decode_5,0.571,0.402,[0.37  0.347 0.49 ],0.349
+new_thyroid,svm,pruned_decode_7,0.663,0.501,[0.47  0.469 0.564],0.483
+new_thyroid,knn,pruned_decode_5,0.536,0.355,[0.307 0.347 0.412],0.277
+new_thyroid,knn,pruned_decode_7,0.598,0.426,[0.422 0.424 0.431],0.384
+new_thyroid,mlp,pruned_decode_5,0.562,0.268,[0.    0.346 0.457],0.173
+new_thyroid,mlp,pruned_decode_7,0.618,0.422,[0.363 0.431 0.471],0.302
+page_blocks,logreg,pruned_decode_5,0.616,0.35,[0.    0.501 0.49  0.353 0.406],0.468
+page_blocks,logreg,pruned_decode_7,0.654,0.386,[0.    0.547 0.5   0.422 0.462],0.521
+page_blocks,gaussian,pruned_decode_5,0.732,0.421,[0.362 0.477 0.647 0.    0.618],0.603
+page_blocks,gaussian,pruned_decode_7,0.8,0.518,[0.552 0.578 0.683 0.057 0.72 ],0.701
+page_blocks,rf,pruned_decode_5,0.868,0.718,[0.727 0.697 0.613 0.998 0.553],0.813
+page_blocks,rf,pruned_decode_7,0.924,0.792,[0.846 0.823 0.693 0.998 0.602],0.889
+page_blocks,svm,pruned_decode_5,0.557,0.363,[0.191 0.463 0.38  0.354 0.428],0.433
+page_blocks,svm,pruned_decode_7,0.632,0.454,[0.343 0.556 0.455 0.453 0.462],0.529
+page_blocks,knn,pruned_decode_5,0.514,0.348,[0.288 0.366 0.389 0.351 0.346],0.386
+page_blocks,knn,pruned_decode_7,0.581,0.412,[0.33  0.469 0.419 0.433 0.41 ],0.469
+page_blocks,mlp,pruned_decode_5,0.572,0.364,[0.441 0.44  0.39  0.203 0.346],0.42
+page_blocks,mlp,pruned_decode_7,0.645,0.459,[0.455 0.573 0.452 0.356 0.46 ],0.535
+penguins,logreg,pruned_decode_5,0.691,0.531,[0.552 0.497 0.543],0.534
+penguins,logreg,pruned_decode_7,0.778,0.631,[0.672 0.651 0.571],0.658
+penguins,gaussian,pruned_decode_5,0.735,0.577,[0.593 0.554 0.585],0.572
+penguins,gaussian,pruned_decode_7,0.774,0.635,[0.615 0.651 0.64 ],0.645
+penguins,rf,pruned_decode_5,0.781,0.64,[0.654 0.61  0.656],0.669
+penguins,rf,pruned_decode_7,0.816,0.683,[0.726 0.633 0.691],0.719
+penguins,svm,pruned_decode_5,0.717,0.545,[0.646 0.558 0.431],0.561
+penguins,svm,pruned_decode_7,0.771,0.625,[0.686 0.61  0.578],0.651
+penguins,knn,pruned_decode_5,0.653,0.487,[0.518 0.432 0.51 ],0.478
+penguins,knn,pruned_decode_7,0.709,0.547,[0.603 0.511 0.527],0.56
+penguins,mlp,pruned_decode_5,0.636,0.465,[0.418 0.487 0.49 ],0.434
+penguins,mlp,pruned_decode_7,0.727,0.567,[0.609 0.559 0.533],0.579
+phoneme,logreg,pruned_decode_5,0.617,0.446,[0.435 0.456],0.233
+phoneme,logreg,pruned_decode_7,0.656,0.488,[0.475 0.5  ],0.311
+phoneme,gaussian,pruned_decode_5,0.678,0.508,[0.556 0.46 ],0.349
+phoneme,gaussian,pruned_decode_7,0.736,0.583,[0.589 0.577],0.473
+phoneme,rf,pruned_decode_5,0.75,0.598,[0.628 0.569],0.498
+phoneme,rf,pruned_decode_7,0.785,0.646,[0.655 0.636],0.569
+phoneme,svm,pruned_decode_5,0.616,0.444,[0.433 0.456],0.231
+phoneme,svm,pruned_decode_7,0.664,0.496,[0.508 0.484],0.327
+phoneme,knn,pruned_decode_5,0.621,0.432,[0.533 0.332],0.226
+phoneme,knn,pruned_decode_7,0.69,0.523,[0.565 0.481],0.374
+phoneme,mlp,pruned_decode_5,0.577,0.392,[0.483 0.301],0.141
+phoneme,mlp,pruned_decode_7,0.643,0.473,[0.503 0.442],0.283
+prnn_crabs,logreg,pruned_decode_5,0.598,0.425,[0.454 0.396],0.204
+prnn_crabs,logreg,pruned_decode_7,0.677,0.511,[0.533 0.489],0.36
+prnn_crabs,gaussian,pruned_decode_5,0.669,0.502,[0.497 0.508],0.338
+prnn_crabs,gaussian,pruned_decode_7,0.708,0.548,[0.53  0.565],0.416
+prnn_crabs,rf,pruned_decode_5,0.713,0.552,[0.587 0.517],0.429
+prnn_crabs,rf,pruned_decode_7,0.752,0.602,[0.596 0.608],0.504
+prnn_crabs,svm,pruned_decode_5,0.605,0.434,[0.422 0.445],0.209
+prnn_crabs,svm,pruned_decode_7,0.674,0.506,[0.476 0.537],0.346
+prnn_crabs,knn,pruned_decode_5,0.576,0.404,[0.4   0.409],0.152
+prnn_crabs,knn,pruned_decode_7,0.641,0.472,[0.478 0.465],0.282
+prnn_crabs,mlp,pruned_decode_5,0.571,0.396,[0.442 0.351],0.152
+prnn_crabs,mlp,pruned_decode_7,0.61,0.437,[0.468 0.406],0.226
+prnn_synth,logreg,pruned_decode_5,0.588,0.402,[0.493 0.312],0.171
+prnn_synth,logreg,pruned_decode_7,0.652,0.475,[0.545 0.404],0.301
+prnn_synth,gaussian,pruned_decode_5,0.677,0.51,[0.537 0.484],0.353
+prnn_synth,gaussian,pruned_decode_7,0.677,0.51,[0.537 0.484],0.353
+prnn_synth,rf,pruned_decode_5,0.679,0.514,[0.502 0.526],0.362
+prnn_synth,rf,pruned_decode_7,0.773,0.629,[0.647 0.611],0.544
+prnn_synth,svm,pruned_decode_5,0.616,0.444,[0.438 0.451],0.232
+prnn_synth,svm,pruned_decode_7,0.674,0.506,[0.534 0.479],0.347
+prnn_synth,knn,pruned_decode_5,0.612,0.43,[0.511 0.349],0.222
+prnn_synth,knn,pruned_decode_7,0.642,0.473,[0.45  0.495],0.286
+prnn_synth,mlp,pruned_decode_5,0.549,0.378,[0.392 0.365],0.098
+prnn_synth,mlp,pruned_decode_7,0.591,0.416,[0.373 0.459],0.182
+profb,logreg,pruned_decode_5,0.995,0.991,[0.991 0.991],0.991
+profb,logreg,pruned_decode_7,0.995,0.991,[0.991 0.991],0.991
+profb,gaussian,pruned_decode_5,0.677,0.506,[0.56  0.451],0.353
+profb,gaussian,pruned_decode_7,0.781,0.641,[0.64  0.642],0.562
+profb,rf,pruned_decode_5,0.623,0.446,[0.507 0.385],0.237
+profb,rf,pruned_decode_7,0.677,0.512,[0.492 0.531],0.359
+profb,svm,pruned_decode_5,0.647,0.473,[0.526 0.419],0.296
+profb,svm,pruned_decode_7,0.647,0.473,[0.526 0.419],0.296
+profb,knn,pruned_decode_5,0.552,0.366,[0.462 0.27 ],0.091
+profb,knn,pruned_decode_7,0.582,0.388,[0.507 0.268],0.149
+profb,mlp,pruned_decode_5,0.55,0.32,[0.521 0.119],0.067
+profb,mlp,pruned_decode_7,0.593,0.408,[0.498 0.318],0.173
+ring,logreg,pruned_decode_5,0.491,0.246,[0.491 0.   ],0.0
+ring,logreg,pruned_decode_7,0.491,0.246,[0.491 0.   ],0.0
+ring,gaussian,pruned_decode_5,0.554,0.277,[0.554 0.   ],0.0
+ring,gaussian,pruned_decode_7,0.554,0.277,[0.554 0.   ],0.0
+ring,rf,pruned_decode_5,0.531,0.266,[0.531 0.   ],0.0
+ring,rf,pruned_decode_7,0.531,0.266,[0.531 0.   ],0.0
+ring,svm,pruned_decode_5,0.493,0.246,[0.493 0.   ],0.0
+ring,svm,pruned_decode_7,0.493,0.246,[0.493 0.   ],0.0
+ring,knn,pruned_decode_5,0.607,0.422,[0.51  0.333],0.195
+ring,knn,pruned_decode_7,0.612,0.426,[0.521 0.33 ],0.205
+ring,mlp,pruned_decode_5,0.519,0.26,[0.519 0.   ],0.0
+ring,mlp,pruned_decode_7,0.519,0.26,[0.519 0.   ],0.0
+saheart,logreg,pruned_decode_5,0.625,0.452,[0.42  0.485],0.245
+saheart,logreg,pruned_decode_7,0.674,0.507,[0.488 0.526],0.346
+saheart,gaussian,pruned_decode_5,0.59,0.419,[0.423 0.415],0.184
+saheart,gaussian,pruned_decode_7,0.66,0.491,[0.463 0.519],0.317
+saheart,rf,pruned_decode_5,0.679,0.514,[0.532 0.495],0.359
+saheart,rf,pruned_decode_7,0.752,0.601,[0.621 0.582],0.505
+saheart,svm,pruned_decode_5,0.561,0.389,[0.407 0.371],0.125
+saheart,svm,pruned_decode_7,0.581,0.404,[0.346 0.462],0.156
+saheart,knn,pruned_decode_5,0.55,0.345,[0.496 0.194],0.076
+saheart,knn,pruned_decode_7,0.57,0.373,[0.499 0.247],0.119
+saheart,mlp,pruned_decode_5,0.575,0.403,[0.416 0.39 ],0.149
+saheart,mlp,pruned_decode_7,0.614,0.442,[0.445 0.44 ],0.228
+schizo,logreg,pruned_decode_5,0.602,0.433,[0.428 0.415 0.457],0.4
+schizo,logreg,pruned_decode_7,0.727,0.572,[0.588 0.559 0.57 ],0.588
+schizo,gaussian,pruned_decode_5,0.653,0.481,[0.458 0.498 0.486],0.436
+schizo,gaussian,pruned_decode_7,0.713,0.55,[0.496 0.572 0.581],0.53
+schizo,rf,pruned_decode_5,0.613,0.44,[0.515 0.39  0.414],0.397
+schizo,rf,pruned_decode_7,0.673,0.513,[0.519 0.487 0.533],0.487
+schizo,svm,pruned_decode_5,0.515,0.545,[0.175 1.    0.459],0.052
+schizo,svm,pruned_decode_7,0.515,0.545,[0.175 1.    0.459],0.052
+schizo,knn,pruned_decode_5,0.54,0.35,[0.299 0.431 0.32 ],0.228
+schizo,knn,pruned_decode_7,0.586,0.418,[0.369 0.44  0.444],0.329
+schizo,mlp,pruned_decode_5,0.594,0.421,[0.408 0.432 0.422],0.35
+schizo,mlp,pruned_decode_7,0.673,0.509,[0.474 0.516 0.537],0.479
+sleep,logreg,pruned_decode_5,0.553,0.315,[0.417 0.    0.366 0.341 0.453],0.394
+sleep,logreg,pruned_decode_7,0.681,0.483,[0.582 0.355 0.482 0.486 0.511],0.567
+sleep,gaussian,pruned_decode_5,0.627,0.285,[0.575 0.    0.373 0.475 0.   ],0.447
+sleep,gaussian,pruned_decode_7,0.725,0.46,[0.658 0.129 0.518 0.591 0.403],0.603
+sleep,rf,pruned_decode_5,0.511,0.23,[0.452 0.    0.285 0.415 0.   ],0.263
+sleep,rf,pruned_decode_7,0.625,0.331,[0.528 0.    0.482 0.492 0.155],0.436
+sleep,svm,pruned_decode_5,0.504,0.278,[0.349 0.    0.35  0.28  0.412],0.323
+sleep,svm,pruned_decode_7,0.538,0.299,[0.405 0.    0.35  0.353 0.385],0.364
+sleep,knn,pruned_decode_5,0.626,0.263,[0.453 0.    0.519 0.342 0.   ],0.391
+sleep,knn,pruned_decode_7,0.668,0.356,[0.533 0.    0.528 0.414 0.303],0.471
+sleep,mlp,pruned_decode_5,0.543,0.291,[0.433 0.    0.333 0.371 0.32 ],0.343
+sleep,mlp,pruned_decode_7,0.59,0.331,[0.477 0.    0.373 0.418 0.385],0.405
+sonar,logreg,pruned_decode_5,0.672,0.506,[0.525 0.486],0.344
+sonar,logreg,pruned_decode_7,0.717,0.558,[0.585 0.53 ],0.435
+sonar,gaussian,pruned_decode_5,0.724,0.567,[0.562 0.572],0.45
+sonar,gaussian,pruned_decode_7,0.781,0.639,[0.66  0.618],0.56
+sonar,rf,pruned_decode_5,0.749,0.594,[0.638 0.549],0.493
+sonar,rf,pruned_decode_7,0.791,0.652,[0.679 0.625],0.579
+sonar,knn,pruned_decode_5,0.659,0.481,[0.555 0.407],0.311
+sonar,knn,pruned_decode_7,0.692,0.528,[0.555 0.5  ],0.382
+sonar,mlp,pruned_decode_5,0.68,0.509,[0.563 0.456],0.359
+sonar,mlp,pruned_decode_7,0.689,0.516,[0.582 0.451],0.376
+spambase,knn,pruned_decode_5,0.605,0.416,[0.518 0.314],0.206
+spambase,knn,pruned_decode_7,0.636,0.448,[0.55  0.345],0.268
+spambase,mlp,pruned_decode_5,0.626,0.448,[0.511 0.385],0.247
+spambase,mlp,pruned_decode_7,0.672,0.499,[0.561 0.436],0.34
+spectf,gaussian,pruned_decode_5,0.755,0.594,[0.524 0.664],0.488
+spectf,gaussian,pruned_decode_7,0.761,0.588,[0.486 0.691],0.487
+spectf,rf,pruned_decode_5,0.589,0.294,[0.    0.589],0.0
+spectf,rf,pruned_decode_7,0.719,0.548,[0.471 0.625],0.41
+spectf,svm,pruned_decode_5,0.688,0.521,[0.482 0.56 ],0.375
+spectf,svm,pruned_decode_7,0.705,0.54,[0.49  0.589],0.409
+spectf,knn,pruned_decode_5,0.607,0.413,[0.298 0.528],0.186
+spectf,knn,pruned_decode_7,0.704,0.541,[0.512 0.57 ],0.404
+spectf,mlp,pruned_decode_5,0.668,0.501,[0.517 0.485],0.339
+spectf,mlp,pruned_decode_7,0.693,0.53,[0.513 0.547],0.385
+tae,logreg,pruned_decode_5,0.531,0.361,[0.369 0.347 0.366],0.281
+tae,logreg,pruned_decode_7,0.595,0.425,[0.417 0.466 0.392],0.381
+tae,gaussian,pruned_decode_5,0.67,0.506,[0.449 0.548 0.52 ],0.502
+tae,gaussian,pruned_decode_7,0.728,0.574,[0.557 0.586 0.579],0.58
+tae,rf,pruned_decode_5,0.68,0.469,[0.32  0.561 0.525],0.457
+tae,rf,pruned_decode_7,0.741,0.549,[0.42  0.646 0.58 ],0.567
+tae,svm,pruned_decode_5,0.572,0.413,[0.486 0.331 0.423],0.345
+tae,svm,pruned_decode_7,0.598,0.437,[0.493 0.391 0.428],0.378
+tae,knn,pruned_decode_5,0.528,0.36,[0.347 0.361 0.373],0.289
+tae,knn,pruned_decode_7,0.583,0.413,[0.391 0.426 0.421],0.372
+tae,mlp,pruned_decode_5,0.514,0.332,[0.238 0.353 0.406],0.247
+tae,mlp,pruned_decode_7,0.589,0.382,[0.199 0.458 0.489],0.348
+titanic,logreg,pruned_decode_5,0.576,0.404,[0.393 0.416],0.152
+titanic,logreg,pruned_decode_7,0.612,0.44,[0.447 0.434],0.225
+titanic,gaussian,pruned_decode_5,0.838,0.718,[0.748 0.689],0.674
+titanic,gaussian,pruned_decode_7,0.838,0.718,[0.748 0.689],0.674
+titanic,rf,pruned_decode_5,0.679,0.479,[0.343 0.614],0.335
+titanic,rf,pruned_decode_7,0.708,0.54,[0.481 0.6  ],0.407
+titanic,svm,pruned_decode_5,0.712,0.54,[0.616 0.465],0.428
+titanic,svm,pruned_decode_7,0.712,0.54,[0.616 0.465],0.428
+titanic,knn,pruned_decode_5,0.577,0.399,[0.461 0.337],0.153
+titanic,knn,pruned_decode_7,0.649,0.48,[0.49 0.47],0.298
+titanic,mlp,pruned_decode_5,0.528,0.358,[0.352 0.365],0.055
+titanic,mlp,pruned_decode_7,0.567,0.39,[0.448 0.333],0.137
+tokyo1,logreg,pruned_decode_5,0.718,0.56,[0.549 0.57 ],0.436
+tokyo1,logreg,pruned_decode_7,0.807,0.677,[0.668 0.686],0.615
+tokyo1,gaussian,pruned_decode_5,0.678,0.509,[0.462 0.555],0.368
+tokyo1,gaussian,pruned_decode_7,0.799,0.666,[0.668 0.663],0.599
+tokyo1,rf,pruned_decode_5,0.847,0.734,[0.72  0.748],0.693
+tokyo1,rf,pruned_decode_7,0.874,0.776,[0.764 0.788],0.747
+tokyo1,svm,pruned_decode_5,0.647,0.448,[0.318 0.577],0.257
+tokyo1,svm,pruned_decode_7,0.713,0.538,[0.452 0.623],0.404
+tokyo1,knn,pruned_decode_5,0.662,0.486,[0.419 0.552],0.319
+tokyo1,knn,pruned_decode_7,0.734,0.573,[0.519 0.627],0.465
+tokyo1,mlp,pruned_decode_5,0.672,0.503,[0.462 0.543],0.339
+tokyo1,mlp,pruned_decode_7,0.727,0.57,[0.566 0.575],0.453
+twonorm,logreg,pruned_decode_5,0.671,0.504,[0.515 0.494],0.342
+twonorm,logreg,pruned_decode_7,0.704,0.542,[0.548 0.537],0.408
+twonorm,gaussian,pruned_decode_5,0.67,0.504,[0.51  0.499],0.341
+twonorm,gaussian,pruned_decode_7,0.697,0.534,[0.542 0.527],0.394
+twonorm,rf,pruned_decode_5,0.667,0.498,[0.533 0.462],0.334
+twonorm,rf,pruned_decode_7,0.71,0.55,[0.573 0.527],0.422
+twonorm,svm,pruned_decode_5,0.67,0.504,[0.502 0.506],0.341
+twonorm,svm,pruned_decode_7,0.692,0.529,[0.53  0.528],0.384
+twonorm,knn,pruned_decode_5,0.657,0.49,[0.49 0.49],0.315
+twonorm,knn,pruned_decode_7,0.687,0.523,[0.536 0.51 ],0.374
+twonorm,mlp,pruned_decode_5,0.646,0.478,[0.483 0.472],0.292
+twonorm,mlp,pruned_decode_7,0.685,0.521,[0.521 0.521],0.37
+vehicle,logreg,pruned_decode_5,0.569,0.34,[0.129 0.351 0.512 0.366],0.379
+vehicle,logreg,pruned_decode_7,0.672,0.472,[0.329 0.463 0.575 0.519],0.535
+vehicle,gaussian,pruned_decode_5,0.694,0.497,[0.376 0.421 0.604 0.589],0.568
+vehicle,gaussian,pruned_decode_7,0.722,0.53,[0.383 0.492 0.609 0.634],0.607
+vehicle,rf,pruned_decode_5,0.688,0.485,[0.344 0.429 0.62  0.547],0.556
+vehicle,rf,pruned_decode_7,0.704,0.501,[0.342 0.448 0.666 0.547],0.581
+vehicle,svm,pruned_decode_5,0.604,0.41,[0.337 0.366 0.529 0.408],0.447
+vehicle,svm,pruned_decode_7,0.667,0.478,[0.412 0.417 0.585 0.496],0.535
+vehicle,knn,pruned_decode_5,0.432,0.198,[0.007 0.041 0.393 0.351],0.197
+vehicle,knn,pruned_decode_7,0.553,0.371,[0.259 0.349 0.443 0.433],0.391
+vehicle,mlp,pruned_decode_5,0.552,0.352,[0.224 0.342 0.473 0.367],0.367
+vehicle,mlp,pruned_decode_7,0.609,0.408,[0.274 0.387 0.519 0.451],0.45
+waveform_21,logreg,pruned_decode_5,0.863,0.765,[0.721 0.843 0.73 ],0.795
+waveform_21,logreg,pruned_decode_7,0.904,0.828,[0.782 0.882 0.819],0.856
+waveform_21,gaussian,pruned_decode_5,0.928,0.867,[0.89  0.885 0.827],0.89
+waveform_21,gaussian,pruned_decode_7,0.928,0.867,[0.89  0.885 0.827],0.89
+waveform_21,rf,pruned_decode_5,0.809,0.702,[0.638 0.828 0.639],0.709
+waveform_21,rf,pruned_decode_7,0.864,0.774,[0.697 0.876 0.75 ],0.79
+waveform_21,svm,pruned_decode_5,0.832,0.718,[0.694 0.803 0.656],0.748
+waveform_21,svm,pruned_decode_7,0.886,0.798,[0.755 0.863 0.776],0.828
+waveform_21,knn,pruned_decode_5,0.659,0.492,[0.464 0.507 0.505],0.473
+waveform_21,knn,pruned_decode_7,0.68,0.522,[0.466 0.6   0.501],0.511
+waveform_21,mlp,pruned_decode_5,0.902,0.821,[0.823 0.835 0.806],0.852
+waveform_21,mlp,pruned_decode_7,0.931,0.872,[0.881 0.87  0.865],0.896
+waveform_40,logreg,pruned_decode_5,0.753,0.603,[0.563 0.617 0.628],0.63
+waveform_40,logreg,pruned_decode_7,0.83,0.708,[0.677 0.721 0.725],0.745
+waveform_40,gaussian,pruned_decode_5,0.852,0.742,[0.765 0.702 0.76 ],0.778
+waveform_40,gaussian,pruned_decode_7,0.867,0.765,[0.767 0.754 0.774],0.799
+waveform_40,rf,pruned_decode_5,0.769,0.622,[0.584 0.616 0.666],0.652
+waveform_40,rf,pruned_decode_7,0.852,0.742,[0.721 0.747 0.759],0.778
+waveform_40,svm,pruned_decode_5,0.821,0.695,[0.693 0.728 0.665],0.731
+waveform_40,svm,pruned_decode_7,0.864,0.76,[0.756 0.764 0.76 ],0.795
+waveform_40,knn,pruned_decode_5,0.656,0.487,[0.424 0.495 0.543],0.485
+waveform_40,knn,pruned_decode_7,0.681,0.515,[0.478 0.507 0.561],0.522
+waveform_40,mlp,pruned_decode_5,0.719,0.56,[0.537 0.574 0.569],0.577
+waveform_40,mlp,pruned_decode_7,0.759,0.611,[0.59  0.644 0.6  ],0.638
+wine_recognition,logreg,pruned_decode_5,0.67,0.503,[0.502 0.489 0.517],0.503
+wine_recognition,logreg,pruned_decode_7,0.736,0.583,[0.592 0.595 0.562],0.601
+wine_recognition,gaussian,pruned_decode_5,0.669,0.492,[0.454 0.54  0.481],0.476
+wine_recognition,gaussian,pruned_decode_7,0.751,0.603,[0.605 0.589 0.615],0.618
+wine_recognition,rf,pruned_decode_5,0.74,0.592,[0.672 0.575 0.528],0.597
+wine_recognition,rf,pruned_decode_7,0.855,0.749,[0.769 0.741 0.736],0.78
+wine_recognition,svm,pruned_decode_5,0.617,0.439,[0.478 0.48  0.36 ],0.41
+wine_recognition,svm,pruned_decode_7,0.707,0.544,[0.532 0.564 0.536],0.554
+wine_recognition,knn,pruned_decode_5,0.604,0.429,[0.421 0.467 0.399],0.401
+wine_recognition,knn,pruned_decode_7,0.681,0.52,[0.553 0.483 0.523],0.52
+wine_recognition,mlp,pruned_decode_5,0.677,0.51,[0.494 0.53  0.506],0.512
+wine_recognition,mlp,pruned_decode_7,0.735,0.58,[0.576 0.588 0.575],0.6

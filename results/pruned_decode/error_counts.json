@@ -1,0 +1,26 @@
+{
+    "logreg": {
+        "pruned_decode_5": 0,
+        "pruned_decode_7": 0
+    },
+    "gaussian": {
+        "pruned_decode_5": 0,
+        "pruned_decode_7": 1
+    },
+    "rf": {
+        "pruned_decode_5": 0,
+        "pruned_decode_7": 0
+    },
+    "svm": {
+        "pruned_decode_5": 0,
+        "pruned_decode_7": 0
+    },
+    "knn": {
+        "pruned_decode_5": 0,
+        "pruned_decode_7": 0
+    },
+    "mlp": {
+        "pruned_decode_5": 0,
+        "pruned_decode_7": 0
+    }
+}

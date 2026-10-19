@@ -19,7 +19,7 @@
             "program": "${file}",
             "console": "integratedTerminal",
             "justMyCode": false,
-            "args": ["-d", "Hill_Valley_with_noise", "-m", "logreg"]
+            "args": ["-d", "irish", "-m", "mlp"]
         },
         {
             "name": "Surrogate tests",
@@ -28,7 +28,7 @@
             "program": "${file}",
             "console": "integratedTerminal",
             "justMyCode": false,
-            "args": ["-d", "iris", "-m", "logreg", "-s", "all"]
+            "args": ["-d", "irish", "-m", "mlp", "-s", "alpa"]
         }
     ]
 }

@@ -1,0 +1,38 @@
+{
+    "logreg": {
+        "prelim_smote": 0,
+        "prelim_unif": 0,
+        "prelim_gmm": 0,
+        "alpa": 2
+    },
+    "gaussian": {
+        "prelim_smote": 0,
+        "prelim_unif": 0,
+        "prelim_gmm": 0,
+        "alpa": 4
+    },
+    "rf": {
+        "prelim_smote": 0,
+        "prelim_unif": 0,
+        "prelim_gmm": 0,
+        "alpa": 1
+    },
+    "svm": {
+        "prelim_smote": 0,
+        "prelim_unif": 0,
+        "prelim_gmm": 0,
+        "alpa": 25
+    },
+    "knn": {
+        "prelim_smote": 0,
+        "prelim_unif": 0,
+        "prelim_gmm": 0,
+        "alpa": 3
+    },
+    "mlp": {
+        "prelim_smote": 0,
+        "prelim_unif": 0,
+        "prelim_gmm": 0,
+        "alpa": 1
+    }
+}

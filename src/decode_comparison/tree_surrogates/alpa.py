@@ -59,6 +59,7 @@ class ALPA:
 
     def __init__(self, blackbox, whitebox, *,
                  strategy: Literal['valley_valley', 'valley_boundary'] = 'valley_valley',
+                 categorical_indices = None,
                  confidence_fn: Callable[[np.ndarray], np.ndarray] | None = None,
                  valley_fraction: float = .2, n_valleys: int | None = None,
                  rho_values=None, random_state: int | None = None,
@@ -66,6 +67,7 @@ class ALPA:
         self.blackbox = blackbox
         self.whitebox = whitebox
         self.strategy = strategy
+        self.categorical_indices = categorical_indices
         self.confidence_fn = confidence_fn
         self.valley_fraction = valley_fraction
         self.n_valleys = n_valleys
@@ -136,9 +138,15 @@ class ALPA:
         valleys = self.valley_points_[choice]
         if self.strategy == 'valley_valley':
             neighbors = self.valley_points_[self.neighbor_indices_[choice]]
-            # Eq. (6): independently mix EACH coordinate; sample the entire box,
-            # not just a single line segment with one scalar theta per row.
-            return theta * valleys + (1. - theta) * neighbors
+            continuous = self.continuous_indices_
+            # Keep categorical values from the selected valley point.
+            artificial = valleys.copy()
+            # Alter only continuous features.
+            artificial[:, continuous] = (
+                theta[:, continuous] * valleys[:, continuous]
+                + (1.0 - theta[:, continuous]) * neighbors[:, continuous]
+            )
+            return artificial
         boundaries = self.boundary_points_[choice]
         half_width = np.abs(valleys - boundaries)
         # Eq. (4), Algorithm 2: box centered on b with radii |v-b|.
@@ -173,6 +181,11 @@ class ALPA:
             raise ValueError('rho_values must be a nonempty grid within [0, 2.5]')
         self._rng = np.random.default_rng(self.random_state)
         self.n_features_in_ = X.shape[1]
+        categorical = np.asarray([] if self.categorical_indices is None else self.categorical_indices)
+        self.continuous_indices_ = np.setdiff1d(
+            np.arange(self.n_features_in_),
+            categorical.astype(int),
+        )
         oracle_y = self._predict(X)
         # Algorithm 1: reserve 1/3 of original oracle rows for validation.
         order = self._rng.permutation(len(X))
