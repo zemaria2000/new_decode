@@ -232,3 +232,5 @@ logs/**
 !logs/.gitkeep
 optimisations/**
 !optimisations/.gitkeep
+notebooks/**
+!notebooks/.gitkeep
