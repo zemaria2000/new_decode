@@ -1,0 +1,20 @@
+{
+    "logreg": {
+        "prelim_ess": 0
+    },
+    "gaussian": {
+        "prelim_ess": 0
+    },
+    "rf": {
+        "prelim_ess": 0
+    },
+    "svm": {
+        "prelim_ess": 0
+    },
+    "knn": {
+        "prelim_ess": 0
+    },
+    "mlp": {
+        "prelim_ess": 0
+    }
+}
