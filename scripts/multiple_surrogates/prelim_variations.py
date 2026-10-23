@@ -144,7 +144,7 @@ if __name__ == '__main__':
     with open(os.path.join(configs.folders.data, 'filtered_datasets.yaml'), 'r') as file:
         ds_list = Munch.fromDict(yaml.safe_load(file))
     base_models = base_bb_models(seed = configs.general.seed)
-    base_surrogate_models = ['prelim_smote', 'prelim_unif', 'prelim_gmm', 'alpa']
+    base_surrogate_models = ['prelim_smote', 'prelim_unif', 'prelim_gmm', 'prelim_kde']
 
     # If we just want to run for a specific dataset
     if args.dataset != 'all':
@@ -189,7 +189,6 @@ if __name__ == '__main__':
 
         # load the data + dataset info + scaler
         _, _, trainX, trainY, testX, testY = load_processed_data(ds_name = ds_name, data_path = configs.folders.data)
-        ess_ds = np.load(os.path.join(configs.folders.data, ds_name, 'ess_decode_dataset.npy'), allow_pickle = True)
         sobol_ds = np.load(os.path.join(configs.folders.data, ds_name, 'sobol_test_dataset.npy'), allow_pickle = True)
         ds_info = load_ds_info(ds_name = ds_name, data_path = configs.folders.data)
         scaler = load_scaler(ds_name = ds_name, data_path = configs.folders.data)
@@ -197,7 +196,6 @@ if __name__ == '__main__':
         # scale the inputs
         trainX_scaled = scale_data(trainX, scaler = scaler, ds_info = ds_info)
         testX_scaled = scale_data(testX, scaler = scaler, ds_info = ds_info)
-        ess_ds_scaled = scale_data(ess_ds, scaler = scaler, ds_info = ds_info)
         sobol_ds_scaled = scale_data(sobol_ds, scaler = scaler, ds_info = ds_info)
 
         # Categorical feature mask (for future use)
@@ -212,7 +210,6 @@ if __name__ == '__main__':
             bb_model = load_bb_model(model_name = model_name, ds_name = ds_name, model_path = configs.folders.models)
             bb_model_train_preds = bb_model.predict(trainX_scaled)
             bb_model_test_preds = bb_model.predict(testX_scaled)
-            bb_model_ess_preds = bb_model.predict(ess_ds_scaled)
             bb_model_sobol_preds = bb_model.predict(sobol_ds_scaled)
 
 
@@ -222,34 +219,17 @@ if __name__ == '__main__':
 
             for surr_model_name in tqdm.tqdm(base_surrogate_models, desc = 'Fitting surrogate models', leave = False):
 
-                generator = None
-                if 'prelim' in surr_model_name:
-                    surr_model_name_aux = surr_model_name.split('_')[0]
-                    generator = surr_model_name.split('_')[1]
-                else:
-                    surr_model_name_aux = surr_model_name
+                # train data
+                trainX_aux = trainX
+                trainY_aux = bb_model_train_preds
                 
-                # Choosing decode variations' datasets to be trained on
-                if 'decode' in surr_model_name_aux:
-                    trainX_aux = ess_ds
-                    trainY_aux = bb_model_ess_preds
-                else:
-                    trainX_aux = trainX
-                    trainY_aux = bb_model_train_preds
+                # extracting the prelim and generator names
+                surr_model_name_aux = surr_model_name.split('_')[0]
+                generator = surr_model_name.split('_')[1]
 
-                # Defining the hyperparameters for the surrogate model representations
-                if surr_model_name_aux in ['decode_optimised', 'decode_unlimited']:
-                    method_hyperparams = load_decode_hyperparams(configs, ds_name = ds_name, model_name = model_name)               
-                    if surr_model_name_aux == 'decode_unlimited':
-                        # Let DECODE simply build until no further split is achievable!
-                        method_hyperparams.max_depth = 25
-                        method_hyperparams.imp_threshold = 1e-8
-                        method_hyperparams.min_impurity_decrease = 1e-8
-                        method_hyperparams.min_samples_split = 2
-                else:
-                    method_hyperparams = overall_hyperparams[surr_model_name_aux]
-                    if surr_model_name_aux == 'prelim':
-                        method_hyperparams['gen_name'] = generator
+                # Method hyperparams (PRELIM)
+                method_hyperparams = overall_hyperparams[surr_model_name_aux]
+                method_hyperparams['gen_name'] = generator
 
                 # fit the surrogate model, but with a timeout
                 status, result, et = run_with_timeout(fit_model,
@@ -274,12 +254,8 @@ if __name__ == '__main__':
                     try:
                         # make predictions
                         surr_model = result
-                        if surr_model_name_aux in ['dt', 'decode', 'decode_unlimited', 'decode_optimised']:
-                            real_surr_preds = surr_model.predict(testX)
-                            sobol_surr_preds = surr_model.predict(sobol_ds)
-                        else:
-                            real_surr_preds = surr_model.predict(testX_scaled)
-                            sobol_surr_preds = surr_model.predict(sobol_ds_scaled)
+                        real_surr_preds = surr_model.predict(testX_scaled)
+                        sobol_surr_preds = surr_model.predict(sobol_ds_scaled)
                         
                         # running the different tests
                         real_perf_metrics = performance_test(y_true = testY, y_pred = real_surr_preds)

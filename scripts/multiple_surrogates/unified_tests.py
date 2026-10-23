@@ -144,7 +144,7 @@ if __name__ == '__main__':
     with open(os.path.join(configs.folders.data, 'filtered_datasets.yaml'), 'r') as file:
         ds_list = Munch.fromDict(yaml.safe_load(file))
     base_models = base_bb_models(seed = configs.general.seed)
-    base_surrogate_models = ['dt', 'decode', 'trepan', 'prelim', 'alpa', 'bat', 'decode_optimised', 'decode_unlimited']
+    base_surrogate_models = ['dt', 'trepan', 'alpa', 'bat', 'decode', 'decode_unlimited']
 
     # If we just want to run for a specific dataset
     if args.dataset != 'all':
@@ -309,20 +309,20 @@ if __name__ == '__main__':
                             df.insert(1, 'model', model_name)
                             df.insert(2, 'surrogate', surr_model_name)
 
-                        # # Concatenating the results to the main dataframes
-                        # real_perf_metrics_df = pd.concat([real_perf_metrics_df, aux_real_perf_metrics_df], ignore_index = True)
-                        # real_xai_metrics_df = pd.concat([real_xai_metrics_df, aux_real_xai_metrics_df], ignore_index = True)
-                        # sobol_xai_metrics_df = pd.concat([sobol_xai_metrics_df, aux_sobol_xai_metrics_df], ignore_index = True)
-                        # neighbour_fid_metrics_df = pd.concat([neighbour_fid_metrics_df, aux_neighbour_fid_metrics_df], ignore_index = True)
-                        # zone_fid_metrics_df = pd.concat([zone_fid_metrics_df, aux_zone_fid_metrics_df], ignore_index = True)
-                        # complexity_metrics_df = pd.concat([complexity_metrics_df, aux_complexity_metrics_df], ignore_index = True)
-                        # # Storing the dataframes
-                        # real_perf_metrics_df.to_csv(os.path.join(results_path, 'real_perf_metrics.csv'), index = False)
-                        # real_xai_metrics_df.to_csv(os.path.join(results_path, 'real_xai_metrics.csv'), index = False)
-                        # sobol_xai_metrics_df.to_csv(os.path.join(results_path, 'sobol_xai_metrics.csv'), index = False)
-                        # neighbour_fid_metrics_df.to_csv(os.path.join(results_path, 'neighbour_fid_metrics.csv'), index = False)
-                        # zone_fid_metrics_df.to_csv(os.path.join(results_path, 'zone_fid_metrics.csv'), index = False)
-                        # complexity_metrics_df.to_csv(os.path.join(results_path, 'complexity_metrics.csv'), index = False)
+                        # Concatenating the results to the main dataframes
+                        real_perf_metrics_df = pd.concat([real_perf_metrics_df, aux_real_perf_metrics_df], ignore_index = True)
+                        real_xai_metrics_df = pd.concat([real_xai_metrics_df, aux_real_xai_metrics_df], ignore_index = True)
+                        sobol_xai_metrics_df = pd.concat([sobol_xai_metrics_df, aux_sobol_xai_metrics_df], ignore_index = True)
+                        neighbour_fid_metrics_df = pd.concat([neighbour_fid_metrics_df, aux_neighbour_fid_metrics_df], ignore_index = True)
+                        zone_fid_metrics_df = pd.concat([zone_fid_metrics_df, aux_zone_fid_metrics_df], ignore_index = True)
+                        complexity_metrics_df = pd.concat([complexity_metrics_df, aux_complexity_metrics_df], ignore_index = True)
+                        # Storing the dataframes
+                        real_perf_metrics_df.to_csv(os.path.join(results_path, 'real_perf_metrics.csv'), index = False)
+                        real_xai_metrics_df.to_csv(os.path.join(results_path, 'real_xai_metrics.csv'), index = False)
+                        sobol_xai_metrics_df.to_csv(os.path.join(results_path, 'sobol_xai_metrics.csv'), index = False)
+                        neighbour_fid_metrics_df.to_csv(os.path.join(results_path, 'neighbour_fid_metrics.csv'), index = False)
+                        zone_fid_metrics_df.to_csv(os.path.join(results_path, 'zone_fid_metrics.csv'), index = False)
+                        complexity_metrics_df.to_csv(os.path.join(results_path, 'complexity_metrics.csv'), index = False)
 
                         logger.info(f"Successfully fitted and evaluated surrogate model {surr_model_name} for dataset {ds_name} and model {model_name}.")
 

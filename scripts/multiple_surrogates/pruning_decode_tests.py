@@ -162,6 +162,7 @@ if __name__ == '__main__':
             # Defining the hyperparameters for the surrogate model representations
             method_hyperparams = load_decode_hyperparams(configs, ds_name = ds_name, model_name = model_name)               
 
+            surr_model_name_aux = 'decode_optimised'
             # fit the surrogate model, but with a timeout
             status, result, et = run_with_timeout(fit_model,
                                                     model_name = 'decode_optimised',
@@ -184,6 +185,70 @@ if __name__ == '__main__':
             else:
                 try:
                     decode = result
+
+                    ####################################################################
+                    #################### DECODE OPTIMISED RESULTS ######################
+                    ####################################################################
+
+                    # make predictions
+                    real_surr_preds = decode.predict(testX)
+                    sobol_surr_preds = decode.predict(sobol_ds)
+
+                    # running the different tests
+                    real_perf_metrics = performance_test(y_true = testY, y_pred = real_surr_preds)
+                    real_xai_metrics = xai_test(y_true = testY, y_pred = bb_model_test_preds, surr_pred = real_surr_preds, n_classes = ds_info.n_classes)
+                    sobol_xai_metrics = xai_test(y_true = bb_model_sobol_preds, y_pred = bb_model_sobol_preds, surr_pred = sobol_surr_preds, n_classes = ds_info.n_classes)
+                    neighbour_fid_metrics = neighbour_fidelity_test(synth_ds = sobol_ds, 
+                                                                    scaler = scaler,
+                                                                    synth_bb_preds = bb_model_sobol_preds,
+                                                                    synth_surrogate_preds = sobol_surr_preds,
+                                                                    ds_info = ds_info,
+                                                                    cat_feature_mask = cat_feature_mask,
+                                                                    min_proportion = 0.2,
+                                                                    n_neighbors = 10)
+                    zone_fid_metrics = multiple_zone_fidelity_test(real_ds = trainX,
+                                                                    synth_ds = sobol_ds,
+                                                                    synth_bb_preds = bb_model_sobol_preds,
+                                                                    synth_surrogate_preds = sobol_surr_preds,
+                                                                    ds_info = ds_info,
+                                                                    cat_feature_mask = cat_feature_mask,
+                                                                    scaler = scaler)                    
+                    # extracting complexity information
+                    complexity_info_dict = extract_complexity_info(surr_model_name = 'decode_optimised', surr_model = decode)
+
+                    # Results to df
+                    aux_real_perf_metrics_df = pd.DataFrame([real_perf_metrics], index = [0])
+                    aux_real_perf_metrics_df['et'] = et
+                    aux_real_xai_metrics_df = pd.DataFrame([real_xai_metrics], index = [0])
+                    aux_sobol_xai_metrics_df = pd.DataFrame([sobol_xai_metrics], index = [0])
+                    aux_neighbour_fid_metrics_df = pd.DataFrame([neighbour_fid_metrics], index = [0])
+                    aux_zone_fid_metrics_df = pd.DataFrame([zone_fid_metrics], index = [0])
+                    aux_complexity_metrics_df = pd.DataFrame([complexity_info_dict], index = [0])
+                    for df in [aux_real_perf_metrics_df, aux_real_xai_metrics_df, aux_sobol_xai_metrics_df, aux_neighbour_fid_metrics_df, aux_zone_fid_metrics_df, aux_complexity_metrics_df]:
+                        df.insert(0, 'dataset', ds_name)
+                        df.insert(1, 'model', model_name)
+                        df.insert(2, 'surrogate', 'decode_optimised')
+
+                    # Concatenating the results to the main dataframes
+                    real_perf_metrics_df = pd.concat([real_perf_metrics_df, aux_real_perf_metrics_df], ignore_index = True)
+                    real_xai_metrics_df = pd.concat([real_xai_metrics_df, aux_real_xai_metrics_df], ignore_index = True)
+                    sobol_xai_metrics_df = pd.concat([sobol_xai_metrics_df, aux_sobol_xai_metrics_df], ignore_index = True)
+                    neighbour_fid_metrics_df = pd.concat([neighbour_fid_metrics_df, aux_neighbour_fid_metrics_df], ignore_index = True)
+                    zone_fid_metrics_df = pd.concat([zone_fid_metrics_df, aux_zone_fid_metrics_df], ignore_index = True)
+                    complexity_metrics_df = pd.concat([complexity_metrics_df, aux_complexity_metrics_df], ignore_index = True)
+                    # Storing the dataframes
+                    real_perf_metrics_df.to_csv(os.path.join(results_path, 'real_perf_metrics.csv'), index = False)
+                    real_xai_metrics_df.to_csv(os.path.join(results_path, 'real_xai_metrics.csv'), index = False)
+                    sobol_xai_metrics_df.to_csv(os.path.join(results_path, 'sobol_xai_metrics.csv'), index = False)
+                    neighbour_fid_metrics_df.to_csv(os.path.join(results_path, 'neighbour_fid_metrics.csv'), index = False)
+                    zone_fid_metrics_df.to_csv(os.path.join(results_path, 'zone_fid_metrics.csv'), index = False)
+                    complexity_metrics_df.to_csv(os.path.join(results_path, 'complexity_metrics.csv'), index = False)
+
+                    logger.info(f"Successfully fitted and evaluated surrogate model decode_optimised for dataset {ds_name} and model {model_name}.")
+
+                    ####################################################################
+                    ##################### DECODE PRUNED VERSIONS #######################
+                    ####################################################################
 
                     for max_depth in [5, 7]:
 
