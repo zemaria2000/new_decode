@@ -173,7 +173,7 @@ def extract_complexity_info(surr_model_name: str,
         # 3. total number of processed samples
         total_samples = tree.n_node_samples[0]
 
-    if surr_model_name.lower() == 'trepan':
+    elif surr_model_name.lower() == 'trepan':
 
         # 1. Direct size and depth info
         n_internal = surr_model.n_internal_nodes_
@@ -201,7 +201,7 @@ def extract_complexity_info(surr_model_name: str,
         # 2. total number of processed samples
         total_samples = surr_model.n_generated_instances_   # NOTE: These are just the synthetic instances...
 
-    if surr_model_name.lower() == 'bat':
+    elif surr_model_name.lower() == 'bat':
         
         root = surr_model.root_
 
@@ -230,7 +230,7 @@ def extract_complexity_info(surr_model_name: str,
         # 2. total number of processed samples
         total_samples = total_nodes * surr_model.ns_ + surr_model.X_original_.shape[0]  # NOTE: For each node, BAT creates ns_ synthetic samples. We also have the original sapmles that were used to fit the model!
 
-    if surr_model_name.lower() in ['decode', 'decode_unlimited', 'decode_optimised']:
+    elif surr_model_name.lower() in ['decode', 'decode_unlimited', 'decode_optimised']:
 
         n_leaves = np.sum(np.array(surr_model.LEAF) == 1)
         total_nodes = len(surr_model.LEAF)
