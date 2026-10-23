@@ -37,9 +37,9 @@ ae:
         restore_best_weights: True
   opt:
     epochs: 20
-    patience: 5
+    patience: 2
     n_trials: 250
-    opt_patience: 35
+    opt_patience: 25
 
 baseline_models:
   opt:
@@ -57,7 +57,7 @@ decode:
     class_weights: None
     criterium: 'soft_log_loss'
   opt:
-    n_trials: 250
+    n_trials: 200
     patience: 20
 
 latent_space_synth_ds_sizes:
