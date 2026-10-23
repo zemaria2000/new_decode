@@ -45,7 +45,6 @@ if __name__ == '__main__':
 
 
     for ds_name in tqdm.tqdm(ds_list, desc = 'Optimising autoencoders for datasets'):
-
         # if os.path.isdir(os.path.join(configs.folders.models, 'autoencoders', ds_name)):
         #     logger.info(f"Autoencoder for dataset {ds_name} already exists. Skipping optimisation.")
         #     continue

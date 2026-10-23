@@ -80,11 +80,75 @@ class OptAEMixed:
         optX = scale_data(optX, self.scaler, self.ds_info)
 
         # Split the data into training and testing (validation) sets for evaluation during optimisation
-        trainX, testX = train_test_split(optX, test_size = 0.1, random_state = self.configs.general.seed)        
+        self.trainX, self.testX = train_test_split(optX, test_size = 0.1, random_state = self.configs.general.seed)        
         
         # Prepare the data for the autoencoder
-        self.trainX, self.trainY, self.category_values, self.category_sizes, self.n_numerical_features = prepare_data(trainX, self.ds_info, return_info = True)
-        self.testX, self.testY = prepare_data(testX, self.ds_info, return_info = False)
+        self.ae_trainX, self.ae_trainY, self.category_values, self.category_sizes, self.n_numerical_features = prepare_data(self.trainX, self.ds_info, return_info = True)
+        self.ae_testX, self.ae_testY = prepare_data(self.testX, self.ds_info, return_info = False)
+
+        # Auxiliary variables
+        self.numerical_ranges = np.ptp(self.trainX, axis = 0)  # peak-to-peak 
+        if 'C' in self.ds_info.feature_types:
+            self.opt_loss = 'avg_gower_distance'
+        else:
+            self.opt_loss = 'mean_squared_error'
+
+        # Valid combinations for the hidden layers
+        self._define_hidden_layer_combinations()
+
+    def _define_hidden_layer_combinations(self):  
+        n_inputs = self.ae_trainX.shape[1]
+        # Heuristic: maximum width approximately twice the encoded input size.
+        # Keep at least 32 available, and cap at 256.
+        max_width = int(2 ** np.ceil(np.log2(max(32, 2 * n_inputs))))
+        max_width = min(max_width, 256)
+        hidden_layer_choices = [
+            width
+            for width in [8, 16, 32, 64, 128, 256]
+            if width <= max_width
+        ]
+        # Architectures with 1–3 strictly decreasing hidden layers.
+        self.valid_combinations_hidden = [
+            tuple(reversed(combo))
+            for depth in range(1, 4)
+            for combo in combinations(hidden_layer_choices, depth)
+        ]
+
+
+    @staticmethod
+    def gower_reconstruction_loss(trueX, predX, feature_types, numerical_ranges):
+        trueX = np.asarray(trueX)
+        predX = np.asarray(predX)
+
+        num_idx = np.array([i for i, t in enumerate(feature_types) if t == 'N'])
+        cat_idx = np.array([i for i, t in enumerate(feature_types) if t == 'C'])
+
+        distances = []
+
+        if len(num_idx) > 0:
+            ranges = np.asarray(numerical_ranges)[num_idx]
+
+            # Exclude constant numerical features
+            valid = ranges > 0
+
+            if np.any(valid):
+                numerical_dist = np.abs(
+                    trueX[:, num_idx[valid]] - predX[:, num_idx[valid]]
+                ) / ranges[valid]
+
+                distances.append(np.clip(numerical_dist, 0, 1))
+
+        if len(cat_idx) > 0:
+            categorical_dist = (
+                trueX[:, cat_idx] != predX[:, cat_idx]
+            ).astype(float)
+
+            distances.append(categorical_dist)
+
+        if not distances:
+            return 0.0
+
+        return float(np.mean(np.concatenate(distances, axis=1)))
 
 
 
@@ -92,37 +156,14 @@ class OptAEMixed:
         # NOTE: generating the hyperparameters for our Autoencoder model!
         
         # Number of encoder hidden layers
-        # n_hidden_layers = trial.suggest_int("n_hidden_layers", 1, 3)
-        # Encoder hidden layer sizes
-        # We keep the structure compressive by encouraging decreasing sizes
-        n_inputs = self.trainX.shape[1]
-
-        # Heuristic: maximum width approximately twice the encoded input size.
-        # Keep at least 32 available, and cap at 256.
-        max_width = int(2 ** np.ceil(np.log2(max(32, 2 * n_inputs))))
-        max_width = min(max_width, 256)
-
-        hidden_layer_choices = [
-            width
-            for width in [8, 16, 32, 64, 128, 256]
-            if width <= max_width
-        ]
-
-        # Architectures with 1–3 strictly decreasing hidden layers.
-        valid_combinations_hidden = [
-            tuple(reversed(combo))
-            for depth in range(1, 4)
-            for combo in combinations(hidden_layer_choices, depth)
-        ]
-
         selected_combo_hidden_str = trial.suggest_categorical(
             "hidden_layers",
-            [str(combo) for combo in valid_combinations_hidden],
+            [str(combo) for combo in self.valid_combinations_hidden],
         )
-
         hidden_layers = list(ast.literal_eval(selected_combo_hidden_str))
         # Latent dimension should be smaller than the last encoder layer
-        latent_dim = trial.suggest_int("latent_dim", 2, 5)
+        latent_dim = 5
+        trial.set_user_attr('latent_dim', latent_dim)
         # Activation function
         activation = trial.suggest_categorical("activation", ["relu", "leaky_relu", "elu", "tanh", "silu"])
         # Dropout
@@ -157,20 +198,20 @@ class OptAEMixed:
         
         # Fitting the model with the current hyperparams
         try:
-            model, _, _ = build_model(input_shape = (self.trainX.shape[1], ),
+            model, _, _ = build_model(input_shape = (self.ae_trainX.shape[1], ),
                                       n_numerical_features = self.n_numerical_features,
                                       category_sizes = self.category_sizes,
                                       **hyperparams)
             # manually defining batch_size based on the number of samples in the training set (to avoid almost full gradient descent for small datasets)
-            if self.trainX.shape[0] < 100:
+            if self.ae_trainX.shape[0] < 100:
                 batch_size = trial.suggest_categorical("batch_size", [8])
-            elif self.trainX.shape[0] < 500:
+            elif self.ae_trainX.shape[0] < 500:
                 batch_size = trial.suggest_categorical("batch_size", [16, 32])
             else:
-                batch_size = trial.suggest_categorical("batch_size", [16, 32, 64, 128])
+                batch_size = trial.suggest_categorical("batch_size", [32, 64, 128])
 
-            model.fit(self.trainX, 
-                      self.trainY, 
+            model.fit(self.ae_trainX, 
+                      self.ae_trainY, 
                       batch_size = batch_size, 
                       epochs = int(self.configs.ae.opt.epochs) if hasattr(self.configs.ae.opt, 'epochs') else 20,
                       shuffle = True,
@@ -180,11 +221,13 @@ class OptAEMixed:
                                                            patience = int(self.configs.ae.opt.patience) if hasattr(self.configs.ae.opt, 'patience') else 1, 
                                                            restore_best_weights = True)])
             # Evaluating the predictions
-            # score_dict = model.evaluate(self.testX, self.testY, verbose = 0, return_dict = True)
-            # score = score_dict['loss']
-            preds = model.predict(self.testX)
+            preds = model.predict(self.ae_testX)
             final_preds = transform_preds(preds, self.ds_info)
-            score = mse(self.testX, final_preds)
+            # Using either MSE for purely continuous datasets, or Gower distance for mixed datasets
+            if 'C' in self.ds_info.feature_types:
+                score = self.gower_reconstruction_loss(self.testX, final_preds, self.ds_info.feature_types, self.numerical_ranges)
+            else:
+                score = mse(self.testX, final_preds)
             keras.backend.clear_session()
             if trial.should_prune():
                 raise optuna.TrialPruned()
@@ -251,10 +294,13 @@ class OptAEMixed:
         if store_params:
             store_hyperparams = Munch()
             store_hyperparams.ds_name = self.ds_name
+            store_hyperparams.opt_function = self.opt_loss
             store_hyperparams.final_res = np.round(df.loc[0, 'test_score'], 3)
             # Storing the best hyperparams (with some cleaning to avoid auxiliary optimisation params)
             params_keys = self.study.best_trial.params.keys()
             study_best_params = self.study.best_trial.params 
+            user_attrs = self.study.best_trial.user_attrs
+            study_best_params.update(user_attrs)
             for key in list(params_keys):
                 if 'aux' in key:
                     del study_best_params[key]

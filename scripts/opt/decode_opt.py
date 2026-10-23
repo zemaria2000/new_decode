@@ -53,12 +53,14 @@ if __name__ == '__main__':
     # Loading the baseline models
     base_models = base_bb_models(seed = configs.general.seed)
 
-    for ds_name in tqdm.tqdm(ds_list, desc = 'Optimising models for datasets'):
+    # for ds_name in tqdm.tqdm(ds_list, desc = 'Optimising models for datasets'):
+    for ds_name in ['Hill_Valley_with_noise']:
 
         # load dataset info --- to see if we actually need to train an model for this dataset
         ds_info = load_ds_info(ds_name = ds_name, data_path = configs.folders.data)
 
-        for model_name in base_models.keys():  
+        # for model_name in base_models.keys(): 
+        for model_name in ['gaussian']:
 
             if model_name.lower() == 'dummy':
                 logger.info(f"Skipping optimisation for Dummy model for dataset {ds_name}.")

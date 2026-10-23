@@ -11,8 +11,10 @@ import yaml
 from munch import Munch
 import optuna
 optuna.logging.set_verbosity(optuna.logging.INFO)
-from ..utils import load_configs, make_serializable, fidelity_score
+from ..utils import load_configs, make_serializable
+from ..eval import fidelity_score
 from sklearn.model_selection import train_test_split
+from copy import deepcopy
 import warnings
 warnings.filterwarnings("ignore", module = "sklearn")
 
@@ -85,8 +87,16 @@ class OptDECODE:
 
         # Handling the objective function
         self.opt_direction = opt_direction
-
         self.obj_function = fidelity_score
+
+        # Instantiating a DECODE model to be used for the optimisation process - given initialisation is always the same
+        self.base_decode = ClassificationTree(model = self.bb_model,
+                                       scalerX = self.scaler,
+                                       dataset = self.trainX,
+                                       targets = self.trainY,
+                                       feature_types = self.feature_types,
+                                       seed = self.configs.general.seed,
+                                       use_logging = False)
 
 
     def generate_hyperparams(self, trial):
@@ -147,16 +157,13 @@ class OptDECODE:
         
         # Fitting the model with the current hyperparams
         try:
-            model = ClassificationTree(model = self.bb_model,
-                                       scalerX = self.scaler,
-                                       dataset = self.trainX,
-                                       targets = self.trainY,
-                                       feature_types = self.feature_types,
-                                       seed = self.configs.general.seed,
-                                       use_logging = False)
-            model.fit(**hyperparams)
-            preds = model.predict(self.testX)
-            # Evaluate the model
+            decode = deepcopy(self.base_decode)
+            decode.fit(**hyperparams)
+            preds = decode.predict(self.testX)
+            # Also store, as an additional parameter, the actual depth of the tree, given that it might be smaller than the max_depth hyperparameter!
+            actual_depth = max(decode.DEPTH)
+            trial.set_user_attr("actual_depth", actual_depth)
+            # Evaluate the decode model
             score = self.obj_function(self.testY, preds)
         except optuna.TrialPruned:
             raise
@@ -178,7 +185,7 @@ class OptDECODE:
                                          load_if_exists = False)
         self.study.optimize(self.objective, 
                             n_trials = kwargs.get('n_trials', self.configs.decode.opt.n_trials),
-                            n_jobs = 4, 
+                            n_jobs = 1, 
                             callbacks = [EarlyStoppingCallback(patience = self.configs.decode.opt.patience)])
 
 
@@ -199,7 +206,8 @@ class OptDECODE:
             df = pd.concat([df, pd.DataFrame([row])], axis = 0)
         cols_to_delete = [col for col in df.columns if 'aux' in col]
         df.drop(columns = cols_to_delete, inplace = True)
-        df = df.sort_values(by = 'test_score', ascending = False if self.opt_direction == 'maximize' else True)
+        df.reset_index(drop = True, inplace = True)
+        df = df.sort_values(by = ['test_score', 'actual_depth'], ascending = [self.opt_direction == 'minimize', True], kind = 'stable')
         df.reset_index(drop = False, inplace = True)
         df.rename(columns = {'index': 'trial_no'}, inplace = True)
 
@@ -216,15 +224,21 @@ class OptDECODE:
             store_hyperparams.final_res = np.round(df.loc[0, 'test_score'], 3)
             store_hyperparams.opt_metric = 'fidelity_score'
             # Storing the best hyperparams (with some cleaning to avoid auxiliary optimisation params)
-            params_keys = self.study.best_trial.params.keys()
-            study_best_params = self.study.best_trial.params 
+            best_trial_no = int(df.loc[0, 'trial_no'])
+            best_trial = self.study.trials[best_trial_no]
+            params_keys = best_trial.params.keys()
+            study_best_params = best_trial.params
+            # Adding user attributes
             for key in list(params_keys):
                 if 'min_samples_split_ratio' in key:
                     del study_best_params[key]
             # Adding user attributes
-            user_attrs = self.study.best_trial.user_attrs
+            user_attrs = best_trial.user_attrs
             # del user_attrs['train_score']
             study_best_params.update(user_attrs)
+            # Remove the actual depth
+            if 'actual_depth' in study_best_params:
+                del study_best_params['actual_depth']
             store_hyperparams.hyperparams = Munch(study_best_params)   
             if 'error' in store_hyperparams.hyperparams:
                 del store_hyperparams.hyperparams['error']         
