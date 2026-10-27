@@ -10,7 +10,6 @@ import optuna
 optuna.logging.set_verbosity(optuna.logging.INFO)
 from decode_comparison.utils import load_configs, get_logger, load_ds_info, load_ae_hyperparams, load_processed_data, load_scaler, load_ds_info, scale_data, base_bb_models, load_baseline_hyperparams
 from decode_comparison.opt.baseline_opt import OptBaseline
-from decode_comparison.ae import build_sparse_ae
 from decode_comparison.mixed_ae import *
 import tqdm
 import argparse
