@@ -15,7 +15,7 @@ import argparse
 import warnings
 from keras import callbacks
 warnings.filterwarnings("ignore", module="sklearn")
-os.environ["TF_CPP_MIN_LOG_LEVEL"] = "2"
+os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
 
 
 def parse_args() -> argparse.Namespace:
