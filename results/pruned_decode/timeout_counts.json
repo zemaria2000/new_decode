@@ -1,7 +1,7 @@
 {
     "logreg": {
         "pruned_decode_5": 0,
-        "pruned_decode_7": 4
+        "pruned_decode_7": 1
     },
     "gaussian": {
         "pruned_decode_5": 0,
@@ -13,11 +13,11 @@
     },
     "svm": {
         "pruned_decode_5": 0,
-        "pruned_decode_7": 4
+        "pruned_decode_7": 3
     },
     "knn": {
         "pruned_decode_5": 0,
-        "pruned_decode_7": 2
+        "pruned_decode_7": 5
     },
     "mlp": {
         "pruned_decode_5": 0,

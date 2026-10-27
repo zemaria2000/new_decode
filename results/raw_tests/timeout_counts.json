@@ -1,62 +1,50 @@
 {
     "logreg": {
         "dt": 0,
-        "decode": 1,
         "trepan": 0,
-        "prelim": 0,
         "alpa": 0,
         "bat": 0,
-        "decode_optimised": 4,
+        "decode": 0,
         "decode_unlimited": 4
     },
     "gaussian": {
         "dt": 0,
-        "decode": 0,
         "trepan": 0,
-        "prelim": 0,
         "alpa": 0,
         "bat": 0,
-        "decode_optimised": 1,
-        "decode_unlimited": 3
+        "decode": 0,
+        "decode_unlimited": 2
     },
     "rf": {
         "dt": 0,
-        "decode": 0,
         "trepan": 0,
-        "prelim": 0,
         "alpa": 0,
         "bat": 0,
-        "decode_optimised": 1,
-        "decode_unlimited": 2
+        "decode": 0,
+        "decode_unlimited": 1
     },
     "svm": {
         "dt": 0,
-        "decode": 1,
         "trepan": 0,
-        "prelim": 0,
         "alpa": 1,
         "bat": 0,
-        "decode_optimised": 4,
-        "decode_unlimited": 4
+        "decode": 0,
+        "decode_unlimited": 6
     },
     "knn": {
         "dt": 0,
-        "decode": 1,
         "trepan": 0,
-        "prelim": 0,
-        "alpa": 0,
+        "alpa": 1,
         "bat": 0,
-        "decode_optimised": 2,
-        "decode_unlimited": 4
+        "decode": 0,
+        "decode_unlimited": 7
     },
     "mlp": {
         "dt": 0,
-        "decode": 1,
         "trepan": 0,
-        "prelim": 0,
         "alpa": 0,
         "bat": 0,
-        "decode_optimised": 1,
-        "decode_unlimited": 4
+        "decode": 0,
+        "decode_unlimited": 5
     }
 }

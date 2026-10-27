@@ -1,1662 +1,1699 @@
 dataset,model,surrogate,fidelity,jaccard_global,jaccard_per_class,kappa
-Hill_Valley_with_noise,logreg,prelim_smote,0.432,0.272,[0.219 0.324],-0.136
-Hill_Valley_with_noise,logreg,prelim_unif,0.409,0.254,[0.212 0.297],-0.17
-Hill_Valley_with_noise,logreg,prelim_gmm,0.386,0.193,[0.386 0.   ],0.0
-Hill_Valley_with_noise,logreg,alpa,0.455,0.263,[0.111 0.415],-0.203
-Hill_Valley_with_noise,gaussian,prelim_smote,1.0,1.0,[1. 1.],
-Hill_Valley_with_noise,gaussian,prelim_unif,1.0,1.0,[1. 1.],
-Hill_Valley_with_noise,gaussian,prelim_gmm,1.0,1.0,[1. 1.],
-Hill_Valley_with_noise,gaussian,alpa,1.0,1.0,[1. 1.],
-Hill_Valley_with_noise,rf,prelim_smote,0.759,0.61,[0.632 0.588],0.52
-Hill_Valley_with_noise,rf,prelim_unif,0.759,0.606,[0.65  0.562],0.522
-Hill_Valley_with_noise,rf,prelim_gmm,0.793,0.652,[0.613 0.692],0.583
-Hill_Valley_with_noise,rf,alpa,0.759,0.6,[0.533 0.667],0.511
-Hill_Valley_with_noise,svm,prelim_smote,0.467,0.234,[0.    0.467],0.0
-Hill_Valley_with_noise,svm,prelim_unif,0.467,0.234,[0.    0.467],0.0
-Hill_Valley_with_noise,svm,prelim_gmm,0.467,0.234,[0.    0.467],0.0
-Hill_Valley_with_noise,knn,prelim_smote,0.492,0.322,[0.376 0.269],-0.005
-Hill_Valley_with_noise,knn,prelim_unif,0.492,0.321,[0.381 0.261],-0.004
-Hill_Valley_with_noise,knn,prelim_gmm,0.477,0.314,[0.312 0.315],-0.045
-Hill_Valley_with_noise,knn,alpa,0.519,0.266,[0.016 0.515],0.001
-Hill_Valley_with_noise,mlp,prelim_smote,0.489,0.244,[0.489 0.   ],0.0
-Hill_Valley_with_noise,mlp,prelim_unif,0.489,0.244,[0.489 0.   ],0.0
-Hill_Valley_with_noise,mlp,prelim_gmm,0.489,0.244,[0.489 0.   ],0.0
-Hill_Valley_with_noise,mlp,alpa,0.468,0.254,[0.057 0.451],-0.082
-Hill_Valley_without_noise,logreg,prelim_smote,0.533,0.266,[0.    0.533],0.0
-Hill_Valley_without_noise,logreg,prelim_unif,0.533,0.266,[0.    0.533],0.0
-Hill_Valley_without_noise,logreg,prelim_gmm,0.533,0.266,[0.    0.533],0.0
-Hill_Valley_without_noise,logreg,alpa,0.533,0.266,[0.    0.533],0.0
-Hill_Valley_without_noise,gaussian,prelim_smote,0.571,0.286,[0.    0.571],0.0
-Hill_Valley_without_noise,gaussian,prelim_unif,0.571,0.286,[0.    0.571],0.0
-Hill_Valley_without_noise,gaussian,prelim_gmm,0.571,0.286,[0.    0.571],0.0
-Hill_Valley_without_noise,gaussian,alpa,0.429,0.214,[0.429 0.   ],0.0
-Hill_Valley_without_noise,rf,prelim_smote,0.514,0.303,[0.476 0.13 ],0.024
-Hill_Valley_without_noise,rf,prelim_unif,0.508,0.27,[0.497 0.043],0.012
-Hill_Valley_without_noise,rf,prelim_gmm,0.514,0.294,[0.485 0.103],0.024
-Hill_Valley_without_noise,rf,alpa,0.508,0.314,[0.45  0.178],0.014
-Hill_Valley_without_noise,svm,prelim_smote,,1.0,[1. 1.],
-Hill_Valley_without_noise,svm,prelim_unif,,1.0,[1. 1.],
-Hill_Valley_without_noise,svm,prelim_gmm,,1.0,[1. 1.],
-Hill_Valley_without_noise,svm,alpa,,1.0,[1. 1.],
-Hill_Valley_without_noise,knn,prelim_smote,0.516,0.258,[0.    0.516],0.0
-Hill_Valley_without_noise,knn,prelim_unif,0.512,0.264,[0.019 0.508],-0.005
-Hill_Valley_without_noise,knn,prelim_gmm,0.488,0.278,[0.457 0.098],-0.001
-Hill_Valley_without_noise,knn,alpa,0.484,0.242,[0.484 0.   ],0.0
-Hill_Valley_without_noise,mlp,prelim_smote,0.48,0.24,[0.48 0.  ],0.0
-Hill_Valley_without_noise,mlp,prelim_unif,0.52,0.26,[0.   0.52],0.0
-Hill_Valley_without_noise,mlp,prelim_gmm,0.48,0.24,[0.48 0.  ],0.0
-Hill_Valley_without_noise,mlp,alpa,0.52,0.26,[0.   0.52],0.0
-adult,logreg,prelim_smote,0.58,0.379,[0.245 0.513],0.146
-adult,logreg,prelim_unif,0.587,0.412,[0.363 0.46 ],0.17
-adult,logreg,prelim_gmm,0.58,0.384,[0.261 0.506],0.148
-adult,logreg,alpa,0.654,0.482,[0.43  0.533],0.305
-adult,gaussian,prelim_smote,0.75,0.594,[0.545 0.644],0.495
-adult,gaussian,prelim_unif,0.733,0.566,[0.495 0.638],0.457
-adult,gaussian,prelim_gmm,0.719,0.552,[0.49  0.614],0.43
-adult,gaussian,alpa,0.743,0.58,[0.51 0.65],0.479
-adult,rf,prelim_smote,0.724,0.567,[0.547 0.587],0.449
-adult,rf,prelim_unif,0.691,0.526,[0.553 0.5  ],0.383
-adult,rf,prelim_gmm,0.721,0.556,[0.615 0.497],0.443
-adult,rf,alpa,0.715,0.555,[0.524 0.586],0.43
-adult,svm,prelim_smote,0.644,0.442,[0.306 0.578],0.255
-adult,svm,prelim_unif,0.609,0.418,[0.313 0.523],0.191
-adult,svm,prelim_gmm,0.636,0.439,[0.315 0.563],0.241
-adult,knn,prelim_smote,0.504,0.336,[0.361 0.311],0.035
-adult,knn,prelim_unif,0.53,0.36,[0.365 0.356],0.076
-adult,knn,prelim_gmm,0.562,0.39,[0.365 0.415],0.124
-adult,knn,alpa,0.577,0.401,[0.352 0.451],0.142
-adult,mlp,prelim_smote,0.623,0.448,[0.5   0.395],0.255
-adult,mlp,prelim_unif,0.544,0.372,[0.391 0.354],0.092
-adult,mlp,prelim_gmm,0.656,0.485,[0.445 0.524],0.307
-adult,mlp,alpa,0.631,0.454,[0.513 0.395],0.272
-agaricus_lepiota,logreg,prelim_smote,0.464,0.3,[0.333 0.268],-0.053
-agaricus_lepiota,logreg,prelim_unif,0.522,0.312,[0.479 0.145],0.101
-agaricus_lepiota,logreg,prelim_gmm,0.507,0.339,[0.36  0.318],0.028
-agaricus_lepiota,logreg,alpa,0.464,0.3,[0.333 0.268],-0.053
-agaricus_lepiota,gaussian,prelim_smote,0.602,0.43,[0.423 0.438],0.204
-agaricus_lepiota,gaussian,prelim_unif,0.553,0.351,[0.207 0.495],0.08
-agaricus_lepiota,gaussian,prelim_gmm,0.631,0.455,[0.513 0.397],0.274
-agaricus_lepiota,gaussian,alpa,0.709,0.546,[0.577 0.516],0.424
-agaricus_lepiota,rf,prelim_smote,0.496,0.314,[0.208 0.419],0.092
-agaricus_lepiota,rf,prelim_unif,0.579,0.407,[0.414 0.4  ],0.177
-agaricus_lepiota,rf,prelim_gmm,0.603,0.432,[0.435 0.429],0.228
-agaricus_lepiota,rf,alpa,0.496,0.314,[0.208 0.419],0.092
-agaricus_lepiota,svm,prelim_smote,0.453,0.28,[0.378 0.182],-0.07
-agaricus_lepiota,svm,prelim_unif,0.472,0.282,[0.421 0.144],-0.026
-agaricus_lepiota,svm,prelim_gmm,0.481,0.306,[0.393 0.218],-0.017
-agaricus_lepiota,svm,alpa,0.598,0.426,[0.452 0.399],0.203
-agaricus_lepiota,knn,prelim_smote,0.459,0.298,[0.318 0.277],-0.076
-agaricus_lepiota,knn,prelim_unif,0.556,0.362,[0.483 0.241],0.13
-agaricus_lepiota,knn,prelim_gmm,0.467,0.298,[0.363 0.234],-0.054
-agaricus_lepiota,knn,alpa,0.459,0.298,[0.318 0.277],-0.076
-agaricus_lepiota,mlp,prelim_smote,0.552,0.378,[0.421 0.336],0.098
-agaricus_lepiota,mlp,prelim_unif,0.503,0.33,[0.396 0.264],-0.005
-agaricus_lepiota,mlp,prelim_gmm,0.558,0.379,[0.45  0.308],0.105
-agaricus_lepiota,mlp,alpa,0.552,0.378,[0.421 0.336],0.098
-allbp,logreg,prelim_smote,0.581,0.555,[1.    0.107 0.559],0.104
-allbp,logreg,prelim_unif,0.544,0.539,[1.    0.096 0.521],0.03
-allbp,logreg,prelim_gmm,0.552,0.558,[1.    0.168 0.507],0.057
-allbp,logreg,alpa,0.581,0.555,[1.    0.107 0.559],0.104
-allbp,gaussian,prelim_smote,0.604,0.619,[1.    0.475 0.382],0.307
-allbp,gaussian,prelim_unif,0.604,0.619,[1.    0.475 0.382],0.307
-allbp,gaussian,prelim_gmm,0.604,0.619,[1.    0.475 0.382],0.307
-allbp,gaussian,alpa,0.623,0.633,[1.    0.487 0.412],0.334
-allbp,rf,prelim_smote,0.54,0.543,[1.    0.121 0.508],-0.083
-allbp,rf,prelim_unif,0.794,0.736,[1.    0.458 0.75 ],0.505
-allbp,rf,prelim_gmm,0.492,0.536,[1.    0.179 0.429],-0.096
-allbp,rf,alpa,0.635,0.545,[1.    0.    0.635],0.0
-allbp,svm,prelim_smote,0.625,0.631,[1.    0.384 0.51 ],0.237
-allbp,svm,prelim_unif,0.494,0.499,[1.    0.004 0.493],-0.075
-allbp,svm,prelim_gmm,0.638,0.645,[1.    0.443 0.492],0.274
-allbp,svm,alpa,0.62,0.625,[1.    0.355 0.52 ],0.223
-allbp,knn,prelim_smote,0.61,0.616,[1.    0.333 0.515],0.182
-allbp,knn,prelim_unif,0.61,0.616,[1.    0.333 0.515],0.182
-allbp,knn,prelim_gmm,0.61,0.616,[1.    0.333 0.515],0.182
-allbp,knn,alpa,0.659,0.647,[1.    0.364 0.576],0.272
-allbp,mlp,prelim_smote,0.452,0.496,[1.    0.433 0.056],0.047
-allbp,mlp,prelim_unif,0.452,0.496,[1.    0.433 0.056],0.047
-allbp,mlp,prelim_gmm,0.548,0.568,[1.    0.481 0.222],0.193
-allbp,mlp,alpa,0.452,0.496,[1.    0.433 0.056],0.047
-allhyper,logreg,prelim_smote,0.605,0.469,[0.321 1.    0.    0.556],0.172
-allhyper,logreg,prelim_unif,0.506,0.442,[0.413 1.    0.    0.355],0.184
-allhyper,logreg,prelim_gmm,0.605,0.401,[0.    1.    0.    0.605],0.0
-allhyper,logreg,alpa,0.605,0.401,[0.    1.    0.    0.605],0.0
-allhyper,gaussian,prelim_smote,,1.0,[1. 1. 1. 1.],
-allhyper,gaussian,prelim_unif,,1.0,[1. 1. 1. 1.],
-allhyper,gaussian,prelim_gmm,,1.0,[1. 1. 1. 1.],
-allhyper,gaussian,alpa,,1.0,[1. 1. 1. 1.],
-allhyper,rf,prelim_smote,1.0,1.0,[1. 1. 1. 1.],1.0
-allhyper,rf,prelim_unif,0.652,0.663,[0.    1.    1.    0.652],0.0
-allhyper,rf,prelim_gmm,0.739,0.793,[0.571 1.    1.    0.6  ],0.511
-allhyper,rf,alpa,0.609,0.714,[0.357 1.    1.    0.5  ],0.207
-allhyper,svm,prelim_smote,0.465,0.221,[0.476 0.    0.    0.409],0.111
-allhyper,svm,prelim_unif,0.495,0.378,[0.    1.    0.024 0.49 ],0.021
-allhyper,svm,prelim_gmm,0.475,0.477,[0.476 1.    0.024 0.409],0.122
-allhyper,svm,alpa,0.465,0.47,[0.476 1.    0.    0.404],0.104
-allhyper,knn,prelim_smote,,1.0,[1. 1. 1. 1.],
-allhyper,knn,prelim_unif,,1.0,[1. 1. 1. 1.],
-allhyper,knn,prelim_gmm,,1.0,[1. 1. 1. 1.],
-allhyper,knn,alpa,,1.0,[1. 1. 1. 1.],
-allhyper,mlp,prelim_smote,,1.0,[1. 1. 1. 1.],
-allhyper,mlp,prelim_unif,,1.0,[1. 1. 1. 1.],
-allhyper,mlp,prelim_gmm,,1.0,[1. 1. 1. 1.],
-allhyper,mlp,alpa,,1.0,[1. 1. 1. 1.],
-allhypo,logreg,prelim_smote,0.459,0.199,[0.162 0.436 0.   ],0.026
-allhypo,logreg,prelim_unif,0.495,0.212,[0.146 0.49  0.   ],0.086
-allhypo,logreg,prelim_gmm,0.472,0.259,[0.271 0.374 0.131],0.078
-allhypo,logreg,alpa,0.457,0.198,[0.16  0.433 0.   ],0.022
-allhypo,gaussian,prelim_smote,1.0,1.0,[1. 1. 1.],1.0
-allhypo,gaussian,prelim_unif,1.0,1.0,[1. 1. 1.],1.0
-allhypo,gaussian,prelim_gmm,1.0,1.0,[1. 1. 1.],1.0
-allhypo,gaussian,alpa,1.0,1.0,[1. 1. 1.],1.0
+Hill_Valley_with_noise,logreg,prelim_smote,0.3,0.15,[0.3 0. ],0.0
+Hill_Valley_with_noise,logreg,prelim_unif,0.3,0.15,[0.3 0. ],0.0
+Hill_Valley_with_noise,logreg,prelim_gmm,0.3,0.15,[0.3 0. ],0.0
+Hill_Valley_with_noise,logreg,prelim_kde,0.7,0.35,[0.  0.7],0.0
+Hill_Valley_with_noise,gaussian,prelim_smote,0.455,0.228,[0.455 0.   ],0.0
+Hill_Valley_with_noise,gaussian,prelim_unif,0.455,0.228,[0.455 0.   ],0.0
+Hill_Valley_with_noise,gaussian,prelim_gmm,0.455,0.228,[0.455 0.   ],0.0
+Hill_Valley_with_noise,gaussian,prelim_kde,0.455,0.228,[0.455 0.   ],0.0
+Hill_Valley_with_noise,rf,prelim_smote,0.667,0.5,[0.519 0.48 ],0.342
+Hill_Valley_with_noise,rf,prelim_unif,0.641,0.456,[0.548 0.364],0.311
+Hill_Valley_with_noise,rf,prelim_gmm,0.846,0.732,[0.714 0.75 ],0.69
+Hill_Valley_with_noise,rf,prelim_kde,0.769,0.624,[0.64  0.609],0.545
+Hill_Valley_with_noise,svm,prelim_smote,0.444,0.222,[0.    0.444],0.0
+Hill_Valley_with_noise,svm,prelim_unif,0.444,0.222,[0.    0.444],0.0
+Hill_Valley_with_noise,svm,prelim_gmm,0.444,0.222,[0.    0.444],0.0
+Hill_Valley_with_noise,svm,prelim_kde,0.444,0.222,[0.    0.444],0.0
+Hill_Valley_with_noise,knn,prelim_smote,0.503,0.328,[0.255 0.401],0.017
+Hill_Valley_with_noise,knn,prelim_unif,0.455,0.288,[0.224 0.353],-0.081
+Hill_Valley_with_noise,knn,prelim_gmm,0.448,0.279,[0.195 0.364],-0.09
+Hill_Valley_with_noise,knn,prelim_kde,0.448,0.279,[0.195 0.364],-0.09
+Hill_Valley_with_noise,mlp,prelim_smote,0.483,0.282,[0.119 0.444],-0.009
+Hill_Valley_with_noise,mlp,prelim_unif,0.483,0.282,[0.119 0.444],-0.009
+Hill_Valley_with_noise,mlp,prelim_gmm,0.506,0.296,[0.124 0.469],0.037
+Hill_Valley_with_noise,mlp,prelim_kde,0.483,0.242,[0.    0.483],0.0
+Hill_Valley_without_noise,logreg,prelim_smote,0.539,0.28,[0.028 0.533],0.008
+Hill_Valley_without_noise,logreg,prelim_unif,0.537,0.328,[0.168 0.489],0.029
+Hill_Valley_without_noise,logreg,prelim_gmm,0.537,0.268,[0.    0.537],0.0
+Hill_Valley_without_noise,logreg,prelim_kde,0.541,0.283,[0.032 0.534],0.013
+Hill_Valley_without_noise,gaussian,prelim_smote,0.567,0.386,[0.465 0.306],0.145
+Hill_Valley_without_noise,gaussian,prelim_unif,0.522,0.276,[0.038 0.513],0.015
+Hill_Valley_without_noise,gaussian,prelim_gmm,0.497,0.326,[0.383 0.269],0.003
+Hill_Valley_without_noise,gaussian,prelim_kde,0.478,0.286,[0.427 0.146],-0.024
+Hill_Valley_without_noise,rf,prelim_smote,0.522,0.328,[0.459 0.197],0.038
+Hill_Valley_without_noise,rf,prelim_unif,0.526,0.338,[0.448 0.229],0.047
+Hill_Valley_without_noise,rf,prelim_gmm,0.532,0.346,[0.451 0.241],0.06
+Hill_Valley_without_noise,rf,prelim_kde,0.521,0.319,[0.469 0.169],0.035
+Hill_Valley_without_noise,svm,prelim_smote,0.5,0.297,[0.457 0.137],-0.014
+Hill_Valley_without_noise,svm,prelim_unif,0.495,0.318,[0.234 0.403],-0.002
+Hill_Valley_without_noise,svm,prelim_gmm,0.495,0.302,[0.438 0.166],-0.022
+Hill_Valley_without_noise,svm,prelim_kde,0.497,0.324,[0.258 0.391],0.001
+Hill_Valley_without_noise,knn,prelim_smote,0.499,0.292,[0.123 0.461],0.0
+Hill_Valley_without_noise,knn,prelim_unif,0.504,0.26,[0.02  0.499],0.011
+Hill_Valley_without_noise,knn,prelim_gmm,0.516,0.308,[0.474 0.142],0.03
+Hill_Valley_without_noise,knn,prelim_kde,0.503,0.256,[0.501 0.011],0.004
+Hill_Valley_without_noise,mlp,prelim_smote,0.498,0.252,[0.496 0.007],-0.007
+Hill_Valley_without_noise,mlp,prelim_unif,0.535,0.354,[0.269 0.439],0.071
+Hill_Valley_without_noise,mlp,prelim_gmm,0.498,0.256,[0.493 0.019],-0.007
+Hill_Valley_without_noise,mlp,prelim_kde,0.489,0.256,[0.48  0.032],-0.024
+adult,logreg,prelim_smote,0.672,0.502,[0.456 0.547],0.352
+adult,logreg,prelim_unif,0.659,0.488,[0.533 0.442],0.312
+adult,logreg,prelim_gmm,0.703,0.542,[0.525 0.558],0.409
+adult,logreg,prelim_kde,0.689,0.524,[0.503 0.545],0.382
+adult,gaussian,prelim_smote,0.85,0.739,[0.747 0.731],0.7
+adult,gaussian,prelim_unif,0.848,0.736,[0.741 0.73 ],0.696
+adult,gaussian,prelim_gmm,0.881,0.784,[0.81  0.759],0.759
+adult,gaussian,prelim_kde,0.851,0.74,[0.747 0.733],0.702
+adult,rf,prelim_smote,0.763,0.616,[0.629 0.603],0.528
+adult,rf,prelim_unif,0.77,0.626,[0.63  0.622],0.541
+adult,rf,prelim_gmm,0.778,0.637,[0.636 0.638],0.557
+adult,rf,prelim_kde,0.762,0.614,[0.628 0.601],0.527
+adult,svm,prelim_smote,0.7,0.538,[0.513 0.562],0.404
+adult,svm,prelim_unif,0.708,0.546,[0.575 0.518],0.414
+adult,svm,prelim_gmm,0.707,0.544,[0.507 0.58 ],0.419
+adult,svm,prelim_kde,0.702,0.54,[0.518 0.562],0.408
+adult,knn,prelim_smote,0.67,0.5,[0.454 0.545],0.332
+adult,knn,prelim_unif,0.709,0.541,[0.48  0.602],0.408
+adult,knn,prelim_gmm,0.681,0.516,[0.512 0.521],0.364
+adult,knn,prelim_kde,0.705,0.543,[0.525 0.561],0.408
+adult,mlp,prelim_smote,0.658,0.489,[0.521 0.456],0.319
+adult,mlp,prelim_unif,0.656,0.488,[0.507 0.468],0.314
+adult,mlp,prelim_gmm,0.671,0.502,[0.471 0.534],0.339
+adult,mlp,prelim_kde,0.667,0.5,[0.526 0.473],0.337
+agaricus_lepiota,logreg,prelim_smote,0.524,0.355,[0.373 0.337],0.048
+agaricus_lepiota,logreg,prelim_unif,0.572,0.39,[0.471 0.31 ],0.126
+agaricus_lepiota,logreg,prelim_gmm,0.558,0.384,[0.423 0.345],0.108
+agaricus_lepiota,logreg,prelim_kde,0.519,0.348,[0.392 0.303],0.03
+agaricus_lepiota,gaussian,prelim_smote,0.531,0.359,[0.402 0.315],0.075
+agaricus_lepiota,gaussian,prelim_unif,0.626,0.452,[0.413 0.492],0.246
+agaricus_lepiota,gaussian,prelim_gmm,0.531,0.352,[0.428 0.276],0.083
+agaricus_lepiota,gaussian,prelim_kde,0.52,0.343,[0.42  0.266],0.063
+agaricus_lepiota,rf,prelim_smote,0.614,0.442,[0.426 0.458],0.239
+agaricus_lepiota,rf,prelim_unif,0.644,0.475,[0.475 0.475],0.294
+agaricus_lepiota,rf,prelim_gmm,0.631,0.461,[0.472 0.45 ],0.265
+agaricus_lepiota,rf,prelim_kde,0.619,0.448,[0.443 0.453],0.245
+agaricus_lepiota,svm,prelim_smote,0.467,0.298,[0.366 0.23 ],-0.081
+agaricus_lepiota,svm,prelim_unif,0.462,0.294,[0.363 0.225],-0.09
+agaricus_lepiota,svm,prelim_gmm,0.487,0.32,[0.353 0.287],-0.031
+agaricus_lepiota,svm,prelim_kde,0.452,0.291,[0.316 0.266],-0.1
+agaricus_lepiota,knn,prelim_smote,0.595,0.423,[0.437 0.409],0.191
+agaricus_lepiota,knn,prelim_unif,0.556,0.375,[0.453 0.297],0.117
+agaricus_lepiota,knn,prelim_gmm,0.57,0.395,[0.436 0.355],0.142
+agaricus_lepiota,knn,prelim_kde,0.54,0.37,[0.373 0.367],0.081
+agaricus_lepiota,mlp,prelim_smote,0.555,0.378,[0.438 0.318],0.098
+agaricus_lepiota,mlp,prelim_unif,0.507,0.338,[0.37  0.306],0.009
+agaricus_lepiota,mlp,prelim_gmm,0.568,0.382,[0.478 0.287],0.118
+agaricus_lepiota,mlp,prelim_kde,0.52,0.344,[0.412 0.275],0.026
+allbp,logreg,prelim_smote,0.612,0.414,[0.38  0.356 0.506],0.249
+allbp,logreg,prelim_unif,0.605,0.438,[0.453 0.398 0.463],0.253
+allbp,logreg,prelim_gmm,0.596,0.387,[0.32  0.368 0.473],0.217
+allbp,logreg,prelim_kde,0.596,0.4,[0.35  0.462 0.388],0.245
+allbp,gaussian,prelim_smote,0.589,0.314,[0.122 0.514 0.305],0.244
+allbp,gaussian,prelim_unif,0.58,0.305,[0.122 0.509 0.285],0.229
+allbp,gaussian,prelim_gmm,0.591,0.352,[0.25  0.512 0.295],0.234
+allbp,gaussian,prelim_kde,0.577,0.305,[0.122 0.504 0.289],0.223
+allbp,rf,prelim_smote,0.707,0.556,[0.577 0.528 0.563],0.436
+allbp,rf,prelim_unif,0.616,0.468,[0.615 0.228 0.562],0.17
+allbp,rf,prelim_gmm,0.7,0.496,[0.412 0.508 0.568],0.416
+allbp,rf,prelim_kde,0.619,0.406,[0.333 0.381 0.504],0.236
+allbp,svm,prelim_smote,0.674,0.594,[0.825 0.407 0.55 ],0.402
+allbp,svm,prelim_unif,0.545,0.276,[0.123 0.224 0.481],0.099
+allbp,svm,prelim_gmm,0.701,0.636,[0.874 0.477 0.557],0.457
+allbp,svm,prelim_kde,0.648,0.569,[0.805 0.385 0.517],0.359
+allbp,knn,prelim_smote,0.607,0.623,[1.    0.458 0.411],0.233
+allbp,knn,prelim_unif,0.653,0.657,[1.    0.476 0.494],0.312
+allbp,knn,prelim_gmm,0.574,0.6,[1.    0.437 0.364],0.175
+allbp,knn,prelim_kde,0.598,0.617,[1.    0.457 0.393],0.22
+allbp,mlp,prelim_smote,0.589,0.364,[0.261 0.373 0.459],0.196
+allbp,mlp,prelim_unif,0.505,0.244,[0.053 0.388 0.291],0.101
+allbp,mlp,prelim_gmm,0.53,0.27,[0.1   0.278 0.431],0.049
+allbp,mlp,prelim_kde,0.589,0.399,[0.381 0.335 0.48 ],0.175
+allhyper,logreg,prelim_smote,0.557,0.344,[0.292 0.333 0.268 0.483],0.316
+allhyper,logreg,prelim_unif,0.487,0.298,[0.297 0.274 0.227 0.394],0.244
+allhyper,logreg,prelim_gmm,0.568,0.353,[0.295 0.326 0.308 0.481],0.32
+allhyper,logreg,prelim_kde,0.579,0.349,[0.248 0.328 0.307 0.514],0.327
+allhyper,gaussian,prelim_smote,0.231,0.328,[1.    0.176 0.    0.136],0.048
+allhyper,gaussian,prelim_unif,0.231,0.328,[1.    0.176 0.    0.136],0.048
+allhyper,gaussian,prelim_gmm,0.154,0.538,[1.    0.154 1.    0.   ],0.0
+allhyper,gaussian,prelim_kde,0.885,0.859,[1.    0.571 1.    0.864],0.661
+allhyper,rf,prelim_smote,0.703,0.466,[0.443 0.351 0.398 0.673],0.514
+allhyper,rf,prelim_unif,0.657,0.406,[0.254 0.466 0.311 0.592],0.37
+allhyper,rf,prelim_gmm,0.703,0.47,[0.391 0.34  0.508 0.641],0.517
+allhyper,rf,prelim_kde,0.635,0.36,[0.2   0.281 0.374 0.585],0.351
+allhyper,svm,prelim_smote,0.658,0.431,[0.461 0.231 0.462 0.571],0.468
+allhyper,svm,prelim_unif,0.584,0.296,[0.229 0.145 0.269 0.54 ],0.268
+allhyper,svm,prelim_gmm,0.645,0.434,[0.452 0.288 0.448 0.547],0.453
+allhyper,svm,prelim_kde,0.567,0.368,[0.425 0.215 0.425 0.406],0.375
+allhyper,knn,prelim_smote,0.636,0.186,[0.    0.    0.114 0.632],0.047
+allhyper,knn,prelim_unif,0.621,0.286,[0.    0.286 0.302 0.554],0.232
+allhyper,knn,prelim_gmm,0.636,0.17,[0.    0.    0.051 0.631],-0.024
+allhyper,knn,prelim_kde,0.674,0.168,[0.    0.    0.    0.674],0.0
+allhyper,mlp,prelim_smote,0.575,0.222,[0.056 0.267 0.045 0.522],0.183
+allhyper,mlp,prelim_unif,0.541,0.196,[0.056 0.178 0.045 0.507],0.108
+allhyper,mlp,prelim_gmm,0.553,0.184,[0.    0.169 0.048 0.519],0.113
+allhyper,mlp,prelim_kde,0.595,0.256,[0.071 0.36  0.091 0.503],0.231
+allhypo,logreg,prelim_smote,0.574,0.367,[0.301 0.502 0.298],0.304
+allhypo,logreg,prelim_unif,0.52,0.284,[0.168 0.514 0.17 ],0.198
+allhypo,logreg,prelim_gmm,0.66,0.467,[0.447 0.569 0.386],0.455
+allhypo,logreg,prelim_kde,0.655,0.455,[0.461 0.588 0.315],0.45
+allhypo,gaussian,prelim_smote,0.689,0.515,[0.383 0.65  0.512],0.532
+allhypo,gaussian,prelim_unif,0.704,0.53,[0.405 0.674 0.512],0.554
+allhypo,gaussian,prelim_gmm,0.606,0.432,[0.387 0.487 0.422],0.432
+allhypo,gaussian,prelim_kde,0.651,0.467,[0.346 0.652 0.402],0.486
 allhypo,rf,prelim_smote,1.0,1.0,[1. 1. 1.],1.0
-allhypo,rf,prelim_unif,1.0,1.0,[1. 1. 1.],1.0
-allhypo,rf,prelim_gmm,1.0,1.0,[1. 1. 1.],1.0
-allhypo,rf,alpa,1.0,1.0,[1. 1. 1.],1.0
-allhypo,svm,prelim_smote,0.527,0.245,[0.352 0.382 0.   ],0.087
-allhypo,svm,prelim_unif,0.493,0.201,[0.121 0.482 0.   ],0.039
-allhypo,svm,prelim_gmm,0.459,0.232,[0.318 0.377 0.   ],0.098
-allhypo,svm,alpa,0.433,0.26,[0.317 0.235 0.229],-0.039
-allhypo,knn,prelim_smote,0.717,0.572,[0.    0.717 1.   ],0.0
-allhypo,knn,prelim_unif,0.717,0.572,[0.    0.717 1.   ],0.0
-allhypo,knn,prelim_gmm,0.717,0.572,[0.    0.717 1.   ],0.0
-allhypo,knn,alpa,0.717,0.572,[0.    0.717 1.   ],0.0
-allhypo,mlp,prelim_smote,0.512,0.171,[0.    0.512 0.   ],0.0
-allhypo,mlp,prelim_unif,0.512,0.171,[0.    0.512 0.   ],0.0
-allhypo,mlp,prelim_gmm,0.512,0.171,[0.    0.512 0.   ],0.0
-allhypo,mlp,alpa,0.512,0.171,[0.    0.512 0.   ],0.0
-allrep,logreg,prelim_smote,0.391,0.167,[0.321 0.    0.348 0.   ],0.119
-allrep,logreg,prelim_unif,0.391,0.166,[0.312 0.    0.351 0.   ],0.118
-allrep,logreg,prelim_gmm,0.331,0.162,[0.312 0.    0.228 0.107],0.007
-allrep,logreg,alpa,0.391,0.166,[0.312 0.    0.351 0.   ],0.118
-allrep,gaussian,prelim_smote,0.459,0.252,[0.457 0.229 0.147 0.175],0.204
-allrep,gaussian,prelim_unif,0.468,0.248,[0.496 0.229 0.09  0.175],0.224
-allrep,gaussian,prelim_gmm,0.47,0.218,[0.495 0.    0.008 0.369],0.199
-allrep,gaussian,alpa,0.459,0.252,[0.457 0.229 0.147 0.175],0.204
-allrep,rf,prelim_smote,0.87,0.694,[0.211 0.634 0.947 0.983],0.805
-allrep,rf,prelim_unif,0.846,0.649,[0.211 0.634 0.818 0.933],0.772
-allrep,rf,prelim_gmm,0.683,0.356,[0.19  0.526 0.    0.706],0.472
-allrep,rf,alpa,0.78,0.556,[0.75  0.741 0.    0.734],0.65
-allrep,svm,prelim_smote,0.487,0.472,[1.    0.294 0.395 0.198],0.163
-allrep,svm,prelim_unif,0.525,0.53,[1.    0.5   0.404 0.217],0.247
-allrep,svm,prelim_gmm,0.601,0.565,[1.    0.486 0.47  0.304],0.408
-allrep,svm,alpa,0.494,0.474,[1.    0.294 0.404 0.2  ],0.174
-allrep,knn,prelim_smote,0.844,0.461,[0.844 0.    0.    1.   ],0.0
-allrep,knn,prelim_unif,0.844,0.461,[0.844 0.    0.    1.   ],0.0
-allrep,knn,prelim_gmm,0.844,0.461,[0.844 0.    0.    1.   ],0.0
-allrep,knn,alpa,0.844,0.461,[0.844 0.    0.    1.   ],0.0
-allrep,mlp,prelim_smote,0.519,0.63,[0.519 1.    0.    1.   ],0.0
-allrep,mlp,prelim_unif,0.519,0.643,[0.071 1.    0.5   1.   ],0.069
-allrep,mlp,prelim_gmm,0.519,0.643,[0.071 1.    0.5   1.   ],0.069
-allrep,mlp,alpa,0.519,0.63,[0.519 1.    0.    1.   ],0.0
+allhypo,rf,prelim_unif,0.995,0.99,[0.991 0.991 0.988],0.992
+allhypo,rf,prelim_gmm,0.987,0.963,[0.982 0.977 0.931],0.978
+allhypo,rf,prelim_kde,0.68,0.519,[0.277 0.627 0.652],0.46
+allhypo,svm,prelim_smote,0.646,0.475,[0.395 0.527 0.502],0.434
+allhypo,svm,prelim_unif,0.638,0.456,[0.336 0.56  0.472],0.433
+allhypo,svm,prelim_gmm,0.635,0.449,[0.323 0.564 0.459],0.437
+allhypo,svm,prelim_kde,0.694,0.528,[0.511 0.555 0.518],0.525
+allhypo,knn,prelim_smote,0.655,0.331,[0.262 0.616 0.116],0.217
+allhypo,knn,prelim_unif,0.652,0.429,[0.197 0.608 0.481],0.248
+allhypo,knn,prelim_gmm,0.655,0.436,[0.221 0.606 0.481],0.267
+allhypo,knn,prelim_kde,0.644,0.326,[0.184 0.615 0.179],0.162
+allhypo,mlp,prelim_smote,0.62,0.342,[0.333 0.566 0.128],0.258
+allhypo,mlp,prelim_unif,0.619,0.291,[0.141 0.607 0.125],0.156
+allhypo,mlp,prelim_gmm,0.645,0.34,[0.327 0.6   0.093],0.263
+allhypo,mlp,prelim_kde,0.565,0.319,[0.382 0.444 0.132],0.243
+allrep,logreg,prelim_smote,0.489,0.333,[0.299 0.218 0.288 0.528],0.315
+allrep,logreg,prelim_unif,0.501,0.345,[0.275 0.216 0.289 0.601],0.344
+allrep,logreg,prelim_gmm,0.474,0.299,[0.318 0.193 0.265 0.421],0.288
+allrep,logreg,prelim_kde,0.502,0.343,[0.312 0.274 0.318 0.468],0.336
+allrep,gaussian,prelim_smote,0.584,0.327,[0.428 0.028 0.444 0.409],0.355
+allrep,gaussian,prelim_unif,0.671,0.383,[0.594 0.028 0.463 0.446],0.463
+allrep,gaussian,prelim_gmm,0.562,0.281,[0.487 0.    0.145 0.492],0.247
+allrep,gaussian,prelim_kde,0.481,0.255,[0.386 0.028 0.204 0.402],0.164
+allrep,rf,prelim_smote,0.599,0.379,[0.282 0.229 0.415 0.59 ],0.441
+allrep,rf,prelim_unif,0.641,0.417,[0.329 0.215 0.48  0.644],0.483
+allrep,rf,prelim_gmm,0.625,0.386,[0.283 0.199 0.406 0.657],0.462
+allrep,rf,prelim_kde,0.577,0.351,[0.179 0.209 0.407 0.61 ],0.407
+allrep,svm,prelim_smote,0.56,0.386,[0.368 0.299 0.389 0.488],0.408
+allrep,svm,prelim_unif,0.53,0.365,[0.35  0.275 0.349 0.485],0.373
+allrep,svm,prelim_gmm,0.573,0.416,[0.293 0.366 0.416 0.589],0.44
+allrep,svm,prelim_kde,0.58,0.418,[0.357 0.26  0.437 0.617],0.436
+allrep,knn,prelim_smote,0.588,0.204,[0.567 0.    0.25  0.   ],0.179
+allrep,knn,prelim_unif,0.5,0.129,[0.515 0.    0.    0.   ],-0.04
+allrep,knn,prelim_gmm,0.559,0.196,[0.533 0.    0.25  0.   ],0.149
+allrep,knn,prelim_kde,0.647,0.274,[0.556 0.    0.538 0.   ],0.342
+allrep,mlp,prelim_smote,0.568,0.177,[0.552 0.024 0.    0.132],0.072
+allrep,mlp,prelim_unif,0.552,0.218,[0.531 0.203 0.    0.138],0.156
+allrep,mlp,prelim_gmm,0.557,0.264,[0.506 0.186 0.037 0.328],0.221
+allrep,mlp,prelim_kde,0.457,0.145,[0.448 0.059 0.015 0.058],-0.033
 analcatdata_aids,logreg,prelim_smote,0.714,0.55,[0.5   0.599],0.441
 analcatdata_aids,logreg,prelim_unif,0.92,0.85,[0.859 0.842],0.839
 analcatdata_aids,logreg,prelim_gmm,0.743,0.582,[0.521 0.643],0.501
-analcatdata_aids,logreg,alpa,0.719,0.55,[0.48 0.62],0.454
+analcatdata_aids,logreg,prelim_kde,0.865,0.762,[0.768 0.757],0.731
 analcatdata_aids,gaussian,prelim_smote,0.977,0.954,[0.961 0.946],0.952
 analcatdata_aids,gaussian,prelim_unif,0.983,0.965,[0.971 0.959],0.964
 analcatdata_aids,gaussian,prelim_gmm,0.974,0.948,[0.957 0.94 ],0.947
+analcatdata_aids,gaussian,prelim_kde,0.974,0.948,[0.958 0.939],0.947
 analcatdata_aids,rf,prelim_smote,0.887,0.794,[0.819 0.77 ],0.771
 analcatdata_aids,rf,prelim_unif,0.919,0.846,[0.871 0.822],0.834
 analcatdata_aids,rf,prelim_gmm,0.918,0.844,[0.868 0.821],0.831
-analcatdata_aids,rf,alpa,0.625,0.442,[0.356 0.528],0.313
+analcatdata_aids,rf,prelim_kde,0.934,0.871,[0.896 0.846],0.862
 analcatdata_aids,svm,prelim_smote,0.681,0.496,[0.394 0.597],0.361
 analcatdata_aids,svm,prelim_unif,0.865,0.762,[0.761 0.762],0.729
 analcatdata_aids,svm,prelim_gmm,0.758,0.606,[0.646 0.567],0.517
+analcatdata_aids,svm,prelim_kde,0.84,0.723,[0.701 0.745],0.681
 analcatdata_aids,knn,prelim_smote,0.622,0.45,[0.419 0.481],0.245
 analcatdata_aids,knn,prelim_unif,0.601,0.43,[0.41  0.449],0.203
 analcatdata_aids,knn,prelim_gmm,0.626,0.454,[0.489 0.418],0.252
-analcatdata_aids,knn,alpa,0.633,0.463,[0.469 0.457],0.265
+analcatdata_aids,knn,prelim_kde,0.591,0.412,[0.481 0.342],0.18
 analcatdata_aids,mlp,prelim_smote,0.655,0.487,[0.478 0.496],0.313
 analcatdata_aids,mlp,prelim_unif,0.707,0.546,[0.572 0.519],0.411
 analcatdata_aids,mlp,prelim_gmm,0.699,0.536,[0.52  0.552],0.401
-analcatdata_aids,mlp,alpa,0.675,0.5,[0.432 0.568],0.362
+analcatdata_aids,mlp,prelim_kde,0.715,0.552,[0.51  0.594],0.437
 analcatdata_asbestos,logreg,prelim_smote,0.571,0.4,[0.4 0.4],0.143
 analcatdata_asbestos,logreg,prelim_unif,0.5,0.25,[0.  0.5],0.0
 analcatdata_asbestos,logreg,prelim_gmm,0.5,0.25,[0.  0.5],0.0
-analcatdata_asbestos,logreg,alpa,0.5,0.332,[0.3   0.364],0.0
+analcatdata_asbestos,logreg,prelim_kde,0.5,0.332,[0.3   0.364],0.0
 analcatdata_asbestos,gaussian,prelim_smote,0.636,0.444,[0.556 0.333],0.312
 analcatdata_asbestos,gaussian,prelim_unif,0.545,0.272,[0.    0.545],0.0
 analcatdata_asbestos,gaussian,prelim_gmm,0.636,0.464,[0.429 0.5  ],0.267
-analcatdata_asbestos,gaussian,alpa,0.364,0.222,[0.222 0.222],-0.262
+analcatdata_asbestos,gaussian,prelim_kde,0.545,0.272,[0.    0.545],0.0
 analcatdata_asbestos,rf,prelim_smote,0.714,0.536,[0.633 0.438],0.424
 analcatdata_asbestos,rf,prelim_unif,0.603,0.431,[0.457 0.405],0.205
 analcatdata_asbestos,rf,prelim_gmm,0.635,0.454,[0.531 0.378],0.266
-analcatdata_asbestos,rf,alpa,0.508,0.339,[0.367 0.311],0.014
+analcatdata_asbestos,rf,prelim_kde,0.587,0.398,[0.5   0.297],0.169
 analcatdata_asbestos,svm,prelim_smote,0.476,0.302,[0.389 0.214],-0.027
 analcatdata_asbestos,svm,prelim_unif,0.524,0.262,[0.    0.524],0.0
 analcatdata_asbestos,svm,prelim_gmm,0.619,0.448,[0.429 0.467],0.236
-analcatdata_asbestos,svm,alpa,0.476,0.302,[0.389 0.214],-0.027
+analcatdata_asbestos,svm,prelim_kde,0.524,0.262,[0.    0.524],0.0
 analcatdata_asbestos,knn,prelim_smote,0.654,0.45,[0.591 0.308],0.308
 analcatdata_asbestos,knn,prelim_unif,0.462,0.284,[0.391 0.176],-0.077
 analcatdata_asbestos,knn,prelim_gmm,0.769,0.619,[0.667 0.571],0.538
-analcatdata_asbestos,knn,alpa,0.538,0.353,[0.455 0.25 ],0.077
+analcatdata_asbestos,knn,prelim_kde,0.615,0.443,[0.412 0.474],0.231
 analcatdata_asbestos,mlp,prelim_smote,0.65,0.482,[0.478 0.486],0.301
 analcatdata_asbestos,mlp,prelim_unif,0.466,0.304,[0.321 0.286],-0.069
 analcatdata_asbestos,mlp,prelim_gmm,0.65,0.482,[0.5   0.463],0.3
-analcatdata_asbestos,mlp,alpa,0.553,0.382,[0.378 0.387],0.107
-analcatdata_authorship,logreg,prelim_smote,0.479,0.277,[0.511 0.338 0.    0.261],0.297
-analcatdata_authorship,logreg,prelim_unif,0.487,0.286,[0.5   0.308 0.    0.337],0.309
-analcatdata_authorship,logreg,prelim_gmm,0.53,0.343,[0.452 0.36  0.143 0.416],0.362
-analcatdata_authorship,logreg,alpa,0.538,0.323,[0.467 0.424 0.    0.4  ],0.381
-analcatdata_authorship,gaussian,prelim_smote,0.447,0.27,[0.42  0.328 0.104 0.226],0.262
-analcatdata_authorship,gaussian,prelim_unif,0.275,0.134,[0.185 0.278 0.    0.071],0.073
-analcatdata_authorship,gaussian,prelim_gmm,0.45,0.256,[0.351 0.368 0.    0.304],0.266
-analcatdata_authorship,gaussian,alpa,0.473,0.297,[0.491 0.328 0.321 0.047],0.312
-analcatdata_authorship,rf,prelim_smote,0.436,0.263,[0.377 0.388 0.052 0.236],0.267
-analcatdata_authorship,rf,prelim_unif,0.323,0.152,[0.399 0.152 0.    0.057],0.117
-analcatdata_authorship,rf,prelim_gmm,0.539,0.352,[0.481 0.482 0.009 0.437],0.399
-analcatdata_authorship,rf,alpa,0.39,0.242,[0.274 0.164 0.313 0.215],0.216
-analcatdata_authorship,svm,prelim_smote,0.513,0.298,[0.543 0.401 0.    0.247],0.327
-analcatdata_authorship,svm,prelim_unif,0.415,0.197,[0.372 0.342 0.    0.074],0.213
-analcatdata_authorship,svm,prelim_gmm,0.466,0.256,[0.293 0.416 0.    0.315],0.263
-analcatdata_authorship,svm,alpa,0.525,0.329,[0.281 0.468 0.324 0.244],0.347
-analcatdata_authorship,knn,prelim_smote,0.475,0.278,[0.469 0.358 0.    0.284],0.286
-analcatdata_authorship,knn,prelim_unif,0.373,0.195,[0.459 0.237 0.085 0.   ],0.171
-analcatdata_authorship,knn,prelim_gmm,0.478,0.268,[0.293 0.402 0.    0.378],0.284
-analcatdata_authorship,knn,alpa,0.525,0.31,[0.413 0.37  0.    0.457],0.354
-analcatdata_authorship,mlp,prelim_smote,0.46,0.269,[0.507 0.336 0.    0.233],0.283
-analcatdata_authorship,mlp,prelim_unif,0.365,0.191,[0.473 0.209 0.    0.083],0.173
-analcatdata_authorship,mlp,prelim_gmm,0.498,0.294,[0.406 0.37  0.    0.4  ],0.32
-analcatdata_authorship,mlp,alpa,0.46,0.285,[0.506 0.303 0.288 0.044],0.302
-analcatdata_bankruptcy,logreg,prelim_smote,0.598,0.426,[0.431 0.421],0.203
-analcatdata_bankruptcy,logreg,prelim_unif,0.659,0.489,[0.523 0.455],0.333
-analcatdata_bankruptcy,logreg,prelim_gmm,0.617,0.446,[0.464 0.427],0.246
-analcatdata_bankruptcy,gaussian,prelim_smote,0.527,0.351,[0.417 0.285],0.066
-analcatdata_bankruptcy,gaussian,prelim_unif,0.629,0.455,[0.501 0.409],0.266
-analcatdata_bankruptcy,gaussian,prelim_gmm,0.565,0.393,[0.409 0.378],0.134
-analcatdata_bankruptcy,gaussian,alpa,0.559,0.387,[0.363 0.412],0.116
-analcatdata_bankruptcy,rf,prelim_smote,0.726,0.568,[0.54  0.597],0.449
-analcatdata_bankruptcy,rf,prelim_unif,0.875,0.775,[0.755 0.795],0.747
-analcatdata_bankruptcy,rf,prelim_gmm,0.591,0.416,[0.372 0.46 ],0.174
-analcatdata_bankruptcy,rf,alpa,0.55,0.362,[0.254 0.469],0.078
-analcatdata_bankruptcy,svm,prelim_smote,0.61,0.424,[0.33  0.518],0.199
-analcatdata_bankruptcy,svm,prelim_unif,0.648,0.474,[0.523 0.425],0.311
-analcatdata_bankruptcy,svm,prelim_gmm,0.57,0.394,[0.452 0.335],0.161
-analcatdata_bankruptcy,knn,prelim_smote,0.563,0.391,[0.374 0.409],0.125
-analcatdata_bankruptcy,knn,prelim_unif,0.565,0.391,[0.355 0.428],0.124
-analcatdata_bankruptcy,knn,prelim_gmm,0.536,0.364,[0.326 0.401],0.065
-analcatdata_bankruptcy,knn,alpa,0.509,0.304,[0.144 0.465],-0.017
-analcatdata_bankruptcy,mlp,prelim_smote,0.605,0.42,[0.335 0.506],0.19
-analcatdata_bankruptcy,mlp,prelim_unif,0.683,0.518,[0.516 0.521],0.368
-analcatdata_bankruptcy,mlp,prelim_gmm,0.591,0.418,[0.389 0.446],0.177
-analcatdata_bankruptcy,mlp,alpa,0.589,0.4,[0.298 0.502],0.154
+analcatdata_asbestos,mlp,prelim_kde,0.456,0.286,[0.2   0.371],-0.083
+analcatdata_authorship,logreg,prelim_smote,0.541,0.309,[0.462 0.357 0.181 0.236],0.315
+analcatdata_authorship,logreg,prelim_unif,0.527,0.304,[0.424 0.393 0.137 0.26 ],0.31
+analcatdata_authorship,logreg,prelim_gmm,0.559,0.336,[0.394 0.503 0.128 0.318],0.369
+analcatdata_authorship,logreg,prelim_kde,0.544,0.288,[0.462 0.376 0.073 0.243],0.316
+analcatdata_authorship,gaussian,prelim_smote,0.506,0.319,[0.357 0.327 0.236 0.357],0.284
+analcatdata_authorship,gaussian,prelim_unif,0.517,0.298,[0.37  0.409 0.202 0.211],0.26
+analcatdata_authorship,gaussian,prelim_gmm,0.538,0.368,[0.335 0.42  0.376 0.339],0.314
+analcatdata_authorship,gaussian,prelim_kde,0.54,0.37,[0.383 0.362 0.382 0.353],0.32
+analcatdata_authorship,rf,prelim_smote,0.572,0.378,[0.419 0.447 0.354 0.293],0.36
+analcatdata_authorship,rf,prelim_unif,0.54,0.317,[0.443 0.376 0.237 0.212],0.296
+analcatdata_authorship,rf,prelim_gmm,0.583,0.386,[0.368 0.499 0.324 0.352],0.383
+analcatdata_authorship,rf,prelim_kde,0.592,0.41,[0.412 0.495 0.438 0.293],0.383
+analcatdata_authorship,svm,prelim_smote,0.552,0.326,[0.461 0.361 0.205 0.275],0.327
+analcatdata_authorship,svm,prelim_unif,0.464,0.217,[0.414 0.228 0.071 0.156],0.184
+analcatdata_authorship,svm,prelim_gmm,0.561,0.32,[0.406 0.495 0.097 0.281],0.353
+analcatdata_authorship,svm,prelim_kde,0.509,0.262,[0.435 0.322 0.106 0.187],0.253
+analcatdata_authorship,knn,prelim_smote,0.527,0.311,[0.401 0.399 0.195 0.249],0.3
+analcatdata_authorship,knn,prelim_unif,0.461,0.234,[0.38  0.28  0.1   0.177],0.189
+analcatdata_authorship,knn,prelim_gmm,0.547,0.312,[0.363 0.495 0.109 0.282],0.341
+analcatdata_authorship,knn,prelim_kde,0.493,0.257,[0.406 0.342 0.106 0.174],0.239
+analcatdata_authorship,mlp,prelim_smote,0.525,0.296,[0.427 0.378 0.155 0.223],0.297
+analcatdata_authorship,mlp,prelim_unif,0.461,0.226,[0.385 0.283 0.065 0.172],0.192
+analcatdata_authorship,mlp,prelim_gmm,0.546,0.307,[0.393 0.482 0.102 0.251],0.331
+analcatdata_authorship,mlp,prelim_kde,0.497,0.255,[0.412 0.347 0.103 0.16 ],0.247
+analcatdata_bankruptcy,logreg,prelim_smote,0.635,0.464,[0.483 0.445],0.269
+analcatdata_bankruptcy,logreg,prelim_unif,0.638,0.452,[0.548 0.355],0.27
+analcatdata_bankruptcy,logreg,prelim_gmm,0.641,0.471,[0.447 0.494],0.283
+analcatdata_bankruptcy,logreg,prelim_kde,0.698,0.534,[0.504 0.564],0.397
+analcatdata_bankruptcy,gaussian,prelim_smote,0.634,0.464,[0.463 0.466],0.271
+analcatdata_bankruptcy,gaussian,prelim_unif,0.648,0.46,[0.562 0.357],0.317
+analcatdata_bankruptcy,gaussian,prelim_gmm,0.626,0.455,[0.443 0.467],0.251
+analcatdata_bankruptcy,gaussian,prelim_kde,0.7,0.538,[0.564 0.511],0.408
+analcatdata_bankruptcy,rf,prelim_smote,0.79,0.652,[0.632 0.671],0.579
+analcatdata_bankruptcy,rf,prelim_unif,0.91,0.834,[0.831 0.838],0.819
+analcatdata_bankruptcy,rf,prelim_gmm,0.608,0.422,[0.327 0.516],0.211
+analcatdata_bankruptcy,rf,prelim_kde,0.905,0.826,[0.831 0.821],0.81
+analcatdata_bankruptcy,svm,prelim_smote,0.596,0.414,[0.338 0.491],0.194
+analcatdata_bankruptcy,svm,prelim_unif,0.606,0.404,[0.539 0.27 ],0.209
+analcatdata_bankruptcy,svm,prelim_gmm,0.602,0.43,[0.451 0.408],0.203
+analcatdata_bankruptcy,svm,prelim_kde,0.691,0.528,[0.529 0.526],0.382
+analcatdata_bankruptcy,knn,prelim_smote,0.57,0.397,[0.431 0.363],0.142
+analcatdata_bankruptcy,knn,prelim_unif,0.619,0.448,[0.462 0.433],0.239
+analcatdata_bankruptcy,knn,prelim_gmm,0.593,0.417,[0.366 0.468],0.185
+analcatdata_bankruptcy,knn,prelim_kde,0.616,0.44,[0.387 0.493],0.23
+analcatdata_bankruptcy,mlp,prelim_smote,0.604,0.427,[0.371 0.483],0.21
+analcatdata_bankruptcy,mlp,prelim_unif,0.62,0.449,[0.457 0.441],0.24
+analcatdata_bankruptcy,mlp,prelim_gmm,0.597,0.422,[0.467 0.377],0.192
+analcatdata_bankruptcy,mlp,prelim_kde,0.672,0.505,[0.523 0.487],0.343
 analcatdata_boxing1,logreg,prelim_smote,0.593,0.414,[0.476 0.353],0.188
 analcatdata_boxing1,logreg,prelim_unif,0.506,0.326,[0.42  0.231],0.018
 analcatdata_boxing1,logreg,prelim_gmm,0.58,0.405,[0.358 0.452],0.158
-analcatdata_boxing1,logreg,alpa,0.506,0.326,[0.231 0.42 ],0.007
+analcatdata_boxing1,logreg,prelim_kde,0.531,0.351,[0.433 0.269],0.066
 analcatdata_boxing1,gaussian,prelim_smote,0.556,0.364,[0.478 0.25 ],0.095
 analcatdata_boxing1,gaussian,prelim_unif,0.481,0.24,[0.    0.481],0.0
 analcatdata_boxing1,gaussian,prelim_gmm,0.481,0.314,[0.364 0.263],-0.044
-analcatdata_boxing1,gaussian,alpa,0.481,0.314,[0.364 0.263],-0.044
+analcatdata_boxing1,gaussian,prelim_kde,0.481,0.24,[0.    0.481],0.0
 analcatdata_boxing1,rf,prelim_smote,0.959,0.921,[0.919 0.923],0.918
 analcatdata_boxing1,rf,prelim_unif,0.918,0.847,[0.838 0.857],0.836
 analcatdata_boxing1,rf,prelim_gmm,0.959,0.921,[0.919 0.923],0.918
-analcatdata_boxing1,rf,alpa,1.0,1.0,[1. 1.],1.0
+analcatdata_boxing1,rf,prelim_kde,0.932,0.871,[0.865 0.878],0.863
 analcatdata_boxing1,svm,prelim_smote,0.59,0.416,[0.385 0.448],0.177
 analcatdata_boxing1,svm,prelim_unif,0.538,0.353,[0.25  0.455],0.066
 analcatdata_boxing1,svm,prelim_gmm,0.538,0.367,[0.4   0.333],0.081
+analcatdata_boxing1,svm,prelim_kde,0.487,0.317,[0.375 0.259],-0.018
 analcatdata_boxing1,knn,prelim_smote,0.5,0.332,[0.357 0.308],0.0
 analcatdata_boxing1,knn,prelim_unif,0.5,0.333,[0.333 0.333],0.0
 analcatdata_boxing1,knn,prelim_gmm,0.611,0.436,[0.481 0.391],0.222
-analcatdata_boxing1,knn,alpa,0.583,0.406,[0.464 0.348],0.167
+analcatdata_boxing1,knn,prelim_kde,0.5,0.332,[0.357 0.308],0.0
 analcatdata_boxing1,mlp,prelim_smote,0.494,0.322,[0.388 0.255],-0.016
 analcatdata_boxing1,mlp,prelim_unif,0.494,0.327,[0.305 0.349],-0.011
 analcatdata_boxing1,mlp,prelim_gmm,0.494,0.322,[0.255 0.388],-0.009
-analcatdata_boxing1,mlp,alpa,0.494,0.328,[0.339 0.317],-0.013
+analcatdata_boxing1,mlp,prelim_kde,0.531,0.362,[0.356 0.367],0.062
 analcatdata_boxing2,logreg,prelim_smote,0.583,0.398,[0.309 0.487],0.161
 analcatdata_boxing2,logreg,prelim_unif,0.566,0.388,[0.33  0.447],0.128
 analcatdata_boxing2,logreg,prelim_gmm,0.486,0.322,[0.317 0.326],-0.028
-analcatdata_boxing2,logreg,alpa,0.486,0.322,[0.317 0.326],-0.028
+analcatdata_boxing2,logreg,prelim_kde,0.634,0.462,[0.421 0.502],0.267
 analcatdata_boxing2,gaussian,prelim_smote,0.49,0.323,[0.355 0.291],-0.02
 analcatdata_boxing2,gaussian,prelim_unif,0.625,0.435,[0.329 0.541],0.248
 analcatdata_boxing2,gaussian,prelim_gmm,0.548,0.334,[0.165 0.504],0.094
-analcatdata_boxing2,gaussian,alpa,0.531,0.356,[0.295 0.416],0.06
+analcatdata_boxing2,gaussian,prelim_kde,0.584,0.409,[0.363 0.455],0.167
 analcatdata_boxing2,rf,prelim_smote,0.826,0.704,[0.694 0.714],0.653
 analcatdata_boxing2,rf,prelim_unif,0.886,0.794,[0.784 0.805],0.771
 analcatdata_boxing2,rf,prelim_gmm,0.822,0.69,[0.639 0.74 ],0.642
-analcatdata_boxing2,rf,alpa,1.0,1.0,[1. 1.],1.0
+analcatdata_boxing2,rf,prelim_kde,0.817,0.69,[0.675 0.706],0.634
 analcatdata_boxing2,svm,prelim_smote,0.661,0.48,[0.564 0.396],0.321
 analcatdata_boxing2,svm,prelim_unif,0.717,0.559,[0.565 0.553],0.435
 analcatdata_boxing2,svm,prelim_gmm,0.604,0.432,[0.434 0.431],0.208
+analcatdata_boxing2,svm,prelim_kde,0.76,0.609,[0.648 0.57 ],0.519
 analcatdata_boxing2,knn,prelim_smote,0.485,0.318,[0.355 0.282],-0.027
 analcatdata_boxing2,knn,prelim_unif,0.697,0.534,[0.535 0.534],0.394
 analcatdata_boxing2,knn,prelim_gmm,0.706,0.538,[0.481 0.596],0.409
-analcatdata_boxing2,knn,alpa,0.691,0.523,[0.571 0.475],0.385
+analcatdata_boxing2,knn,prelim_kde,0.7,0.534,[0.486 0.582],0.398
 analcatdata_boxing2,mlp,prelim_smote,0.515,0.314,[0.163 0.464],0.039
 analcatdata_boxing2,mlp,prelim_unif,0.551,0.376,[0.327 0.425],0.105
 analcatdata_boxing2,mlp,prelim_gmm,0.526,0.356,[0.345 0.368],0.053
-analcatdata_boxing2,mlp,alpa,0.528,0.344,[0.443 0.245],0.05
-analcatdata_creditscore,logreg,prelim_smote,0.707,0.528,[0.431 0.624],0.412
-analcatdata_creditscore,logreg,prelim_unif,0.758,0.607,[0.64  0.575],0.517
-analcatdata_creditscore,logreg,prelim_gmm,0.695,0.508,[0.397 0.619],0.388
-analcatdata_creditscore,logreg,alpa,0.642,0.432,[0.28  0.585],0.281
-analcatdata_creditscore,gaussian,prelim_smote,0.677,0.474,[0.333 0.615],0.276
-analcatdata_creditscore,gaussian,prelim_unif,0.742,0.567,[0.467 0.667],0.459
-analcatdata_creditscore,gaussian,prelim_gmm,0.903,0.774,[0.667 0.88 ],0.737
-analcatdata_creditscore,rf,prelim_smote,0.998,0.996,[0.996 0.996],0.996
-analcatdata_creditscore,rf,prelim_unif,0.99,0.98,[0.98  0.979],0.979
-analcatdata_creditscore,rf,prelim_gmm,0.998,0.996,[0.996 0.996],0.996
-analcatdata_creditscore,rf,alpa,0.998,0.996,[0.996 0.996],0.996
-analcatdata_creditscore,svm,prelim_smote,0.63,0.42,[0.269 0.572],0.231
-analcatdata_creditscore,svm,prelim_unif,0.651,0.482,[0.478 0.486],0.303
-analcatdata_creditscore,svm,prelim_gmm,0.666,0.467,[0.336 0.598],0.309
-analcatdata_creditscore,knn,prelim_smote,0.581,0.374,[0.223 0.524],0.137
-analcatdata_creditscore,knn,prelim_unif,0.581,0.41,[0.409 0.41 ],0.165
-analcatdata_creditscore,knn,prelim_gmm,0.565,0.349,[0.178 0.52 ],0.1
-analcatdata_creditscore,knn,alpa,0.525,0.354,[0.389 0.318],0.059
-analcatdata_creditscore,mlp,prelim_smote,0.764,0.614,[0.58  0.649],0.531
-analcatdata_creditscore,mlp,prelim_unif,0.776,0.633,[0.657 0.608],0.55
-analcatdata_creditscore,mlp,prelim_gmm,0.741,0.582,[0.527 0.636],0.488
-analcatdata_creditscore,mlp,alpa,0.657,0.465,[0.352 0.579],0.327
-analcatdata_cyyoung8092,logreg,prelim_smote,0.576,0.403,[0.387 0.42 ],0.154
-analcatdata_cyyoung8092,logreg,prelim_unif,0.611,0.44,[0.444 0.437],0.223
-analcatdata_cyyoung8092,logreg,prelim_gmm,0.602,0.431,[0.438 0.424],0.204
-analcatdata_cyyoung8092,logreg,alpa,0.567,0.395,[0.377 0.414],0.138
-analcatdata_cyyoung8092,gaussian,prelim_smote,0.594,0.42,[0.389 0.452],0.195
-analcatdata_cyyoung8092,gaussian,prelim_unif,0.58,0.368,[0.529 0.207],0.134
-analcatdata_cyyoung8092,gaussian,prelim_gmm,0.513,0.314,[0.167 0.461],0.056
-analcatdata_cyyoung8092,rf,prelim_smote,0.643,0.472,[0.508 0.436],0.283
-analcatdata_cyyoung8092,rf,prelim_unif,0.607,0.432,[0.479 0.384],0.208
-analcatdata_cyyoung8092,rf,prelim_gmm,0.632,0.456,[0.516 0.396],0.257
-analcatdata_cyyoung8092,rf,alpa,0.653,0.484,[0.503 0.465],0.304
-analcatdata_cyyoung8092,svm,prelim_smote,0.625,0.454,[0.476 0.433],0.249
-analcatdata_cyyoung8092,svm,prelim_unif,0.566,0.393,[0.362 0.424],0.136
-analcatdata_cyyoung8092,svm,prelim_gmm,0.581,0.408,[0.43  0.386],0.159
-analcatdata_cyyoung8092,knn,prelim_smote,0.568,0.358,[0.515 0.201],0.091
-analcatdata_cyyoung8092,knn,prelim_unif,0.586,0.407,[0.473 0.341],0.156
-analcatdata_cyyoung8092,knn,prelim_gmm,0.586,0.401,[0.489 0.314],0.149
-analcatdata_cyyoung8092,knn,alpa,0.529,0.288,[0.515 0.06 ],-0.01
-analcatdata_cyyoung8092,mlp,prelim_smote,0.573,0.394,[0.46  0.327],0.143
-analcatdata_cyyoung8092,mlp,prelim_unif,0.562,0.39,[0.388 0.393],0.124
-analcatdata_cyyoung8092,mlp,prelim_gmm,0.551,0.375,[0.428 0.322],0.1
-analcatdata_cyyoung8092,mlp,alpa,0.567,0.39,[0.449 0.33 ],0.132
-analcatdata_cyyoung9302,logreg,prelim_smote,0.481,0.24,[0.481 0.   ],0.0
-analcatdata_cyyoung9302,logreg,prelim_unif,0.519,0.351,[0.365 0.336],0.043
-analcatdata_cyyoung9302,logreg,prelim_gmm,0.523,0.336,[0.226 0.445],0.028
-analcatdata_cyyoung9302,logreg,alpa,0.51,0.316,[0.449 0.184],0.042
-analcatdata_cyyoung9302,gaussian,prelim_smote,0.487,0.244,[0.487 0.   ],0.0
-analcatdata_cyyoung9302,gaussian,prelim_unif,0.487,0.244,[0.487 0.   ],0.0
-analcatdata_cyyoung9302,gaussian,prelim_gmm,0.497,0.278,[0.472 0.085],0.015
-analcatdata_cyyoung9302,gaussian,alpa,0.487,0.244,[0.487 0.   ],0.0
-analcatdata_cyyoung9302,rf,prelim_smote,0.532,0.276,[0.027 0.525],0.028
-analcatdata_cyyoung9302,rf,prelim_unif,0.532,0.31,[0.5   0.119],0.092
-analcatdata_cyyoung9302,rf,prelim_gmm,0.481,0.24,[0.481 0.   ],0.0
-analcatdata_cyyoung9302,rf,alpa,0.523,0.316,[0.477 0.154],0.071
-analcatdata_cyyoung9302,svm,prelim_smote,0.511,0.308,[0.464 0.152],0.055
-analcatdata_cyyoung9302,svm,prelim_unif,0.498,0.295,[0.455 0.135],0.03
-analcatdata_cyyoung9302,svm,prelim_gmm,0.515,0.302,[0.479 0.126],0.066
-analcatdata_cyyoung9302,knn,prelim_smote,0.559,0.28,[0.559 0.   ],0.0
-analcatdata_cyyoung9302,knn,prelim_unif,0.559,0.28,[0.559 0.   ],0.0
-analcatdata_cyyoung9302,knn,prelim_gmm,0.765,0.618,[0.636 0.6  ],0.529
-analcatdata_cyyoung9302,knn,alpa,0.559,0.28,[0.559 0.   ],0.0
-analcatdata_cyyoung9302,mlp,prelim_smote,0.0,0.0,[0. 0.],0.0
-analcatdata_cyyoung9302,mlp,prelim_unif,0.0,0.0,[0. 0.],0.0
-analcatdata_cyyoung9302,mlp,prelim_gmm,0.0,0.0,[0. 0.],0.0
-analcatdata_cyyoung9302,mlp,alpa,1.0,1.0,[1. 1.],
+analcatdata_boxing2,mlp,prelim_kde,0.557,0.379,[0.447 0.311],0.11
+analcatdata_creditscore,logreg,prelim_smote,0.849,0.737,[0.734 0.74 ],0.702
+analcatdata_creditscore,logreg,prelim_unif,0.86,0.753,[0.773 0.733],0.718
+analcatdata_creditscore,logreg,prelim_gmm,0.837,0.72,[0.713 0.727],0.68
+analcatdata_creditscore,logreg,prelim_kde,0.812,0.672,[0.732 0.613],0.611
+analcatdata_creditscore,gaussian,prelim_smote,0.0,0.0,[0. 0.],0.0
+analcatdata_creditscore,gaussian,prelim_unif,0.0,0.0,[0. 0.],0.0
+analcatdata_creditscore,gaussian,prelim_gmm,1.0,1.0,[1. 1.],
+analcatdata_creditscore,gaussian,prelim_kde,1.0,1.0,[1. 1.],
+analcatdata_creditscore,rf,prelim_smote,1.0,1.0,[1. 1.],1.0
+analcatdata_creditscore,rf,prelim_unif,0.996,0.992,[0.993 0.991],0.992
+analcatdata_creditscore,rf,prelim_gmm,1.0,1.0,[1. 1.],1.0
+analcatdata_creditscore,rf,prelim_kde,0.995,0.989,[0.99  0.988],0.989
+analcatdata_creditscore,svm,prelim_smote,0.592,0.397,[0.279 0.515],0.232
+analcatdata_creditscore,svm,prelim_unif,0.608,0.435,[0.467 0.403],0.211
+analcatdata_creditscore,svm,prelim_gmm,0.741,0.588,[0.572 0.604],0.492
+analcatdata_creditscore,svm,prelim_kde,0.682,0.514,[0.474 0.554],0.382
+analcatdata_creditscore,knn,prelim_smote,0.584,0.413,[0.42  0.406],0.169
+analcatdata_creditscore,knn,prelim_unif,0.579,0.403,[0.456 0.351],0.152
+analcatdata_creditscore,knn,prelim_gmm,0.621,0.448,[0.408 0.487],0.249
+analcatdata_creditscore,knn,prelim_kde,0.533,0.34,[0.463 0.217],0.046
+analcatdata_creditscore,mlp,prelim_smote,0.822,0.698,[0.706 0.691],0.645
+analcatdata_creditscore,mlp,prelim_unif,0.835,0.716,[0.725 0.707],0.669
+analcatdata_creditscore,mlp,prelim_gmm,0.828,0.706,[0.7   0.713],0.658
+analcatdata_creditscore,mlp,prelim_kde,0.79,0.652,[0.668 0.636],0.579
+analcatdata_cyyoung8092,logreg,prelim_smote,0.631,0.452,[0.52  0.384],0.265
+analcatdata_cyyoung8092,logreg,prelim_unif,0.657,0.488,[0.474 0.503],0.313
+analcatdata_cyyoung8092,logreg,prelim_gmm,0.667,0.5,[0.516 0.484],0.335
+analcatdata_cyyoung8092,logreg,prelim_kde,0.691,0.526,[0.544 0.509],0.382
+analcatdata_cyyoung8092,gaussian,prelim_smote,0.601,0.43,[0.434 0.425],0.21
+analcatdata_cyyoung8092,gaussian,prelim_unif,0.615,0.44,[0.484 0.397],0.22
+analcatdata_cyyoung8092,gaussian,prelim_gmm,0.549,0.359,[0.249 0.469],0.155
+analcatdata_cyyoung8092,gaussian,prelim_kde,0.628,0.458,[0.462 0.454],0.264
+analcatdata_cyyoung8092,rf,prelim_smote,0.661,0.494,[0.501 0.486],0.322
+analcatdata_cyyoung8092,rf,prelim_unif,0.653,0.482,[0.526 0.437],0.308
+analcatdata_cyyoung8092,rf,prelim_gmm,0.637,0.456,[0.536 0.375],0.277
+analcatdata_cyyoung8092,rf,prelim_kde,0.629,0.458,[0.433 0.483],0.257
+analcatdata_cyyoung8092,svm,prelim_smote,0.657,0.488,[0.488 0.489],0.314
+analcatdata_cyyoung8092,svm,prelim_unif,0.607,0.436,[0.442 0.429],0.214
+analcatdata_cyyoung8092,svm,prelim_gmm,0.676,0.51,[0.504 0.517],0.352
+analcatdata_cyyoung8092,svm,prelim_kde,0.593,0.42,[0.387 0.453],0.185
+analcatdata_cyyoung8092,knn,prelim_smote,0.632,0.434,[0.56  0.309],0.228
+analcatdata_cyyoung8092,knn,prelim_unif,0.617,0.431,[0.525 0.337],0.208
+analcatdata_cyyoung8092,knn,prelim_gmm,0.604,0.396,[0.545 0.246],0.161
+analcatdata_cyyoung8092,knn,prelim_kde,0.583,0.364,[0.538 0.19 ],0.11
+analcatdata_cyyoung8092,mlp,prelim_smote,0.611,0.439,[0.463 0.415],0.223
+analcatdata_cyyoung8092,mlp,prelim_unif,0.571,0.395,[0.445 0.345],0.142
+analcatdata_cyyoung8092,mlp,prelim_gmm,0.601,0.428,[0.459 0.398],0.202
+analcatdata_cyyoung8092,mlp,prelim_kde,0.609,0.438,[0.429 0.446],0.218
+analcatdata_cyyoung9302,logreg,prelim_smote,0.547,0.366,[0.448 0.284],0.088
+analcatdata_cyyoung9302,logreg,prelim_unif,0.629,0.45,[0.519 0.381],0.252
+analcatdata_cyyoung9302,logreg,prelim_gmm,0.598,0.408,[0.513 0.303],0.188
+analcatdata_cyyoung9302,logreg,prelim_kde,0.558,0.356,[0.497 0.215],0.104
+analcatdata_cyyoung9302,gaussian,prelim_smote,0.537,0.351,[0.455 0.246],0.043
+analcatdata_cyyoung9302,gaussian,prelim_unif,0.582,0.361,[0.54  0.182],0.11
+analcatdata_cyyoung9302,gaussian,prelim_gmm,0.629,0.426,[0.562 0.291],0.22
+analcatdata_cyyoung9302,gaussian,prelim_kde,0.59,0.412,[0.35  0.474],0.207
+analcatdata_cyyoung9302,rf,prelim_smote,0.726,0.566,[0.522 0.61 ],0.456
+analcatdata_cyyoung9302,rf,prelim_unif,0.801,0.662,[0.707 0.618],0.6
+analcatdata_cyyoung9302,rf,prelim_gmm,0.709,0.529,[0.629 0.429],0.411
+analcatdata_cyyoung9302,rf,prelim_kde,0.708,0.542,[0.494 0.591],0.42
+analcatdata_cyyoung9302,svm,prelim_smote,0.547,0.344,[0.491 0.197],0.1
+analcatdata_cyyoung9302,svm,prelim_unif,0.593,0.42,[0.434 0.407],0.186
+analcatdata_cyyoung9302,svm,prelim_gmm,0.586,0.394,[0.505 0.283],0.176
+analcatdata_cyyoung9302,svm,prelim_kde,0.552,0.37,[0.455 0.285],0.108
+analcatdata_cyyoung9302,knn,prelim_smote,0.579,0.406,[0.382 0.431],0.158
+analcatdata_cyyoung9302,knn,prelim_unif,0.544,0.372,[0.398 0.347],0.088
+analcatdata_cyyoung9302,knn,prelim_gmm,0.545,0.368,[0.306 0.431],0.09
+analcatdata_cyyoung9302,knn,prelim_kde,0.607,0.436,[0.419 0.452],0.214
+analcatdata_cyyoung9302,mlp,prelim_smote,0.593,0.421,[0.435 0.407],0.184
+analcatdata_cyyoung9302,mlp,prelim_unif,0.572,0.389,[0.471 0.307],0.131
+analcatdata_cyyoung9302,mlp,prelim_gmm,0.571,0.395,[0.446 0.345],0.135
+analcatdata_cyyoung9302,mlp,prelim_kde,0.566,0.374,[0.488 0.259],0.113
 analcatdata_germangss,logreg,prelim_smote,0.994,0.978,[0.991 0.943 0.995 0.985],0.991
 analcatdata_germangss,logreg,prelim_unif,0.973,0.906,[0.972 0.741 0.993 0.916],0.961
 analcatdata_germangss,logreg,prelim_gmm,0.998,0.994,[0.997 0.985 1.    0.994],0.997
-analcatdata_germangss,logreg,alpa,0.967,0.886,[0.984 0.667 0.968 0.926],0.953
+analcatdata_germangss,logreg,prelim_kde,0.997,0.987,[1.    0.955 0.998 0.994],0.996
 analcatdata_germangss,gaussian,prelim_smote,0.831,0.738,[0.511 0.853 0.917 0.672],0.768
 analcatdata_germangss,gaussian,prelim_unif,0.881,0.793,[0.627 0.843 0.927 0.773],0.834
 analcatdata_germangss,gaussian,prelim_gmm,0.867,0.782,[0.631 0.856 0.906 0.733],0.818
-analcatdata_germangss,gaussian,alpa,0.833,0.726,[0.452 0.839 0.919 0.694],0.765
+analcatdata_germangss,gaussian,prelim_kde,0.835,0.732,[0.458 0.855 0.92  0.693],0.77
 analcatdata_germangss,rf,prelim_smote,0.759,0.654,[0.585 0.696 0.74  0.595],0.629
 analcatdata_germangss,rf,prelim_unif,0.787,0.646,[0.631 0.57  0.718 0.665],0.675
 analcatdata_germangss,rf,prelim_gmm,0.742,0.6,[0.526 0.509 0.737 0.63 ],0.597
-analcatdata_germangss,rf,alpa,0.756,0.648,[0.571 0.664 0.755 0.601],0.625
+analcatdata_germangss,rf,prelim_kde,0.735,0.617,[0.562 0.64  0.706 0.561],0.592
 analcatdata_germangss,svm,prelim_smote,0.774,0.695,[0.461 0.895 0.873 0.552],0.691
 analcatdata_germangss,svm,prelim_unif,0.76,0.667,[0.412 0.784 0.907 0.565],0.67
 analcatdata_germangss,svm,prelim_gmm,0.776,0.687,[0.443 0.866 0.863 0.575],0.693
-analcatdata_germangss,svm,alpa,0.728,0.638,[0.442 0.872 0.804 0.434],0.633
+analcatdata_germangss,svm,prelim_kde,0.765,0.692,[0.49  0.867 0.907 0.502],0.679
 analcatdata_germangss,knn,prelim_smote,0.496,0.316,[0.4   0.288 0.291 0.286],0.261
 analcatdata_germangss,knn,prelim_unif,0.477,0.283,[0.379 0.222 0.217 0.314],0.233
 analcatdata_germangss,knn,prelim_gmm,0.48,0.292,[0.403 0.246 0.228 0.289],0.257
-analcatdata_germangss,knn,alpa,0.41,0.231,[0.316 0.166 0.162 0.279],0.159
+analcatdata_germangss,knn,prelim_kde,0.507,0.316,[0.416 0.273 0.264 0.312],0.283
 analcatdata_germangss,mlp,prelim_smote,0.51,0.312,[0.383 0.293 0.221 0.353],0.281
 analcatdata_germangss,mlp,prelim_unif,0.55,0.349,[0.41  0.393 0.213 0.379],0.313
 analcatdata_germangss,mlp,prelim_gmm,0.526,0.344,[0.337 0.35  0.305 0.386],0.292
-analcatdata_germangss,mlp,alpa,0.45,0.261,[0.334 0.248 0.163 0.298],0.183
+analcatdata_germangss,mlp,prelim_kde,0.523,0.337,[0.483 0.33  0.335 0.202],0.302
 analcatdata_happiness,logreg,prelim_smote,0.566,0.402,[0.333 0.42  0.454],0.348
 analcatdata_happiness,logreg,prelim_unif,0.53,0.362,[0.354 0.361 0.371],0.276
 analcatdata_happiness,logreg,prelim_gmm,0.526,0.358,[0.327 0.326 0.42 ],0.277
-analcatdata_happiness,logreg,alpa,0.482,0.308,[0.349 0.255 0.321],0.185
+analcatdata_happiness,logreg,prelim_kde,0.518,0.351,[0.344 0.333 0.376],0.261
 analcatdata_happiness,gaussian,prelim_smote,0.616,0.46,[0.419 0.376 0.586],0.4
 analcatdata_happiness,gaussian,prelim_unif,0.668,0.514,[0.448 0.48  0.615],0.494
 analcatdata_happiness,gaussian,prelim_gmm,0.601,0.397,[0.498 0.212 0.481],0.315
-analcatdata_happiness,gaussian,alpa,0.535,0.283,[0.471 0.    0.379],0.167
+analcatdata_happiness,gaussian,prelim_kde,0.624,0.468,[0.404 0.436 0.565],0.423
 analcatdata_happiness,rf,prelim_smote,0.693,0.537,[0.522 0.517 0.573],0.517
 analcatdata_happiness,rf,prelim_unif,0.709,0.608,[0.488 0.489 0.848],0.546
 analcatdata_happiness,rf,prelim_gmm,0.742,0.618,[0.522 0.594 0.738],0.596
-analcatdata_happiness,rf,alpa,0.626,0.484,[0.476 0.344 0.632],0.42
+analcatdata_happiness,rf,prelim_kde,0.803,0.69,[0.618 0.682 0.769],0.691
 analcatdata_happiness,svm,prelim_smote,0.608,0.423,[0.469 0.307 0.494],0.351
 analcatdata_happiness,svm,prelim_unif,0.547,0.374,[0.372 0.414 0.337],0.28
 analcatdata_happiness,svm,prelim_gmm,0.611,0.449,[0.389 0.357 0.602],0.406
-analcatdata_happiness,svm,alpa,0.513,0.323,[0.389 0.343 0.238],0.19
+analcatdata_happiness,svm,prelim_kde,0.555,0.353,[0.446 0.293 0.321],0.242
 analcatdata_happiness,knn,prelim_smote,0.534,0.362,[0.378 0.351 0.358],0.276
 analcatdata_happiness,knn,prelim_unif,0.476,0.318,[0.292 0.313 0.349],0.2
 analcatdata_happiness,knn,prelim_gmm,0.503,0.334,[0.345 0.333 0.323],0.218
-analcatdata_happiness,knn,alpa,0.48,0.306,[0.369 0.205 0.344],0.169
+analcatdata_happiness,knn,prelim_kde,0.497,0.339,[0.322 0.307 0.387],0.217
 analcatdata_happiness,mlp,prelim_smote,0.617,0.433,[0.482 0.3   0.518],0.363
 analcatdata_happiness,mlp,prelim_unif,0.546,0.372,[0.388 0.387 0.34 ],0.282
 analcatdata_happiness,mlp,prelim_gmm,0.606,0.422,[0.462 0.447 0.357],0.35
-analcatdata_happiness,mlp,alpa,0.543,0.317,[0.469 0.19  0.293],0.193
-analcatdata_japansolvent,logreg,prelim_smote,0.672,0.506,[0.521 0.491],0.354
-analcatdata_japansolvent,logreg,prelim_unif,0.731,0.576,[0.578 0.574],0.467
-analcatdata_japansolvent,logreg,prelim_gmm,0.704,0.534,[0.469 0.599],0.393
-analcatdata_japansolvent,logreg,alpa,0.67,0.503,[0.484 0.522],0.338
-analcatdata_japansolvent,gaussian,prelim_smote,0.492,0.291,[0.133 0.449],0.058
-analcatdata_japansolvent,gaussian,prelim_unif,0.578,0.406,[0.419 0.394],0.16
-analcatdata_japansolvent,gaussian,prelim_gmm,0.466,0.256,[0.066 0.445],0.019
-analcatdata_japansolvent,gaussian,alpa,0.471,0.264,[0.084 0.443],0.025
-analcatdata_japansolvent,rf,prelim_smote,0.746,0.594,[0.59  0.599],0.493
-analcatdata_japansolvent,rf,prelim_unif,0.88,0.786,[0.787 0.785],0.762
-analcatdata_japansolvent,rf,prelim_gmm,0.762,0.614,[0.597 0.632],0.523
-analcatdata_japansolvent,rf,alpa,0.516,0.312,[0.469 0.155],0.083
-analcatdata_japansolvent,svm,prelim_smote,0.552,0.369,[0.459 0.279],0.127
-analcatdata_japansolvent,svm,prelim_unif,0.584,0.411,[0.383 0.439],0.164
-analcatdata_japansolvent,svm,prelim_gmm,0.617,0.442,[0.486 0.399],0.246
-analcatdata_japansolvent,svm,alpa,0.52,0.315,[0.473 0.157],0.078
-analcatdata_japansolvent,knn,prelim_smote,0.55,0.358,[0.242 0.474],0.105
-analcatdata_japansolvent,knn,prelim_unif,0.615,0.444,[0.427 0.46 ],0.231
-analcatdata_japansolvent,knn,prelim_gmm,0.536,0.36,[0.419 0.301],0.069
-analcatdata_japansolvent,mlp,prelim_smote,0.582,0.41,[0.431 0.388],0.172
-analcatdata_japansolvent,mlp,prelim_unif,0.625,0.454,[0.429 0.479],0.248
-analcatdata_japansolvent,mlp,prelim_gmm,0.613,0.442,[0.442 0.443],0.23
-analcatdata_japansolvent,mlp,alpa,0.506,0.339,[0.349 0.329],0.019
+analcatdata_happiness,mlp,prelim_kde,0.55,0.367,[0.421 0.301 0.378],0.268
+analcatdata_japansolvent,logreg,prelim_smote,0.615,0.414,[0.546 0.282],0.226
+analcatdata_japansolvent,logreg,prelim_unif,0.683,0.502,[0.593 0.411],0.363
+analcatdata_japansolvent,logreg,prelim_gmm,0.642,0.468,[0.413 0.522],0.286
+analcatdata_japansolvent,logreg,prelim_kde,0.668,0.486,[0.575 0.397],0.334
+analcatdata_japansolvent,gaussian,prelim_smote,0.514,0.321,[0.191 0.451],0.105
+analcatdata_japansolvent,gaussian,prelim_unif,0.569,0.396,[0.367 0.425],0.165
+analcatdata_japansolvent,gaussian,prelim_gmm,0.479,0.274,[0.103 0.446],0.058
+analcatdata_japansolvent,gaussian,prelim_kde,0.625,0.454,[0.459 0.45 ],0.259
+analcatdata_japansolvent,rf,prelim_smote,0.663,0.48,[0.571 0.39 ],0.328
+analcatdata_japansolvent,rf,prelim_unif,0.878,0.782,[0.796 0.767],0.756
+analcatdata_japansolvent,rf,prelim_gmm,0.668,0.497,[0.547 0.446],0.337
+analcatdata_japansolvent,rf,prelim_kde,0.857,0.75,[0.737 0.762],0.714
+analcatdata_japansolvent,svm,prelim_smote,0.57,0.396,[0.435 0.358],0.138
+analcatdata_japansolvent,svm,prelim_unif,0.586,0.413,[0.439 0.387],0.17
+analcatdata_japansolvent,svm,prelim_gmm,0.575,0.398,[0.458 0.337],0.145
+analcatdata_japansolvent,svm,prelim_kde,0.614,0.44,[0.48  0.399],0.224
+analcatdata_japansolvent,knn,prelim_smote,0.502,0.316,[0.203 0.429],0.037
+analcatdata_japansolvent,knn,prelim_unif,0.608,0.436,[0.456 0.417],0.215
+analcatdata_japansolvent,knn,prelim_gmm,0.524,0.355,[0.344 0.366],0.055
+analcatdata_japansolvent,knn,prelim_kde,0.544,0.35,[0.227 0.474],0.123
+analcatdata_japansolvent,mlp,prelim_smote,0.545,0.352,[0.472 0.233],0.091
+analcatdata_japansolvent,mlp,prelim_unif,0.571,0.395,[0.445 0.345],0.142
+analcatdata_japansolvent,mlp,prelim_gmm,0.56,0.388,[0.379 0.398],0.12
+analcatdata_japansolvent,mlp,prelim_kde,0.591,0.418,[0.392 0.444],0.181
 analcatdata_lawsuit,logreg,prelim_smote,0.633,0.457,[0.401 0.513],0.264
 analcatdata_lawsuit,logreg,prelim_unif,0.634,0.461,[0.506 0.416],0.269
 analcatdata_lawsuit,logreg,prelim_gmm,0.641,0.464,[0.398 0.529],0.281
-analcatdata_lawsuit,logreg,alpa,0.598,0.426,[0.435 0.418],0.196
+analcatdata_lawsuit,logreg,prelim_kde,0.552,0.356,[0.484 0.227],0.106
 analcatdata_lawsuit,gaussian,prelim_smote,0.537,0.365,[0.402 0.327],0.068
 analcatdata_lawsuit,gaussian,prelim_unif,0.596,0.416,[0.482 0.351],0.181
 analcatdata_lawsuit,gaussian,prelim_gmm,0.593,0.384,[0.535 0.233],0.161
-analcatdata_lawsuit,gaussian,alpa,0.612,0.411,[0.545 0.277],0.204
+analcatdata_lawsuit,gaussian,prelim_kde,0.604,0.425,[0.491 0.359],0.198
 analcatdata_lawsuit,rf,prelim_smote,0.925,0.86,[0.863 0.857],0.849
 analcatdata_lawsuit,rf,prelim_unif,0.936,0.879,[0.885 0.873],0.872
 analcatdata_lawsuit,rf,prelim_gmm,0.951,0.907,[0.904 0.91 ],0.902
-analcatdata_lawsuit,rf,alpa,0.876,0.777,[0.799 0.755],0.752
+analcatdata_lawsuit,rf,prelim_kde,0.95,0.905,[0.902 0.907],0.9
 analcatdata_lawsuit,svm,prelim_smote,0.57,0.398,[0.411 0.385],0.141
 analcatdata_lawsuit,svm,prelim_unif,0.666,0.5,[0.491 0.508],0.332
 analcatdata_lawsuit,svm,prelim_gmm,0.591,0.404,[0.31  0.499],0.175
-analcatdata_lawsuit,svm,alpa,0.584,0.41,[0.375 0.446],0.166
+analcatdata_lawsuit,svm,prelim_kde,0.587,0.413,[0.373 0.453],0.171
 analcatdata_lawsuit,knn,prelim_smote,0.536,0.365,[0.392 0.338],0.073
 analcatdata_lawsuit,knn,prelim_unif,0.614,0.444,[0.447 0.44 ],0.229
 analcatdata_lawsuit,knn,prelim_gmm,0.566,0.386,[0.458 0.314],0.133
-analcatdata_lawsuit,knn,alpa,0.525,0.355,[0.327 0.383],0.05
+analcatdata_lawsuit,knn,prelim_kde,0.564,0.389,[0.433 0.346],0.128
 analcatdata_lawsuit,mlp,prelim_smote,0.634,0.454,[0.384 0.525],0.257
 analcatdata_lawsuit,mlp,prelim_unif,0.665,0.498,[0.515 0.481],0.335
 analcatdata_lawsuit,mlp,prelim_gmm,0.615,0.437,[0.373 0.501],0.22
-analcatdata_lawsuit,mlp,alpa,0.599,0.425,[0.46 0.39],0.205
-ann_thyroid,logreg,prelim_smote,0.682,0.525,[0.521 0.482 0.572],0.515
-ann_thyroid,logreg,prelim_unif,0.687,0.531,[0.523 0.487 0.584],0.523
-ann_thyroid,logreg,prelim_gmm,0.682,0.478,[0.312 0.567 0.554],0.474
-ann_thyroid,logreg,alpa,0.729,0.581,[0.555 0.538 0.649],0.589
-ann_thyroid,gaussian,prelim_smote,0.536,0.301,[0.289 0.471 0.143],0.2
-ann_thyroid,gaussian,prelim_unif,0.548,0.324,[0.299 0.47  0.204],0.229
-ann_thyroid,gaussian,prelim_gmm,0.523,0.272,[0.259 0.471 0.086],0.164
-ann_thyroid,gaussian,alpa,0.527,0.3,[0.267 0.466 0.167],0.194
-ann_thyroid,rf,prelim_smote,0.831,0.704,[0.553 0.893 0.665],0.741
-ann_thyroid,rf,prelim_unif,0.894,0.786,[0.675 0.871 0.811],0.826
-ann_thyroid,rf,prelim_gmm,0.825,0.701,[0.566 0.893 0.643],0.737
-ann_thyroid,rf,alpa,0.841,0.725,[0.509 0.974 0.693],0.755
-ann_thyroid,svm,prelim_smote,0.733,0.583,[0.553 0.503 0.692],0.595
-ann_thyroid,svm,prelim_unif,0.709,0.546,[0.469 0.546 0.622],0.548
-ann_thyroid,svm,prelim_gmm,0.73,0.576,[0.511 0.556 0.66 ],0.58
-ann_thyroid,svm,alpa,0.739,0.578,[0.478 0.574 0.681],0.586
-ann_thyroid,knn,prelim_smote,0.437,0.278,[0.283 0.245 0.306],0.154
-ann_thyroid,knn,prelim_unif,0.413,0.244,[0.163 0.244 0.326],0.088
-ann_thyroid,knn,prelim_gmm,0.452,0.292,[0.343 0.244 0.29 ],0.182
-ann_thyroid,knn,alpa,0.411,0.255,[0.245 0.245 0.276],0.093
-ann_thyroid,mlp,prelim_smote,0.675,0.469,[0.306 0.507 0.594],0.465
-ann_thyroid,mlp,prelim_unif,0.68,0.475,[0.324 0.505 0.597],0.472
-ann_thyroid,mlp,prelim_gmm,0.721,0.535,[0.45  0.518 0.637],0.546
-ann_thyroid,mlp,alpa,0.626,0.423,[0.246 0.458 0.566],0.405
-appendicitis,logreg,prelim_smote,0.599,0.423,[0.373 0.473],0.197
-appendicitis,logreg,prelim_unif,0.697,0.534,[0.551 0.517],0.393
-appendicitis,logreg,prelim_gmm,0.685,0.52,[0.528 0.513],0.37
-appendicitis,logreg,alpa,0.681,0.51,[0.458 0.563],0.361
-appendicitis,gaussian,prelim_smote,0.554,0.37,[0.461 0.279],0.105
-appendicitis,gaussian,prelim_unif,0.599,0.418,[0.493 0.344],0.196
-appendicitis,gaussian,prelim_gmm,0.569,0.382,[0.479 0.285],0.134
-appendicitis,gaussian,alpa,0.53,0.36,[0.349 0.371],0.061
-appendicitis,rf,prelim_smote,0.656,0.483,[0.429 0.536],0.308
-appendicitis,rf,prelim_unif,0.64,0.468,[0.428 0.507],0.277
-appendicitis,rf,prelim_gmm,0.708,0.546,[0.519 0.574],0.414
-appendicitis,rf,alpa,0.664,0.498,[0.493 0.502],0.329
-appendicitis,svm,prelim_smote,0.576,0.404,[0.417 0.392],0.153
-appendicitis,svm,prelim_unif,0.591,0.42,[0.422 0.418],0.183
-appendicitis,svm,prelim_gmm,0.659,0.491,[0.514 0.467],0.318
-appendicitis,knn,prelim_smote,0.529,0.337,[0.214 0.46 ],0.067
-appendicitis,knn,prelim_unif,0.565,0.389,[0.443 0.335],0.127
-appendicitis,knn,prelim_gmm,0.535,0.353,[0.444 0.261],0.065
-appendicitis,knn,alpa,0.572,0.37,[0.511 0.228],0.137
-appendicitis,mlp,prelim_smote,0.516,0.336,[0.426 0.245],0.042
-appendicitis,mlp,prelim_unif,0.557,0.364,[0.481 0.247],0.125
-appendicitis,mlp,prelim_gmm,0.552,0.376,[0.43  0.322],0.11
-appendicitis,mlp,alpa,0.54,0.357,[0.449 0.264],0.091
-backache,logreg,prelim_smote,0.51,0.336,[0.4   0.273],0.002
-backache,logreg,prelim_unif,0.633,0.358,[0.617 0.1  ],0.116
-backache,logreg,prelim_gmm,0.776,0.588,[0.725 0.45 ],0.492
-backache,logreg,alpa,0.694,0.454,[0.659 0.25 ],0.283
-backache,gaussian,prelim_smote,,1.0,[1. 1.],
-backache,gaussian,prelim_unif,,1.0,[1. 1.],
-backache,gaussian,prelim_gmm,,1.0,[1. 1.],
-backache,rf,prelim_smote,0.557,0.378,[0.45  0.305],0.089
-backache,rf,prelim_unif,0.584,0.401,[0.483 0.319],0.136
-backache,rf,prelim_gmm,0.463,0.283,[0.167 0.398],0.024
-backache,rf,alpa,0.584,0.372,[0.53  0.215],0.089
-backache,svm,prelim_smote,0.475,0.308,[0.354 0.262],-0.012
-backache,svm,prelim_unif,0.508,0.297,[0.473 0.121],0.108
-backache,svm,prelim_gmm,0.61,0.422,[0.324 0.521],0.186
-backache,knn,prelim_smote,,1.0,[1. 1.],
-backache,knn,prelim_unif,,1.0,[1. 1.],
-backache,knn,prelim_gmm,,1.0,[1. 1.],
-backache,mlp,prelim_smote,0.538,0.32,[0.5   0.141],0.007
-backache,mlp,prelim_unif,0.566,0.306,[0.553 0.06 ],0.04
-backache,mlp,prelim_gmm,0.586,0.334,[0.565 0.104],0.09
-backache,mlp,alpa,0.483,0.278,[0.449 0.107],-0.105
+analcatdata_lawsuit,mlp,prelim_kde,0.651,0.471,[0.394 0.548],0.289
+ann_thyroid,logreg,prelim_smote,0.648,0.515,[0.693 0.473 0.379],0.484
+ann_thyroid,logreg,prelim_unif,0.644,0.509,[0.683 0.469 0.376],0.479
+ann_thyroid,logreg,prelim_gmm,0.656,0.523,[0.678 0.481 0.409],0.491
+ann_thyroid,logreg,prelim_kde,0.649,0.515,[0.691 0.48  0.374],0.487
+ann_thyroid,gaussian,prelim_smote,0.552,0.381,[0.366 0.384 0.392],0.328
+ann_thyroid,gaussian,prelim_unif,0.537,0.367,[0.359 0.368 0.373],0.306
+ann_thyroid,gaussian,prelim_gmm,0.529,0.359,[0.504 0.332 0.241],0.33
+ann_thyroid,gaussian,prelim_kde,0.531,0.363,[0.36  0.379 0.35 ],0.305
+ann_thyroid,rf,prelim_smote,0.98,0.762,[0.977 0.348 0.961],0.961
+ann_thyroid,rf,prelim_unif,0.965,0.78,[0.938 0.467 0.935],0.931
+ann_thyroid,rf,prelim_gmm,0.982,0.764,[0.98  0.348 0.964],0.964
+ann_thyroid,rf,prelim_kde,0.982,0.867,[0.968 0.667 0.966],0.965
+ann_thyroid,svm,prelim_smote,0.66,0.49,[0.482 0.445 0.544],0.473
+ann_thyroid,svm,prelim_unif,0.627,0.448,[0.509 0.263 0.572],0.381
+ann_thyroid,svm,prelim_gmm,0.593,0.421,[0.503 0.246 0.513],0.334
+ann_thyroid,svm,prelim_kde,0.636,0.461,[0.447 0.401 0.534],0.43
+ann_thyroid,knn,prelim_smote,0.571,0.258,[0.288 0.    0.486],0.142
+ann_thyroid,knn,prelim_unif,0.565,0.263,[0.358 0.    0.43 ],0.135
+ann_thyroid,knn,prelim_gmm,0.557,0.252,[0.298 0.    0.459],0.113
+ann_thyroid,knn,prelim_kde,0.553,0.248,[0.277 0.    0.466],0.108
+ann_thyroid,mlp,prelim_smote,0.657,0.345,[0.418 0.067 0.549],0.308
+ann_thyroid,mlp,prelim_unif,0.666,0.357,[0.481 0.067 0.523],0.337
+ann_thyroid,mlp,prelim_gmm,0.652,0.342,[0.421 0.067 0.539],0.3
+ann_thyroid,mlp,prelim_kde,0.668,0.351,[0.478 0.045 0.531],0.341
+appendicitis,logreg,prelim_smote,0.581,0.397,[0.311 0.483],0.151
+appendicitis,logreg,prelim_unif,0.678,0.512,[0.492 0.532],0.354
+appendicitis,logreg,prelim_gmm,0.676,0.51,[0.509 0.511],0.352
+appendicitis,logreg,prelim_kde,0.705,0.54,[0.502 0.579],0.406
+appendicitis,gaussian,prelim_smote,0.572,0.386,[0.483 0.289],0.141
+appendicitis,gaussian,prelim_unif,0.567,0.386,[0.465 0.307],0.132
+appendicitis,gaussian,prelim_gmm,0.559,0.377,[0.46  0.294],0.115
+appendicitis,gaussian,prelim_kde,0.586,0.398,[0.497 0.299],0.168
+appendicitis,rf,prelim_smote,0.643,0.473,[0.495 0.45 ],0.288
+appendicitis,rf,prelim_unif,0.64,0.454,[0.359 0.549],0.272
+appendicitis,rf,prelim_gmm,0.658,0.489,[0.46  0.517],0.313
+appendicitis,rf,prelim_kde,0.704,0.538,[0.486 0.59 ],0.405
+appendicitis,svm,prelim_smote,0.591,0.42,[0.407 0.432],0.182
+appendicitis,svm,prelim_unif,0.546,0.376,[0.37  0.382],0.093
+appendicitis,svm,prelim_gmm,0.65,0.481,[0.482 0.48 ],0.3
+appendicitis,svm,prelim_kde,0.612,0.44,[0.455 0.425],0.226
+appendicitis,knn,prelim_smote,0.573,0.401,[0.401 0.401],0.146
+appendicitis,knn,prelim_unif,0.544,0.357,[0.46  0.254],0.094
+appendicitis,knn,prelim_gmm,0.566,0.367,[0.499 0.235],0.139
+appendicitis,knn,prelim_kde,0.587,0.405,[0.325 0.485],0.17
+appendicitis,mlp,prelim_smote,0.534,0.358,[0.42  0.295],0.074
+appendicitis,mlp,prelim_unif,0.53,0.324,[0.481 0.166],0.074
+appendicitis,mlp,prelim_gmm,0.56,0.382,[0.449 0.314],0.127
+appendicitis,mlp,prelim_kde,0.554,0.38,[0.422 0.338],0.112
+backache,logreg,prelim_smote,0.581,0.396,[0.305 0.487],0.15
+backache,logreg,prelim_unif,0.544,0.363,[0.446 0.28 ],0.101
+backache,logreg,prelim_gmm,0.546,0.368,[0.433 0.304],0.102
+backache,logreg,prelim_kde,0.574,0.391,[0.308 0.474],0.137
+backache,gaussian,prelim_smote,1.0,1.0,[1. 1.],1.0
+backache,gaussian,prelim_unif,1.0,1.0,[1. 1.],1.0
+backache,gaussian,prelim_gmm,1.0,1.0,[1. 1.],1.0
+backache,gaussian,prelim_kde,1.0,1.0,[1. 1.],1.0
+backache,rf,prelim_smote,0.596,0.411,[0.501 0.321],0.195
+backache,rf,prelim_unif,0.661,0.494,[0.482 0.505],0.321
+backache,rf,prelim_gmm,0.673,0.507,[0.515 0.499],0.347
+backache,rf,prelim_kde,0.574,0.396,[0.462 0.329],0.151
+backache,svm,prelim_smote,0.547,0.376,[0.369 0.384],0.099
+backache,svm,prelim_unif,0.572,0.396,[0.446 0.346],0.166
+backache,svm,prelim_gmm,0.558,0.384,[0.345 0.424],0.109
+backache,svm,prelim_kde,0.543,0.367,[0.306 0.428],0.071
+backache,knn,prelim_smote,0.25,0.125,[0.25 0.  ],0.0
+backache,knn,prelim_unif,0.25,0.125,[0.25 0.  ],0.0
+backache,knn,prelim_gmm,0.25,0.125,[0.25 0.  ],0.0
+backache,knn,prelim_kde,0.25,0.125,[0.25 0.  ],0.0
+backache,mlp,prelim_smote,0.53,0.316,[0.491 0.14 ],0.012
+backache,mlp,prelim_unif,0.587,0.369,[0.539 0.199],0.131
+backache,mlp,prelim_gmm,0.551,0.37,[0.452 0.287],0.082
+backache,mlp,prelim_kde,0.55,0.338,[0.501 0.176],0.057
 banana,logreg,prelim_smote,1.0,1.0,[1. 1.],1.0
 banana,logreg,prelim_unif,1.0,1.0,[1. 1.],1.0
 banana,logreg,prelim_gmm,1.0,1.0,[1. 1.],1.0
-banana,logreg,alpa,1.0,1.0,[1. 1.],1.0
+banana,logreg,prelim_kde,1.0,1.0,[1. 1.],1.0
 banana,gaussian,prelim_smote,0.643,0.472,[0.441 0.503],0.285
 banana,gaussian,prelim_unif,0.641,0.472,[0.483 0.46 ],0.282
 banana,gaussian,prelim_gmm,0.643,0.474,[0.47  0.478],0.286
-banana,gaussian,alpa,0.626,0.453,[0.416 0.49 ],0.251
+banana,gaussian,prelim_kde,0.637,0.464,[0.506 0.421],0.274
 banana,rf,prelim_smote,0.727,0.566,[0.614 0.517],0.455
 banana,rf,prelim_unif,0.803,0.67,[0.663 0.677],0.605
 banana,rf,prelim_gmm,0.752,0.6,[0.628 0.573],0.505
-banana,rf,alpa,0.698,0.533,[0.573 0.493],0.398
+banana,rf,prelim_kde,0.709,0.546,[0.587 0.505],0.42
 banana,svm,prelim_smote,0.621,0.451,[0.449 0.453],0.242
 banana,svm,prelim_unif,0.684,0.518,[0.505 0.532],0.367
 banana,svm,prelim_gmm,0.631,0.456,[0.405 0.508],0.261
-banana,svm,alpa,0.623,0.452,[0.477 0.426],0.246
+banana,svm,prelim_kde,0.655,0.486,[0.472 0.501],0.309
 banana,knn,prelim_smote,0.623,0.444,[0.512 0.377],0.241
 banana,knn,prelim_unif,0.634,0.462,[0.499 0.424],0.265
 banana,knn,prelim_gmm,0.633,0.459,[0.506 0.412],0.262
-banana,knn,alpa,0.638,0.461,[0.525 0.397],0.271
+banana,knn,prelim_kde,0.629,0.446,[0.528 0.365],0.25
 banana,mlp,prelim_smote,0.611,0.439,[0.419 0.459],0.221
 banana,mlp,prelim_unif,0.625,0.452,[0.417 0.488],0.249
 banana,mlp,prelim_gmm,0.617,0.443,[0.401 0.485],0.233
-banana,mlp,alpa,0.614,0.443,[0.45  0.436],0.228
-biomed,logreg,prelim_smote,0.551,0.38,[0.362 0.398],0.103
-biomed,logreg,prelim_unif,0.543,0.364,[0.439 0.289],0.086
-biomed,logreg,prelim_gmm,0.611,0.44,[0.431 0.449],0.222
-biomed,logreg,alpa,0.562,0.388,[0.431 0.345],0.124
-biomed,gaussian,prelim_smote,0.64,0.459,[0.382 0.536],0.267
-biomed,gaussian,prelim_unif,0.635,0.458,[0.398 0.519],0.261
-biomed,gaussian,prelim_gmm,0.696,0.529,[0.478 0.58 ],0.386
-biomed,gaussian,alpa,0.634,0.462,[0.429 0.496],0.264
-biomed,rf,prelim_smote,0.631,0.454,[0.515 0.394],0.254
-biomed,rf,prelim_unif,0.65,0.477,[0.531 0.422],0.293
-biomed,rf,prelim_gmm,0.661,0.494,[0.484 0.503],0.325
-biomed,rf,alpa,0.636,0.465,[0.495 0.435],0.269
-biomed,svm,prelim_smote,0.549,0.377,[0.349 0.405],0.104
-biomed,svm,prelim_unif,0.558,0.387,[0.396 0.378],0.116
-biomed,svm,prelim_gmm,0.615,0.444,[0.448 0.44 ],0.231
-biomed,svm,alpa,0.535,0.362,[0.319 0.405],0.078
-biomed,knn,prelim_smote,0.546,0.374,[0.399 0.35 ],0.09
-biomed,knn,prelim_unif,0.534,0.357,[0.426 0.288],0.058
-biomed,knn,prelim_gmm,0.55,0.37,[0.447 0.293],0.088
-biomed,knn,alpa,0.526,0.356,[0.362 0.351],0.052
-biomed,mlp,prelim_smote,0.563,0.391,[0.371 0.411],0.131
-biomed,mlp,prelim_unif,0.535,0.362,[0.313 0.41 ],0.08
-biomed,mlp,prelim_gmm,0.557,0.38,[0.316 0.443],0.127
-biomed,mlp,alpa,0.57,0.394,[0.44  0.349],0.133
-breast_cancer,logreg,prelim_smote,1.0,1.0,[1. 1.],1.0
-breast_cancer,logreg,prelim_unif,1.0,1.0,[1. 1.],1.0
-breast_cancer,logreg,prelim_gmm,1.0,1.0,[1. 1.],1.0
-breast_cancer,logreg,alpa,0.955,0.912,[0.923 0.9  ],0.908
-breast_cancer,gaussian,prelim_smote,0.738,0.558,[0.45  0.667],0.462
-breast_cancer,gaussian,prelim_unif,0.667,0.456,[0.3   0.611],0.252
-breast_cancer,gaussian,prelim_gmm,0.667,0.456,[0.3   0.611],0.252
-breast_cancer,gaussian,alpa,0.69,0.507,[0.409 0.606],0.397
-breast_cancer,rf,prelim_smote,0.968,0.935,[0.947 0.923],0.933
-breast_cancer,rf,prelim_unif,0.935,0.869,[0.905 0.833],0.86
-breast_cancer,rf,prelim_gmm,0.742,0.589,[0.579 0.6  ],0.516
-breast_cancer,rf,alpa,0.839,0.699,[0.783 0.615],0.644
-breast_cancer,svm,prelim_smote,1.0,1.0,[1. 1.],1.0
-breast_cancer,svm,prelim_unif,0.967,0.935,[0.929 0.941],0.933
-breast_cancer,svm,prelim_gmm,1.0,1.0,[1. 1.],1.0
-breast_cancer,knn,prelim_smote,0.423,0.264,[0.318 0.211],-0.168
-breast_cancer,knn,prelim_unif,0.808,0.678,[0.667 0.688],0.62
-breast_cancer,knn,prelim_gmm,0.692,0.494,[0.628 0.36 ],0.354
-breast_cancer,knn,alpa,0.577,0.394,[0.476 0.312],0.133
-breast_cancer,mlp,prelim_smote,0.583,0.41,[0.375 0.444],0.18
-breast_cancer,mlp,prelim_unif,0.444,0.284,[0.322 0.245],-0.015
-breast_cancer,mlp,prelim_gmm,0.424,0.268,[0.297 0.239],-0.062
-breast_cancer,mlp,alpa,0.417,0.26,[0.215 0.306],-0.155
+banana,mlp,prelim_kde,0.624,0.452,[0.43  0.474],0.247
+biomed,logreg,prelim_smote,0.598,0.418,[0.351 0.486],0.188
+biomed,logreg,prelim_unif,0.619,0.432,[0.526 0.339],0.25
+biomed,logreg,prelim_gmm,0.656,0.486,[0.52  0.452],0.317
+biomed,logreg,prelim_kde,0.672,0.502,[0.552 0.451],0.352
+biomed,gaussian,prelim_smote,0.761,0.613,[0.63  0.596],0.52
+biomed,gaussian,prelim_unif,0.742,0.584,[0.636 0.531],0.479
+biomed,gaussian,prelim_gmm,0.776,0.633,[0.662 0.603],0.55
+biomed,gaussian,prelim_kde,0.748,0.598,[0.594 0.602],0.498
+biomed,rf,prelim_smote,0.584,0.412,[0.422 0.402],0.167
+biomed,rf,prelim_unif,0.684,0.52,[0.519 0.52 ],0.368
+biomed,rf,prelim_gmm,0.687,0.522,[0.542 0.503],0.374
+biomed,rf,prelim_kde,0.656,0.488,[0.507 0.468],0.311
+biomed,svm,prelim_smote,0.606,0.43,[0.376 0.483],0.208
+biomed,svm,prelim_unif,0.613,0.437,[0.491 0.383],0.232
+biomed,svm,prelim_gmm,0.653,0.484,[0.481 0.488],0.305
+biomed,svm,prelim_kde,0.665,0.498,[0.52  0.475],0.333
+biomed,knn,prelim_smote,0.542,0.368,[0.421 0.314],0.085
+biomed,knn,prelim_unif,0.526,0.326,[0.47  0.183],0.056
+biomed,knn,prelim_gmm,0.544,0.344,[0.483 0.205],0.09
+biomed,knn,prelim_kde,0.589,0.41,[0.474 0.346],0.179
+biomed,mlp,prelim_smote,0.57,0.394,[0.445 0.344],0.146
+biomed,mlp,prelim_unif,0.595,0.42,[0.465 0.375],0.195
+biomed,mlp,prelim_gmm,0.543,0.361,[0.45  0.271],0.096
+biomed,mlp,prelim_kde,0.556,0.381,[0.432 0.33 ],0.118
+breast_cancer,logreg,prelim_smote,0.714,0.554,[0.527 0.58 ],0.425
+breast_cancer,logreg,prelim_unif,0.745,0.592,[0.562 0.621],0.486
+breast_cancer,logreg,prelim_gmm,0.683,0.513,[0.46  0.566],0.354
+breast_cancer,logreg,prelim_kde,0.685,0.514,[0.456 0.572],0.356
+breast_cancer,gaussian,prelim_smote,0.682,0.458,[0.279 0.637],0.216
+breast_cancer,gaussian,prelim_unif,0.731,0.54,[0.413 0.668],0.387
+breast_cancer,gaussian,prelim_gmm,0.721,0.461,[0.227 0.696],0.218
+breast_cancer,gaussian,prelim_kde,0.746,0.496,[0.272 0.72 ],0.29
+breast_cancer,rf,prelim_smote,0.756,0.606,[0.633 0.579],0.509
+breast_cancer,rf,prelim_unif,0.782,0.628,[0.702 0.554],0.544
+breast_cancer,rf,prelim_gmm,0.653,0.484,[0.472 0.496],0.322
+breast_cancer,rf,prelim_kde,0.737,0.58,[0.614 0.547],0.469
+breast_cancer,svm,prelim_smote,0.769,0.603,[0.511 0.695],0.514
+breast_cancer,svm,prelim_unif,0.853,0.742,[0.722 0.763],0.704
+breast_cancer,svm,prelim_gmm,0.771,0.612,[0.534 0.69 ],0.524
+breast_cancer,svm,prelim_kde,0.794,0.652,[0.6   0.703],0.578
+breast_cancer,knn,prelim_smote,0.616,0.444,[0.472 0.415],0.23
+breast_cancer,knn,prelim_unif,0.682,0.516,[0.539 0.493],0.363
+breast_cancer,knn,prelim_gmm,0.596,0.424,[0.405 0.442],0.211
+breast_cancer,knn,prelim_kde,0.592,0.42,[0.438 0.402],0.188
+breast_cancer,mlp,prelim_smote,0.521,0.346,[0.414 0.277],0.051
+breast_cancer,mlp,prelim_unif,0.526,0.35,[0.419 0.281],0.061
+breast_cancer,mlp,prelim_gmm,0.535,0.357,[0.433 0.28 ],0.079
+breast_cancer,mlp,prelim_kde,0.521,0.344,[0.418 0.269],0.05
 bupa,logreg,prelim_smote,0.569,0.392,[0.336 0.449],0.143
 bupa,logreg,prelim_unif,0.709,0.55,[0.547 0.552],0.419
 bupa,logreg,prelim_gmm,0.563,0.379,[0.29  0.469],0.133
-bupa,logreg,alpa,0.53,0.36,[0.341 0.378],0.061
+bupa,logreg,prelim_kde,0.572,0.359,[0.523 0.194],0.134
 bupa,gaussian,prelim_smote,0.547,0.375,[0.344 0.406],0.09
 bupa,gaussian,prelim_unif,0.651,0.474,[0.408 0.54 ],0.292
 bupa,gaussian,prelim_gmm,0.565,0.392,[0.371 0.414],0.127
-bupa,gaussian,alpa,0.585,0.41,[0.361 0.458],0.164
+bupa,gaussian,prelim_kde,0.584,0.392,[0.279 0.504],0.15
 bupa,rf,prelim_smote,0.864,0.761,[0.766 0.756],0.73
 bupa,rf,prelim_unif,0.909,0.833,[0.826 0.841],0.818
 bupa,rf,prelim_gmm,0.826,0.704,[0.702 0.705],0.653
-bupa,rf,alpa,0.875,0.777,[0.786 0.768],0.751
+bupa,rf,prelim_kde,0.875,0.777,[0.787 0.767],0.751
 bupa,svm,prelim_smote,0.559,0.366,[0.485 0.247],0.111
 bupa,svm,prelim_unif,0.69,0.526,[0.511 0.542],0.381
 bupa,svm,prelim_gmm,0.573,0.381,[0.267 0.495],0.153
+bupa,svm,prelim_kde,0.602,0.388,[0.55  0.225],0.196
 bupa,knn,prelim_smote,0.528,0.357,[0.391 0.323],0.059
 bupa,knn,prelim_unif,0.62,0.448,[0.474 0.422],0.242
 bupa,knn,prelim_gmm,0.571,0.399,[0.397 0.401],0.141
-bupa,knn,alpa,0.522,0.332,[0.449 0.215],0.052
+bupa,knn,prelim_kde,0.56,0.378,[0.458 0.299],0.125
 bupa,mlp,prelim_smote,0.564,0.374,[0.265 0.482],0.117
 bupa,mlp,prelim_unif,0.638,0.467,[0.443 0.491],0.274
 bupa,mlp,prelim_gmm,0.574,0.402,[0.387 0.417],0.147
-bupa,mlp,alpa,0.567,0.382,[0.289 0.475],0.126
-calendarDOW,logreg,prelim_smote,0.392,0.252,[0.358 0.148 0.162 0.343 0.247],0.197
-calendarDOW,logreg,prelim_unif,0.24,0.15,[0.268 0.038 0.16  0.21  0.075],0.057
-calendarDOW,logreg,prelim_gmm,0.443,0.253,[0.306 0.072 0.342 0.309 0.238],0.262
-calendarDOW,logreg,alpa,0.396,0.211,[0.128 0.182 0.268 0.379 0.096],0.206
-calendarDOW,gaussian,prelim_smote,0.469,0.267,[0.382 0.239 0.    0.493 0.22 ],0.329
-calendarDOW,gaussian,prelim_unif,0.441,0.232,[0.359 0.288 0.    0.461 0.05 ],0.3
-calendarDOW,gaussian,prelim_gmm,0.45,0.281,[0.202 0.127 0.446 0.305 0.325],0.311
-calendarDOW,gaussian,alpa,0.452,0.25,[0.207 0.267 0.    0.445 0.33 ],0.303
-calendarDOW,rf,prelim_smote,0.629,0.465,[0.355 0.622 0.483 0.389 0.476],0.528
-calendarDOW,rf,prelim_unif,0.53,0.356,[0.238 0.326 0.47  0.361 0.384],0.403
-calendarDOW,rf,prelim_gmm,0.446,0.264,[0.311 0.2   0.197 0.195 0.417],0.29
-calendarDOW,rf,alpa,0.48,0.313,[0.325 0.219 0.21  0.389 0.423],0.337
-calendarDOW,svm,prelim_smote,0.494,0.312,[0.42  0.254 0.388 0.283 0.216],0.361
-calendarDOW,svm,prelim_unif,0.455,0.252,[0.425 0.02  0.319 0.255 0.239],0.307
-calendarDOW,svm,prelim_gmm,0.529,0.341,[0.4   0.233 0.5   0.28  0.291],0.405
-calendarDOW,svm,alpa,0.519,0.322,[0.369 0.22  0.41  0.204 0.407],0.378
-calendarDOW,knn,prelim_smote,0.309,0.17,[0.043 0.117 0.113 0.298 0.278],0.141
-calendarDOW,knn,prelim_unif,0.38,0.212,[0.052 0.105 0.455 0.186 0.261],0.218
-calendarDOW,knn,prelim_gmm,0.435,0.267,[0.208 0.207 0.345 0.277 0.298],0.279
-calendarDOW,knn,alpa,0.427,0.274,[0.326 0.214 0.213 0.376 0.241],0.292
-calendarDOW,mlp,prelim_smote,0.354,0.217,[0.215 0.135 0.164 0.287 0.284],0.196
-calendarDOW,mlp,prelim_unif,0.333,0.174,[0.03  0.27  0.15  0.163 0.258],0.149
-calendarDOW,mlp,prelim_gmm,0.353,0.195,[0.053 0.213 0.291 0.119 0.3  ],0.187
-calendarDOW,mlp,alpa,0.294,0.163,[0.107 0.064 0.131 0.225 0.287],0.117
-cars,logreg,prelim_smote,0.516,0.347,[0.331 0.34  0.371],0.274
-cars,logreg,prelim_unif,0.441,0.282,[0.278 0.245 0.322],0.158
-cars,logreg,prelim_gmm,0.539,0.371,[0.292 0.402 0.418],0.308
-cars,logreg,alpa,0.499,0.323,[0.312 0.245 0.412],0.237
-cars,gaussian,prelim_smote,0.537,0.355,[0.339 0.449 0.277],0.279
-cars,gaussian,prelim_unif,0.545,0.375,[0.287 0.47  0.367],0.316
-cars,gaussian,prelim_gmm,0.598,0.43,[0.356 0.507 0.428],0.388
-cars,gaussian,alpa,0.49,0.309,[0.343 0.363 0.221],0.203
-cars,rf,prelim_smote,0.668,0.496,[0.534 0.454 0.501],0.491
-cars,rf,prelim_unif,0.598,0.416,[0.479 0.382 0.388],0.37
-cars,rf,prelim_gmm,0.731,0.573,[0.581 0.525 0.614],0.588
-cars,rf,alpa,0.656,0.493,[0.437 0.48  0.562],0.482
-cars,svm,prelim_smote,0.574,0.407,[0.363 0.438 0.42 ],0.342
-cars,svm,prelim_unif,0.511,0.345,[0.335 0.296 0.403],0.288
-cars,svm,prelim_gmm,0.57,0.393,[0.33  0.477 0.371],0.33
-cars,svm,alpa,0.554,0.377,[0.306 0.466 0.36 ],0.316
-cars,knn,prelim_smote,0.448,0.29,[0.179 0.346 0.345],0.192
-cars,knn,prelim_unif,0.443,0.28,[0.313 0.258 0.27 ],0.149
-cars,knn,prelim_gmm,0.444,0.288,[0.247 0.272 0.345],0.171
-cars,knn,alpa,0.425,0.255,[0.307 0.146 0.312],0.134
-cars,mlp,prelim_smote,0.471,0.31,[0.318 0.258 0.353],0.206
-cars,mlp,prelim_unif,0.431,0.274,[0.287 0.179 0.356],0.147
-cars,mlp,prelim_gmm,0.461,0.302,[0.275 0.259 0.373],0.191
-cars,mlp,alpa,0.418,0.247,[0.302 0.107 0.332],0.136
-churn,logreg,prelim_smote,0.565,0.328,[0.538 0.117],0.103
-churn,logreg,prelim_unif,0.678,0.493,[0.594 0.392],0.345
-churn,logreg,prelim_gmm,0.517,0.258,[0.517 0.   ],0.0
-churn,logreg,alpa,0.606,0.398,[0.546 0.251],0.195
-churn,gaussian,prelim_smote,0.782,0.638,[0.678 0.597],0.558
-churn,gaussian,prelim_unif,0.698,0.522,[0.607 0.436],0.38
-churn,gaussian,prelim_gmm,0.718,0.56,[0.535 0.584],0.445
-churn,gaussian,alpa,0.729,0.573,[0.567 0.579],0.461
-churn,rf,prelim_smote,0.586,0.414,[0.415 0.414],0.178
-churn,rf,prelim_unif,0.54,0.276,[0.537 0.015],-0.002
-churn,rf,prelim_gmm,0.573,0.32,[0.556 0.084],0.075
-churn,rf,alpa,0.6,0.385,[0.549 0.221],0.153
-churn,svm,prelim_smote,0.55,0.339,[0.503 0.175],0.075
-churn,svm,prelim_unif,0.59,0.374,[0.54  0.208],0.155
-churn,svm,prelim_gmm,0.592,0.42,[0.425 0.416],0.185
-churn,svm,alpa,0.585,0.388,[0.262 0.513],0.19
-churn,knn,prelim_smote,0.572,0.378,[0.495 0.261],0.121
-churn,knn,prelim_unif,0.595,0.422,[0.45  0.394],0.186
-churn,knn,prelim_gmm,0.551,0.317,[0.524 0.11 ],0.06
-churn,knn,alpa,0.637,0.466,[0.442 0.491],0.281
-churn,mlp,prelim_smote,0.553,0.323,[0.523 0.123],0.043
-churn,mlp,prelim_unif,0.584,0.407,[0.352 0.462],0.191
-churn,mlp,prelim_gmm,0.579,0.398,[0.322 0.474],0.188
-churn,mlp,alpa,0.527,0.354,[0.408 0.299],0.042
-clean1,logreg,prelim_smote,0.759,0.611,[0.6   0.622],0.521
-clean1,logreg,prelim_unif,0.818,0.692,[0.684 0.7  ],0.638
-clean1,logreg,prelim_gmm,0.846,0.732,[0.737 0.728],0.692
-clean1,logreg,alpa,0.764,0.617,[0.614 0.621],0.529
-clean1,gaussian,prelim_smote,0.58,0.408,[0.413 0.404],0.17
-clean1,gaussian,prelim_unif,0.606,0.432,[0.474 0.389],0.203
-clean1,gaussian,prelim_gmm,0.615,0.427,[0.526 0.328],0.196
-clean1,gaussian,alpa,0.586,0.414,[0.428 0.399],0.176
-clean1,rf,prelim_smote,0.854,0.744,[0.724 0.764],0.712
-clean1,rf,prelim_unif,0.812,0.684,[0.687 0.68 ],0.625
-clean1,rf,prelim_gmm,0.865,0.76,[0.783 0.738],0.729
-clean1,rf,alpa,0.855,0.744,[0.724 0.765],0.713
-clean1,svm,prelim_smote,0.691,0.528,[0.539 0.516],0.381
-clean1,svm,prelim_unif,0.706,0.542,[0.58  0.504],0.407
-clean1,svm,prelim_gmm,0.701,0.54,[0.532 0.547],0.404
-clean1,svm,alpa,0.701,0.534,[0.483 0.585],0.41
-clean1,knn,prelim_smote,0.551,0.37,[0.45  0.291],0.091
-clean1,knn,prelim_unif,0.545,0.372,[0.411 0.333],0.085
-clean1,knn,prelim_gmm,0.54,0.365,[0.418 0.312],0.071
-clean1,knn,alpa,0.54,0.369,[0.398 0.34 ],0.077
-clean1,mlp,prelim_smote,0.672,0.504,[0.478 0.53 ],0.349
-clean1,mlp,prelim_unif,0.664,0.497,[0.511 0.483],0.328
-clean1,mlp,prelim_gmm,0.645,0.476,[0.457 0.494],0.295
-clean1,mlp,alpa,0.703,0.541,[0.515 0.567],0.412
-clean2,logreg,prelim_smote,0.745,0.593,[0.574 0.612],0.492
-clean2,logreg,prelim_unif,0.886,0.795,[0.798 0.792],0.772
-clean2,logreg,prelim_gmm,0.895,0.81,[0.819 0.801],0.791
-clean2,gaussian,prelim_smote,0.63,0.42,[0.571 0.27 ],0.156
-clean2,gaussian,prelim_unif,0.659,0.449,[0.603 0.295],0.212
-clean2,gaussian,prelim_gmm,0.646,0.432,[0.592 0.272],0.177
-clean2,gaussian,alpa,0.596,0.406,[0.509 0.304],0.144
+bupa,mlp,prelim_kde,0.557,0.373,[0.282 0.464],0.105
+calendarDOW,logreg,prelim_smote,0.295,0.169,[0.248 0.088 0.169 0.183 0.155],0.115
+calendarDOW,logreg,prelim_unif,0.313,0.158,[0.164 0.264 0.19  0.069 0.103],0.103
+calendarDOW,logreg,prelim_gmm,0.322,0.178,[0.317 0.1   0.163 0.157 0.155],0.147
+calendarDOW,logreg,prelim_kde,0.354,0.196,[0.351 0.154 0.127 0.193 0.153],0.188
+calendarDOW,gaussian,prelim_smote,0.393,0.215,[0.369 0.098 0.184 0.214 0.21 ],0.22
+calendarDOW,gaussian,prelim_unif,0.385,0.199,[0.361 0.081 0.236 0.203 0.116],0.193
+calendarDOW,gaussian,prelim_gmm,0.387,0.221,[0.342 0.097 0.192 0.206 0.267],0.226
+calendarDOW,gaussian,prelim_kde,0.349,0.192,[0.344 0.081 0.18  0.2   0.157],0.171
+calendarDOW,rf,prelim_smote,0.485,0.29,[0.402 0.174 0.285 0.222 0.365],0.315
+calendarDOW,rf,prelim_unif,0.556,0.342,[0.499 0.254 0.404 0.18  0.373],0.401
+calendarDOW,rf,prelim_gmm,0.483,0.253,[0.469 0.139 0.23  0.067 0.36 ],0.3
+calendarDOW,rf,prelim_kde,0.469,0.286,[0.404 0.185 0.286 0.285 0.268],0.301
+calendarDOW,svm,prelim_smote,0.432,0.26,[0.378 0.217 0.28  0.268 0.158],0.26
+calendarDOW,svm,prelim_unif,0.426,0.251,[0.363 0.189 0.254 0.304 0.145],0.239
+calendarDOW,svm,prelim_gmm,0.491,0.307,[0.393 0.246 0.338 0.277 0.283],0.334
+calendarDOW,svm,prelim_kde,0.482,0.307,[0.384 0.237 0.333 0.294 0.286],0.337
+calendarDOW,knn,prelim_smote,0.322,0.186,[0.123 0.187 0.239 0.213 0.166],0.137
+calendarDOW,knn,prelim_unif,0.342,0.181,[0.161 0.052 0.317 0.202 0.174],0.153
+calendarDOW,knn,prelim_gmm,0.325,0.189,[0.164 0.155 0.159 0.258 0.209],0.137
+calendarDOW,knn,prelim_kde,0.311,0.17,[0.102 0.143 0.191 0.253 0.161],0.119
+calendarDOW,mlp,prelim_smote,0.276,0.15,[0.151 0.166 0.215 0.112 0.108],0.086
+calendarDOW,mlp,prelim_unif,0.317,0.146,[0.03  0.207 0.278 0.092 0.123],0.09
+calendarDOW,mlp,prelim_gmm,0.297,0.168,[0.168 0.125 0.223 0.113 0.21 ],0.113
+calendarDOW,mlp,prelim_kde,0.276,0.148,[0.056 0.176 0.225 0.158 0.127],0.102
+cars,logreg,prelim_smote,0.473,0.284,[0.201 0.237 0.414],0.168
+cars,logreg,prelim_unif,0.491,0.321,[0.26  0.315 0.387],0.221
+cars,logreg,prelim_gmm,0.484,0.293,[0.256 0.202 0.42 ],0.184
+cars,logreg,prelim_kde,0.525,0.329,[0.253 0.27  0.465],0.25
+cars,gaussian,prelim_smote,0.494,0.337,[0.217 0.369 0.424],0.267
+cars,gaussian,prelim_unif,0.561,0.401,[0.305 0.424 0.474],0.347
+cars,gaussian,prelim_gmm,0.544,0.383,[0.248 0.43  0.472],0.34
+cars,gaussian,prelim_kde,0.526,0.368,[0.231 0.414 0.46 ],0.304
+cars,rf,prelim_smote,0.641,0.463,[0.564 0.424 0.4  ],0.445
+cars,rf,prelim_unif,0.65,0.461,[0.568 0.368 0.448],0.452
+cars,rf,prelim_gmm,0.726,0.554,[0.607 0.457 0.597],0.576
+cars,rf,prelim_kde,0.722,0.55,[0.61  0.456 0.584],0.569
+cars,svm,prelim_smote,0.539,0.376,[0.315 0.395 0.419],0.289
+cars,svm,prelim_unif,0.52,0.357,[0.2   0.415 0.455],0.289
+cars,svm,prelim_gmm,0.539,0.378,[0.288 0.412 0.435],0.303
+cars,svm,prelim_kde,0.567,0.399,[0.389 0.416 0.391],0.321
+cars,knn,prelim_smote,0.481,0.306,[0.228 0.279 0.412],0.215
+cars,knn,prelim_unif,0.497,0.316,[0.321 0.23  0.396],0.219
+cars,knn,prelim_gmm,0.466,0.291,[0.222 0.256 0.395],0.18
+cars,knn,prelim_kde,0.496,0.318,[0.306 0.24  0.409],0.232
+cars,mlp,prelim_smote,0.42,0.239,[0.188 0.163 0.365],0.122
+cars,mlp,prelim_unif,0.438,0.251,[0.275 0.102 0.375],0.144
+cars,mlp,prelim_gmm,0.466,0.3,[0.227 0.301 0.372],0.206
+cars,mlp,prelim_kde,0.414,0.226,[0.185 0.126 0.366],0.11
+churn,logreg,prelim_smote,0.561,0.362,[0.495 0.229],0.134
+churn,logreg,prelim_unif,0.614,0.44,[0.478 0.403],0.231
+churn,logreg,prelim_gmm,0.53,0.313,[0.494 0.132],0.077
+churn,logreg,prelim_kde,0.622,0.44,[0.519 0.36 ],0.25
+churn,gaussian,prelim_smote,0.654,0.474,[0.554 0.394],0.325
+churn,gaussian,prelim_unif,0.651,0.475,[0.541 0.408],0.316
+churn,gaussian,prelim_gmm,0.643,0.468,[0.526 0.409],0.299
+churn,gaussian,prelim_kde,0.577,0.368,[0.523 0.212],0.186
+churn,rf,prelim_smote,0.815,0.688,[0.684 0.691],0.629
+churn,rf,prelim_unif,0.824,0.696,[0.735 0.656],0.647
+churn,rf,prelim_gmm,0.821,0.692,[0.728 0.655],0.641
+churn,rf,prelim_kde,0.816,0.688,[0.692 0.685],0.631
+churn,svm,prelim_smote,0.696,0.524,[0.59  0.458],0.394
+churn,svm,prelim_unif,0.662,0.487,[0.55  0.423],0.326
+churn,svm,prelim_gmm,0.683,0.513,[0.566 0.46 ],0.368
+churn,svm,prelim_kde,0.649,0.473,[0.539 0.407],0.302
+churn,knn,prelim_smote,0.646,0.471,[0.53  0.411],0.286
+churn,knn,prelim_unif,0.674,0.506,[0.545 0.466],0.345
+churn,knn,prelim_gmm,0.648,0.464,[0.553 0.376],0.286
+churn,knn,prelim_kde,0.693,0.529,[0.551 0.507],0.384
+churn,mlp,prelim_smote,0.609,0.409,[0.54  0.277],0.231
+churn,mlp,prelim_unif,0.622,0.428,[0.544 0.311],0.255
+churn,mlp,prelim_gmm,0.627,0.436,[0.544 0.327],0.264
+churn,mlp,prelim_kde,0.627,0.434,[0.546 0.323],0.265
+clean1,logreg,prelim_smote,0.816,0.687,[0.712 0.662],0.629
+clean1,logreg,prelim_unif,0.85,0.74,[0.739 0.74 ],0.703
+clean1,logreg,prelim_gmm,0.895,0.81,[0.819 0.802],0.791
+clean1,logreg,prelim_kde,0.788,0.642,[0.699 0.584],0.566
+clean1,gaussian,prelim_smote,0.589,0.418,[0.415 0.42 ],0.197
+clean1,gaussian,prelim_unif,0.596,0.417,[0.482 0.352],0.172
+clean1,gaussian,prelim_gmm,0.584,0.405,[0.471 0.339],0.147
+clean1,gaussian,prelim_kde,0.621,0.442,[0.514 0.369],0.219
+clean1,rf,prelim_smote,0.921,0.853,[0.857 0.849],0.842
+clean1,rf,prelim_unif,0.795,0.654,[0.701 0.606],0.581
+clean1,rf,prelim_gmm,0.869,0.766,[0.787 0.744],0.734
+clean1,rf,prelim_kde,0.879,0.784,[0.796 0.771],0.757
+clean1,svm,prelim_smote,0.763,0.608,[0.665 0.552],0.516
+clean1,svm,prelim_unif,0.741,0.586,[0.624 0.547],0.476
+clean1,svm,prelim_gmm,0.756,0.607,[0.602 0.613],0.516
+clean1,svm,prelim_kde,0.796,0.659,[0.684 0.634],0.589
+clean1,knn,prelim_smote,0.554,0.349,[0.499 0.198],0.071
+clean1,knn,prelim_unif,0.554,0.364,[0.473 0.255],0.081
+clean1,knn,prelim_gmm,0.542,0.372,[0.385 0.358],0.083
+clean1,knn,prelim_kde,0.56,0.346,[0.514 0.177],0.08
+clean1,mlp,prelim_smote,0.638,0.469,[0.456 0.482],0.284
+clean1,mlp,prelim_unif,0.65,0.473,[0.539 0.406],0.285
+clean1,mlp,prelim_gmm,0.651,0.482,[0.473 0.492],0.309
+clean1,mlp,prelim_kde,0.689,0.524,[0.54  0.509],0.377
+clean2,logreg,prelim_smote,0.764,0.617,[0.633 0.602],0.527
+clean2,logreg,prelim_unif,0.94,0.888,[0.891 0.885],0.881
+clean2,logreg,prelim_gmm,0.937,0.881,[0.886 0.875],0.873
+clean2,logreg,prelim_kde,0.786,0.642,[0.683 0.601],0.567
+clean2,gaussian,prelim_smote,0.56,0.384,[0.437 0.33 ],0.107
+clean2,gaussian,prelim_unif,0.598,0.373,[0.556 0.189],0.095
+clean2,gaussian,prelim_gmm,0.593,0.398,[0.516 0.281],0.13
+clean2,gaussian,prelim_kde,0.588,0.368,[0.542 0.194],0.08
 clean2,rf,prelim_smote,1.0,1.0,[1. 1.],1.0
-clean2,rf,prelim_unif,0.998,0.996,[0.996 0.995],0.995
-clean2,rf,prelim_gmm,1.0,0.999,[0.999 0.999],0.999
-clean2,rf,alpa,1.0,1.0,[1. 1.],1.0
-clean2,svm,prelim_smote,0.726,0.564,[0.517 0.612],0.456
-clean2,svm,prelim_unif,0.75,0.599,[0.601 0.598],0.5
-clean2,svm,prelim_gmm,0.852,0.74,[0.757 0.724],0.703
-clean2,svm,alpa,0.726,0.564,[0.517 0.612],0.456
-clean2,knn,prelim_smote,0.568,0.376,[0.491 0.261],0.082
-clean2,knn,prelim_unif,0.568,0.347,[0.528 0.165],0.035
-clean2,knn,prelim_gmm,0.575,0.336,[0.548 0.124],0.03
-clean2,knn,alpa,0.568,0.376,[0.491 0.261],0.082
-clean2,mlp,prelim_smote,0.699,0.535,[0.505 0.565],0.408
-clean2,mlp,prelim_unif,0.655,0.485,[0.517 0.452],0.305
-clean2,mlp,prelim_gmm,0.751,0.599,[0.629 0.569],0.498
-clean2,mlp,alpa,0.699,0.535,[0.505 0.565],0.408
-cloud,logreg,prelim_smote,0.524,0.361,[0.216 0.371 0.542 0.315],0.358
-cloud,logreg,prelim_unif,0.601,0.443,[0.428 0.433 0.563 0.347],0.467
-cloud,logreg,prelim_gmm,0.595,0.427,[0.362 0.295 0.576 0.475],0.441
-cloud,logreg,alpa,0.516,0.353,[0.258 0.367 0.465 0.32 ],0.345
-cloud,gaussian,prelim_smote,0.448,0.273,[0.213 0.373 0.264 0.244],0.243
-cloud,gaussian,prelim_unif,0.47,0.264,[0.173 0.436 0.274 0.173],0.242
-cloud,gaussian,prelim_gmm,0.546,0.362,[0.411 0.424 0.344 0.27 ],0.362
-cloud,gaussian,alpa,0.507,0.343,[0.342 0.336 0.405 0.289],0.323
-cloud,rf,prelim_smote,0.509,0.335,[0.138 0.419 0.337 0.447],0.315
-cloud,rf,prelim_unif,0.535,0.36,[0.407 0.309 0.316 0.41 ],0.358
-cloud,rf,prelim_gmm,0.554,0.398,[0.328 0.369 0.431 0.465],0.384
-cloud,rf,alpa,0.47,0.309,[0.188 0.331 0.329 0.387],0.28
-cloud,svm,prelim_smote,0.68,0.754,[1.    1.    0.57  0.446],0.36
-cloud,svm,prelim_unif,0.53,0.68,[1.    1.    0.353 0.367],0.06
-cloud,svm,prelim_gmm,0.674,0.752,[1.    1.    0.55  0.458],0.347
-cloud,knn,prelim_smote,0.435,0.258,[0.17  0.358 0.237 0.268],0.214
-cloud,knn,prelim_unif,0.445,0.276,[0.131 0.323 0.33  0.321],0.25
-cloud,knn,prelim_gmm,0.459,0.298,[0.2   0.335 0.36  0.295],0.254
-cloud,knn,alpa,0.361,0.199,[0.238 0.294 0.204 0.059],0.124
-cloud,mlp,prelim_smote,0.461,0.29,[0.241 0.316 0.268 0.337],0.258
-cloud,mlp,prelim_unif,0.474,0.313,[0.321 0.176 0.363 0.392],0.3
-cloud,mlp,prelim_gmm,0.498,0.317,[0.151 0.372 0.381 0.365],0.314
-cloud,mlp,alpa,0.419,0.257,[0.087 0.299 0.41  0.233],0.19
-coil2000,logreg,prelim_smote,0.479,0.284,[0.432 0.137],-0.059
-coil2000,logreg,prelim_unif,0.479,0.284,[0.432 0.137],-0.059
-coil2000,logreg,prelim_gmm,0.534,0.362,[0.319 0.405],0.075
-coil2000,logreg,alpa,0.479,0.284,[0.432 0.137],-0.059
-coil2000,gaussian,prelim_smote,0.643,0.38,[0.138 0.621],0.101
-coil2000,gaussian,prelim_unif,0.629,0.314,[0.    0.629],0.0
-coil2000,gaussian,prelim_gmm,0.586,0.306,[0.033 0.58 ],-0.063
-coil2000,gaussian,alpa,0.5,0.328,[0.386 0.271],0.117
-coil2000,rf,prelim_smote,,1.0,[1. 1.],
-coil2000,rf,prelim_unif,,1.0,[1. 1.],
-coil2000,rf,prelim_gmm,,1.0,[1. 1.],
-coil2000,rf,alpa,,1.0,[1. 1.],
-coil2000,svm,prelim_smote,0.587,0.294,[0.587 0.   ],0.0
-coil2000,svm,prelim_unif,0.587,0.294,[0.587 0.   ],0.0
-coil2000,svm,prelim_gmm,0.587,0.294,[0.587 0.   ],0.0
-coil2000,knn,prelim_smote,,1.0,[1. 1.],
-coil2000,knn,prelim_unif,,1.0,[1. 1.],
-coil2000,knn,prelim_gmm,,1.0,[1. 1.],
-coil2000,knn,alpa,,1.0,[1. 1.],
-coil2000,mlp,prelim_smote,0.578,0.289,[0.578 0.   ],0.0
-coil2000,mlp,prelim_unif,0.578,0.289,[0.578 0.   ],0.0
-coil2000,mlp,prelim_gmm,0.578,0.289,[0.578 0.   ],0.0
-coil2000,mlp,alpa,0.458,0.292,[0.348 0.237],-0.099
-dis,logreg,prelim_smote,0.511,0.331,[0.424 0.238],0.009
-dis,logreg,prelim_unif,0.511,0.331,[0.424 0.238],0.009
-dis,logreg,prelim_gmm,0.502,0.326,[0.407 0.245],-0.007
-dis,logreg,alpa,0.511,0.331,[0.424 0.238],0.009
-dis,gaussian,prelim_smote,0.512,0.286,[0.081 0.49 ],0.004
-dis,gaussian,prelim_unif,0.512,0.286,[0.081 0.49 ],0.004
-dis,gaussian,prelim_gmm,0.522,0.349,[0.296 0.401],0.038
-dis,gaussian,alpa,0.545,0.375,[0.383 0.367],0.092
-dis,rf,prelim_smote,0.932,0.872,[0.87  0.874],0.863
-dis,rf,prelim_unif,0.932,0.872,[0.87  0.874],0.863
-dis,rf,prelim_gmm,0.918,0.848,[0.839 0.857],0.836
-dis,rf,alpa,0.932,0.872,[0.87  0.874],0.863
-dis,svm,prelim_smote,0.557,0.372,[0.278 0.466],0.16
-dis,svm,prelim_unif,0.477,0.266,[0.08  0.452],0.04
-dis,svm,prelim_gmm,0.585,0.411,[0.451 0.371],0.163
+clean2,rf,prelim_unif,0.998,0.996,[0.997 0.996],0.997
+clean2,rf,prelim_gmm,0.999,0.998,[0.999 0.998],0.998
+clean2,rf,prelim_kde,1.0,1.0,[1. 1.],1.0
+clean2,svm,prelim_smote,0.772,0.628,[0.62  0.636],0.544
+clean2,svm,prelim_unif,0.774,0.632,[0.642 0.621],0.549
+clean2,svm,prelim_gmm,0.894,0.808,[0.812 0.804],0.788
+clean2,svm,prelim_kde,0.78,0.639,[0.652 0.625],0.56
+clean2,knn,prelim_smote,0.582,0.355,[0.545 0.164],0.084
+clean2,knn,prelim_unif,0.578,0.338,[0.551 0.125],0.066
+clean2,knn,prelim_gmm,0.563,0.32,[0.54  0.101],0.03
+clean2,knn,prelim_kde,0.587,0.352,[0.554 0.15 ],0.089
+clean2,mlp,prelim_smote,0.678,0.512,[0.525 0.5  ],0.356
+clean2,mlp,prelim_unif,0.668,0.497,[0.542 0.452],0.328
+clean2,mlp,prelim_gmm,0.699,0.536,[0.551 0.522],0.396
+clean2,mlp,prelim_kde,0.688,0.523,[0.552 0.494],0.373
+cloud,logreg,prelim_smote,0.494,0.326,[0.244 0.388 0.351 0.321],0.308
+cloud,logreg,prelim_unif,0.597,0.423,[0.398 0.446 0.411 0.436],0.445
+cloud,logreg,prelim_gmm,0.594,0.417,[0.359 0.32  0.482 0.506],0.429
+cloud,logreg,prelim_kde,0.596,0.43,[0.464 0.413 0.447 0.396],0.438
+cloud,gaussian,prelim_smote,0.428,0.252,[0.193 0.354 0.26  0.202],0.213
+cloud,gaussian,prelim_unif,0.469,0.274,[0.173 0.342 0.178 0.402],0.249
+cloud,gaussian,prelim_gmm,0.452,0.297,[0.306 0.293 0.323 0.266],0.244
+cloud,gaussian,prelim_kde,0.501,0.34,[0.355 0.353 0.418 0.233],0.32
+cloud,rf,prelim_smote,0.532,0.336,[0.091 0.428 0.346 0.48 ],0.321
+cloud,rf,prelim_unif,0.603,0.422,[0.482 0.358 0.393 0.454],0.432
+cloud,rf,prelim_gmm,0.583,0.416,[0.382 0.352 0.442 0.489],0.401
+cloud,rf,prelim_kde,0.589,0.407,[0.329 0.397 0.407 0.494],0.401
+cloud,svm,prelim_smote,0.648,0.739,[1.    1.    0.444 0.511],0.292
+cloud,svm,prelim_unif,0.643,0.731,[1.    1.    0.381 0.542],0.259
+cloud,svm,prelim_gmm,0.684,0.756,[1.    1.    0.451 0.572],0.351
+cloud,svm,prelim_kde,0.694,0.764,[1.    1.    0.483 0.571],0.379
+cloud,knn,prelim_smote,0.431,0.238,[0.164 0.345 0.136 0.309],0.187
+cloud,knn,prelim_unif,0.452,0.302,[0.187 0.358 0.383 0.28 ],0.229
+cloud,knn,prelim_gmm,0.465,0.304,[0.218 0.34  0.332 0.327],0.241
+cloud,knn,prelim_kde,0.465,0.296,[0.161 0.356 0.317 0.35 ],0.242
+cloud,mlp,prelim_smote,0.479,0.3,[0.308 0.279 0.207 0.406],0.268
+cloud,mlp,prelim_unif,0.475,0.284,[0.219 0.346 0.182 0.388],0.256
+cloud,mlp,prelim_gmm,0.494,0.291,[0.24  0.347 0.153 0.423],0.281
+cloud,mlp,prelim_kde,0.489,0.308,[0.233 0.371 0.288 0.341],0.288
+coil2000,logreg,prelim_smote,0.68,0.511,[0.558 0.464],0.352
+coil2000,logreg,prelim_unif,0.675,0.503,[0.56  0.446],0.34
+coil2000,logreg,prelim_gmm,0.677,0.507,[0.557 0.456],0.344
+coil2000,logreg,prelim_kde,0.667,0.496,[0.543 0.448],0.325
+coil2000,gaussian,prelim_smote,0.599,0.428,[0.413 0.442],0.201
+coil2000,gaussian,prelim_unif,0.608,0.437,[0.419 0.455],0.219
+coil2000,gaussian,prelim_gmm,0.63,0.458,[0.428 0.489],0.263
+coil2000,gaussian,prelim_kde,0.599,0.427,[0.411 0.443],0.199
+coil2000,rf,prelim_smote,0.918,0.848,[0.858 0.838],0.835
+coil2000,rf,prelim_unif,0.909,0.832,[0.844 0.82 ],0.817
+coil2000,rf,prelim_gmm,0.92,0.851,[0.862 0.84 ],0.839
+coil2000,rf,prelim_kde,0.914,0.84,[0.851 0.829],0.826
+coil2000,svm,prelim_smote,0.644,0.462,[0.546 0.377],0.259
+coil2000,svm,prelim_unif,0.662,0.484,[0.561 0.407],0.3
+coil2000,svm,prelim_gmm,0.653,0.477,[0.539 0.415],0.288
+coil2000,svm,prelim_kde,0.644,0.46,[0.55 0.37],0.256
+coil2000,knn,prelim_smote,0.665,0.332,[0.665 0.   ],-0.044
+coil2000,knn,prelim_unif,0.688,0.344,[0.688 0.   ],0.0
+coil2000,knn,prelim_gmm,0.653,0.354,[0.645 0.062],-0.012
+coil2000,knn,prelim_kde,0.688,0.344,[0.688 0.   ],0.0
+coil2000,mlp,prelim_smote,0.652,0.332,[0.65  0.014],-0.004
+coil2000,mlp,prelim_unif,0.655,0.33,[0.655 0.005],-0.003
+coil2000,mlp,prelim_gmm,0.658,0.332,[0.658 0.005],0.003
+coil2000,mlp,prelim_kde,0.663,0.338,[0.662 0.014],0.019
+dis,logreg,prelim_smote,0.636,0.464,[0.434 0.494],0.273
+dis,logreg,prelim_unif,0.639,0.467,[0.431 0.503],0.276
+dis,logreg,prelim_gmm,0.634,0.462,[0.431 0.494],0.269
+dis,logreg,prelim_kde,0.587,0.409,[0.468 0.35 ],0.23
+dis,gaussian,prelim_smote,0.64,0.47,[0.486 0.454],0.3
+dis,gaussian,prelim_unif,0.639,0.468,[0.485 0.452],0.298
+dis,gaussian,prelim_gmm,0.602,0.424,[0.487 0.361],0.248
+dis,gaussian,prelim_kde,0.602,0.424,[0.487 0.361],0.248
+dis,rf,prelim_smote,0.815,0.674,[0.608 0.74 ],0.609
+dis,rf,prelim_unif,0.813,0.671,[0.605 0.737],0.605
+dis,rf,prelim_gmm,0.78,0.618,[0.528 0.708],0.521
+dis,rf,prelim_kde,0.66,0.388,[0.135 0.641],0.095
+dis,svm,prelim_smote,0.587,0.407,[0.478 0.336],0.227
+dis,svm,prelim_unif,0.599,0.424,[0.464 0.384],0.233
+dis,svm,prelim_gmm,0.599,0.421,[0.482 0.36 ],0.244
+dis,svm,prelim_kde,0.613,0.441,[0.464 0.418],0.253
 dis,knn,prelim_smote,,1.0,[1. 1.],
 dis,knn,prelim_unif,,1.0,[1. 1.],
 dis,knn,prelim_gmm,,1.0,[1. 1.],
-dis,mlp,prelim_smote,0.5,0.25,[0.  0.5],0.0
-dis,mlp,prelim_unif,0.5,0.25,[0.  0.5],0.0
-dis,mlp,prelim_gmm,0.5,0.25,[0.  0.5],0.0
-ecoli,logreg,prelim_smote,0.518,0.342,[0.323 0.431 0.336 0.317 0.305],0.388
-ecoli,logreg,prelim_unif,0.583,0.404,[0.374 0.448 0.357 0.387 0.453],0.468
-ecoli,logreg,prelim_gmm,0.562,0.374,[0.295 0.517 0.326 0.404 0.328],0.437
-ecoli,logreg,alpa,0.522,0.339,[0.36  0.48  0.303 0.273 0.277],0.389
-ecoli,gaussian,prelim_smote,0.247,0.129,[0.107 0.23  0.247 0.032 0.029],0.101
-ecoli,gaussian,prelim_unif,0.499,0.268,[0.183 0.357 0.445 0.183 0.174],0.288
-ecoli,gaussian,prelim_gmm,0.228,0.116,[0.047 0.185 0.202 0.114 0.03 ],0.077
-ecoli,gaussian,alpa,0.23,0.116,[0.042 0.192 0.218 0.099 0.03 ],0.088
-ecoli,rf,prelim_smote,0.53,0.367,[0.276 0.484 0.456 0.223 0.396],0.416
-ecoli,rf,prelim_unif,0.718,0.535,[0.599 0.637 0.555 0.305 0.577],0.639
-ecoli,rf,prelim_gmm,0.625,0.444,[0.435 0.493 0.506 0.381 0.406],0.516
-ecoli,rf,alpa,0.568,0.379,[0.489 0.441 0.369 0.315 0.282],0.449
-ecoli,svm,prelim_smote,0.501,0.32,[0.424 0.349 0.323 0.305 0.198],0.368
-ecoli,svm,prelim_unif,0.583,0.4,[0.422 0.489 0.334 0.396 0.36 ],0.459
-ecoli,svm,prelim_gmm,0.478,0.3,[0.213 0.41  0.293 0.276 0.306],0.338
-ecoli,svm,alpa,0.512,0.342,[0.386 0.367 0.301 0.272 0.382],0.387
-ecoli,knn,prelim_smote,0.412,0.263,[0.357 0.198 0.196 0.288 0.277],0.273
-ecoli,knn,prelim_unif,0.561,0.39,[0.435 0.387 0.265 0.432 0.433],0.443
-ecoli,knn,prelim_gmm,0.429,0.264,[0.278 0.293 0.229 0.204 0.318],0.271
-ecoli,knn,alpa,0.387,0.211,[0.197 0.334 0.062 0.206 0.257],0.21
-ecoli,mlp,prelim_smote,0.489,0.326,[0.274 0.32  0.373 0.418 0.243],0.361
-ecoli,mlp,prelim_unif,0.574,0.399,[0.465 0.423 0.339 0.357 0.411],0.459
-ecoli,mlp,prelim_gmm,0.484,0.314,[0.326 0.374 0.283 0.262 0.327],0.352
-ecoli,mlp,alpa,0.522,0.341,[0.406 0.407 0.343 0.237 0.311],0.395
-flags,logreg,prelim_smote,0.418,0.274,[0.212 0.235 0.298 0.398 0.226],0.274
-flags,logreg,prelim_unif,0.523,0.32,[0.342 0.4   0.452 0.407 0.   ],0.394
-flags,logreg,prelim_gmm,0.46,0.292,[0.151 0.411 0.254 0.292 0.352],0.319
-flags,logreg,alpa,0.46,0.282,[0.337 0.36  0.396 0.316 0.   ],0.304
-flags,gaussian,prelim_smote,0.382,0.394,[0.171 0.522 1.    0.    0.275],0.098
-flags,gaussian,prelim_unif,0.399,0.389,[0.094 0.522 1.    0.    0.327],0.146
-flags,gaussian,prelim_gmm,0.254,0.365,[0.132 0.537 1.    0.    0.158],0.099
-flags,gaussian,alpa,0.316,0.361,[0.205 0.364 1.    0.    0.238],0.047
-flags,rf,prelim_smote,0.642,0.404,[0.158 0.4   0.471 0.743 0.25 ],0.515
-flags,rf,prelim_unif,0.407,0.159,[0.158 0.256 0.    0.38  0.   ],0.149
-flags,rf,prelim_gmm,0.593,0.352,[0.158 0.486 0.304 0.667 0.143],0.469
-flags,rf,alpa,0.395,0.237,[0.    0.208 0.471 0.448 0.059],0.235
-flags,svm,prelim_smote,0.346,0.261,[0.073 0.21  0.308 0.457 0.258],0.181
-flags,svm,prelim_unif,0.479,0.262,[0.451 0.277 0.444 0.137 0.   ],0.212
-flags,svm,prelim_gmm,0.317,0.209,[0.071 0.139 0.082 0.489 0.262],0.179
-flags,svm,alpa,0.39,0.235,[0.153 0.266 0.19  0.245 0.322],0.214
-flags,knn,prelim_smote,0.426,0.18,[0.42  0.131 0.347 0.    0.   ],0.189
-flags,knn,prelim_unif,0.523,0.244,[0.463 0.342 0.417 0.    0.   ],0.293
-flags,knn,prelim_gmm,0.335,0.115,[0.046 0.315 0.216 0.    0.   ],-0.025
-flags,knn,alpa,0.369,0.12,[0.259 0.276 0.065 0.    0.   ],0.024
-flags,mlp,prelim_smote,0.4,0.202,[0.405 0.315 0.    0.014 0.278],0.237
-flags,mlp,prelim_unif,0.234,0.103,[0.194 0.271 0.049 0.    0.   ],0.068
-flags,mlp,prelim_gmm,0.508,0.261,[0.333 0.293 0.    0.493 0.187],0.329
-flags,mlp,alpa,0.482,0.238,[0.212 0.38  0.    0.396 0.202],0.289
-glass2,logreg,prelim_smote,0.569,0.324,[0.1   0.547],0.073
-glass2,logreg,prelim_unif,0.535,0.365,[0.369 0.361],0.077
-glass2,logreg,prelim_gmm,0.562,0.341,[0.16  0.522],0.071
-glass2,logreg,alpa,0.561,0.33,[0.132 0.529],0.063
-glass2,gaussian,prelim_smote,0.725,0.566,[0.589 0.544],0.453
-glass2,gaussian,prelim_unif,0.626,0.449,[0.389 0.509],0.244
-glass2,gaussian,prelim_gmm,0.669,0.487,[0.577 0.397],0.353
-glass2,gaussian,alpa,0.587,0.399,[0.498 0.3  ],0.192
-glass2,rf,prelim_smote,0.719,0.56,[0.527 0.592],0.436
-glass2,rf,prelim_unif,0.811,0.682,[0.662 0.701],0.621
-glass2,rf,prelim_gmm,0.752,0.6,[0.567 0.633],0.501
-glass2,rf,alpa,0.607,0.412,[0.297 0.528],0.198
-glass2,svm,prelim_smote,0.648,0.48,[0.482 0.477],0.299
-glass2,svm,prelim_unif,0.584,0.408,[0.459 0.356],0.184
-glass2,svm,prelim_gmm,0.63,0.459,[0.483 0.435],0.268
-glass2,knn,prelim_smote,0.577,0.388,[0.284 0.492],0.138
-glass2,knn,prelim_unif,0.582,0.403,[0.335 0.471],0.154
-glass2,knn,prelim_gmm,0.548,0.354,[0.232 0.476],0.076
-glass2,knn,alpa,0.565,0.393,[0.377 0.409],0.128
-glass2,mlp,prelim_smote,0.543,0.335,[0.176 0.494],0.059
-glass2,mlp,prelim_unif,0.55,0.367,[0.278 0.456],0.084
-glass2,mlp,prelim_gmm,0.537,0.341,[0.211 0.471],0.05
-glass2,mlp,alpa,0.523,0.312,[0.141 0.483],0.015
+dis,knn,prelim_kde,,1.0,[1. 1.],
+dis,mlp,prelim_smote,0.25,0.125,[0.   0.25],0.0
+dis,mlp,prelim_unif,0.25,0.125,[0.   0.25],0.0
+dis,mlp,prelim_gmm,0.25,0.125,[0.   0.25],0.0
+dis,mlp,prelim_kde,0.25,0.125,[0.   0.25],0.0
+ecoli,logreg,prelim_smote,0.425,0.258,[0.434 0.393 0.26  0.079 0.125],0.24
+ecoli,logreg,prelim_unif,0.529,0.351,[0.455 0.417 0.297 0.339 0.247],0.355
+ecoli,logreg,prelim_gmm,0.463,0.27,[0.373 0.422 0.26  0.173 0.12 ],0.279
+ecoli,logreg,prelim_kde,0.504,0.333,[0.437 0.397 0.205 0.264 0.363],0.328
+ecoli,gaussian,prelim_smote,0.276,0.125,[0.027 0.232 0.269 0.081 0.015],0.101
+ecoli,gaussian,prelim_unif,0.472,0.214,[0.061 0.366 0.37  0.191 0.081],0.223
+ecoli,gaussian,prelim_gmm,0.369,0.145,[0.022 0.307 0.285 0.05  0.061],0.092
+ecoli,gaussian,prelim_kde,0.507,0.255,[0.294 0.37  0.379 0.205 0.029],0.222
+ecoli,rf,prelim_smote,0.51,0.296,[0.293 0.44  0.363 0.095 0.291],0.291
+ecoli,rf,prelim_unif,0.656,0.456,[0.434 0.529 0.533 0.471 0.311],0.535
+ecoli,rf,prelim_gmm,0.533,0.303,[0.356 0.457 0.409 0.081 0.211],0.336
+ecoli,rf,prelim_kde,0.606,0.392,[0.293 0.49  0.502 0.361 0.315],0.424
+ecoli,svm,prelim_smote,0.458,0.269,[0.431 0.356 0.338 0.093 0.127],0.27
+ecoli,svm,prelim_unif,0.583,0.411,[0.531 0.428 0.353 0.398 0.343],0.414
+ecoli,svm,prelim_gmm,0.461,0.297,[0.415 0.327 0.346 0.229 0.169],0.294
+ecoli,svm,prelim_kde,0.496,0.297,[0.417 0.408 0.356 0.131 0.175],0.28
+ecoli,knn,prelim_smote,0.371,0.208,[0.232 0.271 0.199 0.228 0.112],0.133
+ecoli,knn,prelim_unif,0.497,0.335,[0.429 0.352 0.323 0.296 0.274],0.332
+ecoli,knn,prelim_gmm,0.449,0.278,[0.342 0.34  0.353 0.098 0.259],0.275
+ecoli,knn,prelim_kde,0.456,0.255,[0.231 0.411 0.301 0.078 0.252],0.259
+ecoli,mlp,prelim_smote,0.442,0.277,[0.421 0.311 0.35  0.213 0.091],0.27
+ecoli,mlp,prelim_unif,0.534,0.384,[0.503 0.381 0.39  0.233 0.414],0.371
+ecoli,mlp,prelim_gmm,0.482,0.314,[0.48  0.39  0.167 0.254 0.277],0.271
+ecoli,mlp,prelim_kde,0.395,0.245,[0.43  0.278 0.333 0.095 0.091],0.23
+flags,logreg,prelim_smote,0.366,0.209,[0.14  0.307 0.163 0.243 0.194],0.199
+flags,logreg,prelim_unif,0.38,0.205,[0.246 0.305 0.212 0.194 0.069],0.188
+flags,logreg,prelim_gmm,0.379,0.214,[0.192 0.26  0.14  0.286 0.193],0.182
+flags,logreg,prelim_kde,0.361,0.188,[0.144 0.349 0.152 0.128 0.167],0.162
+flags,gaussian,prelim_smote,0.49,0.209,[0.377 0.448 0.    0.195 0.024],0.291
+flags,gaussian,prelim_unif,0.424,0.189,[0.333 0.399 0.    0.194 0.019],0.251
+flags,gaussian,prelim_gmm,0.575,0.277,[0.297 0.542 0.    0.169 0.375],0.272
+flags,gaussian,prelim_kde,0.334,0.161,[0.076 0.459 0.    0.254 0.017],0.195
+flags,rf,prelim_smote,0.534,0.345,[0.236 0.44  0.314 0.393 0.342],0.409
+flags,rf,prelim_unif,0.537,0.328,[0.241 0.503 0.253 0.35  0.293],0.387
+flags,rf,prelim_gmm,0.489,0.318,[0.29  0.312 0.285 0.366 0.339],0.356
+flags,rf,prelim_kde,0.513,0.331,[0.235 0.418 0.267 0.361 0.373],0.387
+flags,svm,prelim_smote,0.442,0.285,[0.2   0.26  0.288 0.307 0.368],0.301
+flags,svm,prelim_unif,0.417,0.241,[0.232 0.369 0.234 0.183 0.187],0.238
+flags,svm,prelim_gmm,0.426,0.267,[0.164 0.259 0.234 0.351 0.325],0.278
+flags,svm,prelim_kde,0.399,0.24,[0.23  0.268 0.195 0.271 0.237],0.238
+flags,knn,prelim_smote,0.445,0.225,[0.384 0.221 0.262 0.228 0.031],0.187
+flags,knn,prelim_unif,0.472,0.229,[0.303 0.376 0.166 0.254 0.046],0.197
+flags,knn,prelim_gmm,0.453,0.204,[0.291 0.374 0.072 0.245 0.038],0.163
+flags,knn,prelim_kde,0.492,0.245,[0.338 0.389 0.236 0.211 0.051],0.241
+flags,mlp,prelim_smote,0.35,0.206,[0.224 0.278 0.201 0.191 0.137],0.173
+flags,mlp,prelim_unif,0.348,0.158,[0.283 0.256 0.237 0.014 0.   ],0.146
+flags,mlp,prelim_gmm,0.361,0.195,[0.198 0.235 0.026 0.264 0.25 ],0.181
+flags,mlp,prelim_kde,0.429,0.235,[0.33  0.308 0.235 0.265 0.038],0.248
+glass2,logreg,prelim_smote,0.589,0.384,[0.24  0.528],0.166
+glass2,logreg,prelim_unif,0.541,0.364,[0.428 0.301],0.088
+glass2,logreg,prelim_gmm,0.555,0.374,[0.294 0.453],0.103
+glass2,logreg,prelim_kde,0.53,0.344,[0.239 0.449],0.051
+glass2,gaussian,prelim_smote,0.697,0.534,[0.559 0.508],0.408
+glass2,gaussian,prelim_unif,0.623,0.44,[0.358 0.522],0.222
+glass2,gaussian,prelim_gmm,0.63,0.448,[0.53  0.365],0.295
+glass2,gaussian,prelim_kde,0.785,0.646,[0.63  0.661],0.57
+glass2,rf,prelim_smote,0.718,0.549,[0.477 0.621],0.427
+glass2,rf,prelim_unif,0.724,0.557,[0.489 0.625],0.439
+glass2,rf,prelim_gmm,0.755,0.606,[0.602 0.61 ],0.51
+glass2,rf,prelim_kde,0.764,0.618,[0.607 0.63 ],0.528
+glass2,svm,prelim_smote,0.582,0.41,[0.427 0.392],0.199
+glass2,svm,prelim_unif,0.598,0.406,[0.293 0.518],0.144
+glass2,svm,prelim_gmm,0.598,0.427,[0.422 0.432],0.217
+glass2,svm,prelim_kde,0.623,0.45,[0.413 0.486],0.244
+glass2,knn,prelim_smote,0.575,0.402,[0.368 0.436],0.146
+glass2,knn,prelim_unif,0.567,0.385,[0.306 0.464],0.12
+glass2,knn,prelim_gmm,0.532,0.344,[0.235 0.454],0.044
+glass2,knn,prelim_kde,0.575,0.401,[0.358 0.444],0.144
+glass2,mlp,prelim_smote,0.532,0.338,[0.211 0.465],0.041
+glass2,mlp,prelim_unif,0.53,0.342,[0.233 0.451],0.04
+glass2,mlp,prelim_gmm,0.53,0.344,[0.238 0.449],0.042
+glass2,mlp,prelim_kde,0.539,0.352,[0.246 0.457],0.059
 haberman,logreg,prelim_smote,0.801,0.667,[0.69  0.644],0.602
 haberman,logreg,prelim_unif,0.85,0.738,[0.718 0.757],0.7
 haberman,logreg,prelim_gmm,0.848,0.733,[0.759 0.707],0.695
-haberman,logreg,alpa,0.833,0.714,[0.716 0.712],0.666
+haberman,logreg,prelim_kde,0.877,0.782,[0.779 0.784],0.755
 haberman,gaussian,prelim_smote,0.726,0.565,[0.519 0.611],0.458
 haberman,gaussian,prelim_unif,0.771,0.627,[0.614 0.64 ],0.544
 haberman,gaussian,prelim_gmm,0.709,0.536,[0.462 0.611],0.427
-haberman,gaussian,alpa,0.683,0.518,[0.518 0.519],0.367
+haberman,gaussian,prelim_kde,0.715,0.546,[0.48  0.613],0.439
 haberman,rf,prelim_smote,0.698,0.527,[0.462 0.592],0.404
 haberman,rf,prelim_unif,0.876,0.778,[0.784 0.773],0.751
 haberman,rf,prelim_gmm,0.809,0.678,[0.652 0.703],0.621
-haberman,rf,alpa,0.739,0.582,[0.54  0.623],0.482
+haberman,rf,prelim_kde,0.849,0.738,[0.734 0.741],0.699
 haberman,svm,prelim_smote,0.693,0.526,[0.573 0.478],0.384
 haberman,svm,prelim_unif,0.765,0.618,[0.604 0.633],0.53
 haberman,svm,prelim_gmm,0.728,0.561,[0.63  0.492],0.453
-haberman,svm,alpa,0.715,0.549,[0.604 0.494],0.427
+haberman,svm,prelim_kde,0.734,0.579,[0.586 0.573],0.468
 haberman,knn,prelim_smote,0.551,0.376,[0.329 0.424],0.097
 haberman,knn,prelim_unif,0.629,0.455,[0.411 0.499],0.254
 haberman,knn,prelim_gmm,0.559,0.371,[0.268 0.474],0.107
-haberman,knn,alpa,0.553,0.372,[0.296 0.449],0.097
+haberman,knn,prelim_kde,0.557,0.377,[0.304 0.45 ],0.106
 haberman,mlp,prelim_smote,0.54,0.37,[0.353 0.386],0.079
 haberman,mlp,prelim_unif,0.577,0.396,[0.323 0.47 ],0.151
 haberman,mlp,prelim_gmm,0.561,0.39,[0.393 0.386],0.121
-haberman,mlp,alpa,0.526,0.332,[0.201 0.462],0.047
-hepatitis,logreg,prelim_smote,0.549,0.368,[0.288 0.449],0.107
-hepatitis,logreg,prelim_unif,0.547,0.334,[0.167 0.501],0.11
-hepatitis,logreg,prelim_gmm,0.527,0.352,[0.294 0.411],0.061
-hepatitis,logreg,alpa,0.562,0.336,[0.148 0.525],0.141
-hepatitis,gaussian,prelim_smote,0.552,0.372,[0.449 0.296],0.118
-hepatitis,gaussian,prelim_unif,0.525,0.316,[0.482 0.149],0.077
-hepatitis,gaussian,prelim_gmm,0.53,0.324,[0.167 0.482],0.037
-hepatitis,gaussian,alpa,0.536,0.346,[0.462 0.229],0.091
-hepatitis,rf,prelim_smote,0.519,0.344,[0.276 0.412],0.03
-hepatitis,rf,prelim_unif,0.562,0.381,[0.302 0.46 ],0.115
-hepatitis,rf,prelim_gmm,0.597,0.425,[0.432 0.418],0.195
-hepatitis,rf,alpa,0.486,0.306,[0.407 0.206],-0.013
-hepatitis,svm,prelim_smote,0.469,0.306,[0.31  0.303],-0.048
-hepatitis,svm,prelim_unif,0.515,0.345,[0.308 0.382],0.024
-hepatitis,svm,prelim_gmm,0.612,0.417,[0.299 0.535],0.183
-hepatitis,knn,prelim_smote,0.484,0.319,[0.322 0.316],-0.031
-hepatitis,knn,prelim_unif,0.529,0.323,[0.166 0.48 ],0.045
-hepatitis,knn,prelim_gmm,0.482,0.294,[0.168 0.421],-0.047
-hepatitis,knn,alpa,0.456,0.292,[0.241 0.343],-0.092
-hepatitis,mlp,prelim_smote,0.479,0.31,[0.255 0.365],-0.037
-hepatitis,mlp,prelim_unif,0.524,0.347,[0.273 0.42 ],0.055
-hepatitis,mlp,prelim_gmm,0.499,0.329,[0.284 0.374],0.003
-hepatitis,mlp,alpa,0.491,0.324,[0.284 0.363],-0.013
-hypothyroid,logreg,prelim_smote,0.533,0.344,[0.229 0.458],0.052
-hypothyroid,logreg,prelim_unif,0.55,0.373,[0.438 0.308],0.11
-hypothyroid,logreg,prelim_gmm,0.544,0.355,[0.241 0.468],0.074
-hypothyroid,logreg,alpa,0.533,0.344,[0.229 0.458],0.052
-hypothyroid,gaussian,prelim_smote,0.533,0.328,[0.481 0.176],0.157
-hypothyroid,gaussian,prelim_unif,0.533,0.328,[0.481 0.176],0.157
-hypothyroid,gaussian,prelim_gmm,0.533,0.328,[0.481 0.176],0.157
-hypothyroid,gaussian,alpa,0.533,0.328,[0.176 0.481],-0.005
+haberman,mlp,prelim_kde,0.554,0.378,[0.324 0.433],0.105
+hepatitis,logreg,prelim_smote,0.662,0.494,[0.472 0.516],0.329
+hepatitis,logreg,prelim_unif,0.674,0.504,[0.454 0.553],0.358
+hepatitis,logreg,prelim_gmm,0.667,0.499,[0.53  0.468],0.331
+hepatitis,logreg,prelim_kde,0.645,0.475,[0.449 0.5  ],0.295
+hepatitis,gaussian,prelim_smote,0.761,0.613,[0.6   0.627],0.521
+hepatitis,gaussian,prelim_unif,0.754,0.605,[0.604 0.606],0.508
+hepatitis,gaussian,prelim_gmm,0.72,0.56,[0.527 0.593],0.439
+hepatitis,gaussian,prelim_kde,0.731,0.576,[0.578 0.575],0.463
+hepatitis,rf,prelim_smote,0.6,0.421,[0.357 0.485],0.189
+hepatitis,rf,prelim_unif,0.616,0.438,[0.375 0.5  ],0.221
+hepatitis,rf,prelim_gmm,0.616,0.444,[0.474 0.413],0.24
+hepatitis,rf,prelim_kde,0.573,0.396,[0.339 0.454],0.137
+hepatitis,svm,prelim_smote,0.574,0.4,[0.364 0.437],0.145
+hepatitis,svm,prelim_unif,0.576,0.388,[0.286 0.49 ],0.143
+hepatitis,svm,prelim_gmm,0.598,0.394,[0.255 0.533],0.182
+hepatitis,svm,prelim_kde,0.592,0.417,[0.373 0.461],0.18
+hepatitis,knn,prelim_smote,0.623,0.448,[0.392 0.503],0.236
+hepatitis,knn,prelim_unif,0.619,0.422,[0.298 0.546],0.21
+hepatitis,knn,prelim_gmm,0.626,0.448,[0.386 0.51 ],0.238
+hepatitis,knn,prelim_kde,0.639,0.47,[0.47 0.47],0.281
+hepatitis,mlp,prelim_smote,0.551,0.38,[0.38  0.381],0.103
+hepatitis,mlp,prelim_unif,0.57,0.398,[0.394 0.403],0.14
+hepatitis,mlp,prelim_gmm,0.578,0.407,[0.409 0.405],0.157
+hepatitis,mlp,prelim_kde,0.547,0.376,[0.393 0.359],0.094
+hypothyroid,logreg,prelim_smote,0.6,0.425,[0.381 0.469],0.195
+hypothyroid,logreg,prelim_unif,0.599,0.421,[0.358 0.484],0.192
+hypothyroid,logreg,prelim_gmm,0.609,0.437,[0.418 0.456],0.216
+hypothyroid,logreg,prelim_kde,0.566,0.394,[0.407 0.381],0.134
+hypothyroid,gaussian,prelim_smote,0.732,0.54,[0.408 0.672],0.427
+hypothyroid,gaussian,prelim_unif,0.726,0.524,[0.377 0.672],0.387
+hypothyroid,gaussian,prelim_gmm,0.656,0.466,[0.357 0.575],0.341
+hypothyroid,gaussian,prelim_kde,0.752,0.49,[0.25  0.729],0.245
 hypothyroid,rf,prelim_smote,1.0,1.0,[1. 1.],1.0
-hypothyroid,rf,prelim_unif,1.0,1.0,[1. 1.],1.0
-hypothyroid,rf,prelim_gmm,1.0,1.0,[1. 1.],1.0
-hypothyroid,svm,prelim_smote,0.484,0.32,[0.326 0.314],-0.031
-hypothyroid,svm,prelim_unif,0.48,0.315,[0.287 0.343],-0.034
-hypothyroid,svm,prelim_gmm,0.476,0.312,[0.33  0.293],-0.051
-hypothyroid,knn,prelim_smote,0.765,0.475,[0.2  0.75],0.261
-hypothyroid,knn,prelim_unif,0.706,0.353,[0.    0.706],0.0
-hypothyroid,knn,prelim_gmm,0.706,0.353,[0.    0.706],0.0
-hypothyroid,knn,alpa,0.706,0.353,[0.    0.706],0.0
-hypothyroid,mlp,prelim_smote,0.565,0.282,[0.    0.565],0.0
-hypothyroid,mlp,prelim_unif,0.565,0.282,[0.    0.565],0.0
-hypothyroid,mlp,prelim_gmm,0.565,0.282,[0.    0.565],0.0
-hypothyroid,mlp,alpa,0.565,0.282,[0.    0.565],0.0
-ionosphere,logreg,prelim_smote,0.54,0.354,[0.249 0.458],0.067
-ionosphere,logreg,prelim_unif,0.57,0.384,[0.29  0.479],0.128
-ionosphere,logreg,prelim_gmm,0.552,0.373,[0.3   0.446],0.095
-ionosphere,logreg,alpa,0.557,0.385,[0.363 0.407],0.112
-ionosphere,gaussian,prelim_smote,0.593,0.414,[0.349 0.48 ],0.166
-ionosphere,gaussian,prelim_unif,0.6,0.42,[0.348 0.492],0.177
-ionosphere,gaussian,prelim_gmm,0.508,0.334,[0.403 0.264],0.073
-ionosphere,gaussian,alpa,0.574,0.389,[0.299 0.48 ],0.114
-ionosphere,rf,prelim_smote,0.661,0.484,[0.555 0.412],0.352
-ionosphere,rf,prelim_unif,0.703,0.54,[0.503 0.576],0.4
-ionosphere,rf,prelim_gmm,0.622,0.44,[0.362 0.519],0.222
-ionosphere,rf,alpa,0.622,0.442,[0.369 0.515],0.224
-ionosphere,svm,prelim_smote,0.555,0.383,[0.406 0.36 ],0.116
-ionosphere,svm,prelim_unif,0.607,0.432,[0.384 0.48 ],0.208
-ionosphere,svm,prelim_gmm,0.611,0.44,[0.443 0.438],0.224
-ionosphere,svm,alpa,0.569,0.396,[0.364 0.428],0.134
-ionosphere,knn,prelim_smote,0.552,0.375,[0.437 0.313],0.145
-ionosphere,knn,prelim_unif,0.59,0.418,[0.418 0.418],0.191
-ionosphere,knn,prelim_gmm,0.579,0.406,[0.389 0.424],0.161
-ionosphere,knn,alpa,0.579,0.4,[0.465 0.336],0.197
-ionosphere,mlp,prelim_smote,0.524,0.35,[0.409 0.29 ],0.063
-ionosphere,mlp,prelim_unif,0.542,0.367,[0.315 0.419],0.075
-ionosphere,mlp,prelim_gmm,0.523,0.343,[0.259 0.427],0.03
-ionosphere,mlp,alpa,0.523,0.352,[0.317 0.387],0.04
+hypothyroid,rf,prelim_unif,0.994,0.988,[0.989 0.988],0.988
+hypothyroid,rf,prelim_gmm,0.997,0.994,[0.994 0.994],0.994
+hypothyroid,rf,prelim_kde,0.518,0.292,[0.09  0.494],0.085
+hypothyroid,svm,prelim_smote,0.571,0.394,[0.455 0.333],0.144
+hypothyroid,svm,prelim_unif,0.577,0.405,[0.422 0.388],0.155
+hypothyroid,svm,prelim_gmm,0.587,0.414,[0.446 0.381],0.175
+hypothyroid,svm,prelim_kde,0.567,0.395,[0.416 0.374],0.135
+hypothyroid,knn,prelim_smote,0.701,0.526,[0.442 0.609],0.377
+hypothyroid,knn,prelim_unif,0.576,0.301,[0.032 0.57 ],0.036
+hypothyroid,knn,prelim_gmm,0.66,0.492,[0.49  0.495],0.329
+hypothyroid,knn,prelim_kde,0.625,0.44,[0.349 0.53 ],0.219
+hypothyroid,mlp,prelim_smote,0.599,0.387,[0.23  0.544],0.113
+hypothyroid,mlp,prelim_unif,0.578,0.317,[0.069 0.565],0.006
+hypothyroid,mlp,prelim_gmm,0.578,0.366,[0.206 0.526],0.067
+hypothyroid,mlp,prelim_kde,0.604,0.357,[0.136 0.578],0.081
+ionosphere,logreg,prelim_smote,0.609,0.438,[0.432 0.443],0.219
+ionosphere,logreg,prelim_unif,0.572,0.394,[0.334 0.455],0.132
+ionosphere,logreg,prelim_gmm,0.609,0.437,[0.461 0.413],0.226
+ionosphere,logreg,prelim_kde,0.571,0.398,[0.429 0.367],0.153
+ionosphere,gaussian,prelim_smote,0.598,0.426,[0.432 0.42 ],0.215
+ionosphere,gaussian,prelim_unif,0.615,0.442,[0.473 0.412],0.233
+ionosphere,gaussian,prelim_gmm,0.589,0.415,[0.373 0.457],0.229
+ionosphere,gaussian,prelim_kde,0.601,0.429,[0.418 0.44 ],0.231
+ionosphere,rf,prelim_smote,0.714,0.546,[0.61  0.483],0.419
+ionosphere,rf,prelim_unif,0.761,0.613,[0.599 0.627],0.525
+ionosphere,rf,prelim_gmm,0.685,0.52,[0.546 0.494],0.368
+ionosphere,rf,prelim_kde,0.702,0.536,[0.582 0.49 ],0.397
+ionosphere,svm,prelim_smote,0.569,0.398,[0.391 0.405],0.166
+ionosphere,svm,prelim_unif,0.515,0.342,[0.285 0.399],0.093
+ionosphere,svm,prelim_gmm,0.535,0.362,[0.316 0.407],0.123
+ionosphere,svm,prelim_kde,0.564,0.391,[0.365 0.418],0.167
+ionosphere,knn,prelim_smote,0.543,0.357,[0.458 0.255],0.114
+ionosphere,knn,prelim_unif,0.529,0.332,[0.47  0.193],0.096
+ionosphere,knn,prelim_gmm,0.547,0.362,[0.458 0.266],0.121
+ionosphere,knn,prelim_kde,0.503,0.32,[0.424 0.217],0.037
+ionosphere,mlp,prelim_smote,0.54,0.368,[0.412 0.323],0.078
+ionosphere,mlp,prelim_unif,0.553,0.382,[0.376 0.389],0.107
+ionosphere,mlp,prelim_gmm,0.546,0.375,[0.39 0.36],0.091
+ionosphere,mlp,prelim_kde,0.57,0.392,[0.452 0.333],0.135
 iris,logreg,prelim_smote,0.603,0.423,[0.378 0.451 0.44 ],0.373
 iris,logreg,prelim_unif,0.772,0.627,[0.691 0.626 0.565],0.647
 iris,logreg,prelim_gmm,0.605,0.41,[0.298 0.495 0.436],0.378
-iris,logreg,alpa,0.567,0.378,[0.296 0.445 0.392],0.326
+iris,logreg,prelim_kde,0.686,0.527,[0.567 0.483 0.53 ],0.526
 iris,gaussian,prelim_smote,0.517,0.334,[0.329 0.192 0.482],0.298
 iris,gaussian,prelim_unif,0.766,0.629,[0.654 0.614 0.618],0.604
 iris,gaussian,prelim_gmm,0.543,0.369,[0.347 0.375 0.386],0.31
-iris,gaussian,alpa,0.514,0.344,[0.348 0.364 0.32 ],0.262
+iris,gaussian,prelim_kde,0.576,0.399,[0.446 0.468 0.282],0.315
 iris,rf,prelim_smote,0.686,0.507,[0.219 0.592 0.711],0.523
 iris,rf,prelim_unif,0.921,0.857,[0.858 0.83  0.884],0.881
 iris,rf,prelim_gmm,0.899,0.814,[0.721 0.816 0.905],0.846
-iris,rf,alpa,0.822,0.677,[0.495 0.832 0.704],0.729
+iris,rf,prelim_kde,0.9,0.821,[0.879 0.785 0.8  ],0.848
 iris,svm,prelim_smote,0.554,0.38,[0.327 0.388 0.425],0.288
 iris,svm,prelim_unif,0.632,0.445,[0.401 0.499 0.435],0.388
 iris,svm,prelim_gmm,0.558,0.35,[0.322 0.459 0.27 ],0.247
-iris,svm,alpa,0.556,0.362,[0.323 0.436 0.328],0.259
+iris,svm,prelim_kde,0.562,0.396,[0.365 0.372 0.45 ],0.316
 iris,knn,prelim_smote,0.529,0.346,[0.238 0.386 0.415],0.267
 iris,knn,prelim_unif,0.64,0.466,[0.406 0.478 0.515],0.435
 iris,knn,prelim_gmm,0.529,0.319,[0.166 0.407 0.385],0.213
-iris,knn,alpa,0.478,0.304,[0.234 0.316 0.363],0.195
+iris,knn,prelim_kde,0.585,0.399,[0.293 0.468 0.437],0.338
 iris,mlp,prelim_smote,0.515,0.343,[0.274 0.351 0.404],0.226
 iris,mlp,prelim_unif,0.6,0.43,[0.383 0.426 0.481],0.377
 iris,mlp,prelim_gmm,0.501,0.316,[0.197 0.318 0.432],0.234
-iris,mlp,alpa,0.508,0.333,[0.257 0.279 0.464],0.26
+iris,mlp,prelim_kde,0.555,0.386,[0.329 0.381 0.447],0.295
 irish,logreg,prelim_smote,0.559,0.383,[0.438 0.328],0.117
 irish,logreg,prelim_unif,0.601,0.429,[0.431 0.427],0.201
 irish,logreg,prelim_gmm,0.582,0.406,[0.458 0.354],0.164
-irish,logreg,alpa,0.57,0.398,[0.413 0.384],0.14
+irish,logreg,prelim_kde,0.581,0.403,[0.465 0.341],0.16
 irish,gaussian,prelim_smote,0.601,0.429,[0.411 0.447],0.201
 irish,gaussian,prelim_unif,0.623,0.444,[0.51  0.379],0.249
 irish,gaussian,prelim_gmm,0.599,0.413,[0.504 0.322],0.202
-irish,gaussian,alpa,0.607,0.436,[0.437 0.435],0.215
+irish,gaussian,prelim_kde,0.575,0.376,[0.505 0.248],0.156
 irish,rf,prelim_smote,0.925,0.86,[0.848 0.872],0.849
 irish,rf,prelim_unif,0.919,0.85,[0.841 0.859],0.838
 irish,rf,prelim_gmm,0.864,0.76,[0.753 0.767],0.728
-irish,rf,alpa,0.941,0.888,[0.88  0.896],0.882
+irish,rf,prelim_kde,0.92,0.849,[0.832 0.867],0.837
 irish,svm,prelim_smote,0.649,0.481,[0.474 0.488],0.301
 irish,svm,prelim_unif,0.738,0.58,[0.537 0.624],0.469
 irish,svm,prelim_gmm,0.635,0.462,[0.5   0.425],0.285
-irish,svm,alpa,0.656,0.488,[0.481 0.494],0.314
+irish,svm,prelim_kde,0.633,0.46,[0.423 0.498],0.26
 irish,knn,prelim_smote,0.575,0.391,[0.477 0.305],0.152
 irish,knn,prelim_unif,0.637,0.467,[0.489 0.445],0.275
 irish,knn,prelim_gmm,0.531,0.312,[0.497 0.126],0.069
-irish,knn,alpa,0.567,0.374,[0.492 0.257],0.139
+irish,knn,prelim_kde,0.588,0.404,[0.488 0.32 ],0.178
 irish,mlp,prelim_smote,0.645,0.472,[0.514 0.43 ],0.3
 irish,mlp,prelim_unif,0.779,0.638,[0.626 0.649],0.557
 irish,mlp,prelim_gmm,0.648,0.474,[0.526 0.422],0.309
-irish,mlp,alpa,0.642,0.467,[0.525 0.409],0.299
-labor,logreg,prelim_smote,0.523,0.334,[0.222 0.447],0.009
-labor,logreg,prelim_unif,0.523,0.354,[0.364 0.344],0.057
-labor,logreg,prelim_gmm,0.841,0.712,[0.65  0.774],0.67
-labor,logreg,alpa,0.341,0.205,[0.194 0.216],-0.313
-labor,gaussian,prelim_smote,0.5,0.31,[0.182 0.438],-0.052
-labor,gaussian,prelim_unif,0.472,0.308,[0.321 0.296],-0.036
-labor,gaussian,prelim_gmm,0.694,0.479,[0.312 0.645],0.336
-labor,gaussian,alpa,0.361,0.218,[0.179 0.258],-0.286
+irish,mlp,prelim_kde,0.694,0.532,[0.538 0.525],0.392
+labor,logreg,prelim_smote,0.594,0.422,[0.444 0.399],0.187
+labor,logreg,prelim_unif,0.662,0.49,[0.541 0.439],0.322
+labor,logreg,prelim_gmm,0.656,0.488,[0.474 0.502],0.313
+labor,logreg,prelim_kde,0.655,0.487,[0.465 0.508],0.312
+labor,gaussian,prelim_smote,0.6,0.426,[0.384 0.468],0.198
+labor,gaussian,prelim_unif,0.588,0.384,[0.242 0.526],0.168
+labor,gaussian,prelim_gmm,0.595,0.42,[0.379 0.462],0.187
+labor,gaussian,prelim_kde,0.592,0.409,[0.325 0.493],0.18
 labor,rf,prelim_smote,1.0,1.0,[1. 1.],1.0
 labor,rf,prelim_unif,1.0,1.0,[1. 1.],1.0
 labor,rf,prelim_gmm,1.0,1.0,[1. 1.],1.0
-labor,rf,alpa,1.0,1.0,[1. 1.],1.0
-labor,svm,prelim_smote,0.551,0.276,[0.    0.551],-0.187
-labor,svm,prelim_unif,0.653,0.444,[0.292 0.595],0.201
-labor,svm,prelim_gmm,0.653,0.326,[0.    0.653],0.0
-labor,knn,prelim_smote,0.25,0.138,[0.2   0.077],-0.524
-labor,knn,prelim_unif,0.406,0.231,[0.367 0.095],-0.256
-labor,knn,prelim_gmm,0.344,0.2,[0.125 0.276],-0.244
-labor,knn,alpa,0.281,0.161,[0.115 0.207],-0.383
-labor,mlp,prelim_smote,0.542,0.372,[0.386 0.357],0.086
-labor,mlp,prelim_unif,0.576,0.342,[0.138 0.545],0.14
-labor,mlp,prelim_gmm,0.475,0.308,[0.354 0.262],-0.047
-labor,mlp,alpa,0.508,0.332,[0.408 0.256],0.023
+labor,rf,prelim_kde,1.0,1.0,[1. 1.],1.0
+labor,svm,prelim_smote,0.53,0.343,[0.235 0.451],0.052
+labor,svm,prelim_unif,0.662,0.486,[0.418 0.553],0.319
+labor,svm,prelim_gmm,0.557,0.382,[0.341 0.424],0.11
+labor,svm,prelim_kde,0.635,0.462,[0.422 0.503],0.268
+labor,knn,prelim_smote,0.594,0.419,[0.467 0.371],0.194
+labor,knn,prelim_unif,0.58,0.408,[0.433 0.383],0.164
+labor,knn,prelim_gmm,0.57,0.398,[0.399 0.398],0.14
+labor,knn,prelim_kde,0.551,0.38,[0.398 0.362],0.105
+labor,mlp,prelim_smote,0.6,0.423,[0.363 0.483],0.197
+labor,mlp,prelim_unif,0.56,0.387,[0.418 0.357],0.123
+labor,mlp,prelim_gmm,0.602,0.422,[0.35  0.494],0.199
+labor,mlp,prelim_kde,0.604,0.418,[0.329 0.508],0.201
 lupus,logreg,prelim_smote,0.98,0.962,[0.962 0.961],0.961
 lupus,logreg,prelim_unif,0.992,0.983,[0.983 0.983],0.983
 lupus,logreg,prelim_gmm,0.989,0.978,[0.978 0.978],0.978
-lupus,logreg,alpa,0.987,0.976,[0.975 0.976],0.975
+lupus,logreg,prelim_kde,0.999,0.997,[0.997 0.997],0.997
 lupus,gaussian,prelim_smote,0.562,0.369,[0.25  0.488],0.137
 lupus,gaussian,prelim_unif,0.723,0.566,[0.58  0.552],0.445
 lupus,gaussian,prelim_gmm,0.636,0.444,[0.335 0.554],0.283
-lupus,gaussian,alpa,0.575,0.404,[0.405 0.403],0.151
+lupus,gaussian,prelim_kde,0.664,0.496,[0.519 0.473],0.326
 lupus,rf,prelim_smote,0.664,0.467,[0.593 0.341],0.302
 lupus,rf,prelim_unif,0.679,0.507,[0.563 0.452],0.348
 lupus,rf,prelim_gmm,0.66,0.469,[0.58  0.358],0.297
-lupus,rf,alpa,0.579,0.356,[0.537 0.175],0.116
+lupus,rf,prelim_kde,0.619,0.448,[0.43  0.465],0.245
 lupus,svm,prelim_smote,0.678,0.513,[0.503 0.523],0.356
 lupus,svm,prelim_unif,0.852,0.742,[0.724 0.759],0.704
 lupus,svm,prelim_gmm,0.699,0.526,[0.457 0.596],0.393
-lupus,svm,alpa,0.628,0.434,[0.549 0.318],0.262
+lupus,svm,prelim_kde,0.784,0.643,[0.667 0.619],0.569
 lupus,knn,prelim_smote,0.554,0.382,[0.364 0.401],0.114
 lupus,knn,prelim_unif,0.697,0.534,[0.554 0.514],0.392
 lupus,knn,prelim_gmm,0.574,0.4,[0.364 0.437],0.159
-lupus,knn,alpa,0.576,0.388,[0.289 0.488],0.176
+lupus,knn,prelim_kde,0.588,0.414,[0.376 0.452],0.186
 lupus,mlp,prelim_smote,0.546,0.354,[0.234 0.473],0.091
 lupus,mlp,prelim_unif,0.65,0.48,[0.509 0.451],0.3
 lupus,mlp,prelim_gmm,0.551,0.354,[0.225 0.484],0.103
-lupus,mlp,alpa,0.54,0.341,[0.205 0.478],0.08
-magic,logreg,prelim_smote,0.633,0.45,[0.364 0.535],0.3
-magic,logreg,prelim_unif,0.626,0.438,[0.341 0.536],0.29
-magic,logreg,prelim_gmm,0.766,0.614,[0.663 0.565],0.522
-magic,logreg,alpa,0.634,0.45,[0.362 0.538],0.303
-magic,gaussian,prelim_smote,0.743,0.588,[0.625 0.55 ],0.499
-magic,gaussian,prelim_unif,0.786,0.647,[0.659 0.634],0.578
-magic,gaussian,prelim_gmm,0.757,0.606,[0.638 0.575],0.526
-magic,gaussian,alpa,0.743,0.586,[0.633 0.538],0.502
-magic,rf,prelim_smote,0.72,0.563,[0.562 0.564],0.462
-magic,rf,prelim_unif,0.685,0.516,[0.465 0.566],0.36
-magic,rf,prelim_gmm,0.736,0.582,[0.573 0.591],0.487
-magic,rf,alpa,0.671,0.5,[0.449 0.551],0.333
-magic,svm,prelim_smote,0.643,0.474,[0.49  0.457],0.287
-magic,svm,prelim_unif,0.556,0.352,[0.205 0.499],0.162
-magic,svm,prelim_gmm,0.67,0.504,[0.518 0.489],0.341
-magic,svm,alpa,0.619,0.448,[0.459 0.437],0.239
-magic,knn,prelim_smote,0.608,0.426,[0.345 0.506],0.192
-magic,knn,prelim_unif,0.611,0.404,[0.256 0.551],0.173
-magic,knn,prelim_gmm,0.609,0.428,[0.349 0.506],0.196
-magic,knn,alpa,0.592,0.412,[0.34  0.483],0.163
-magic,mlp,prelim_smote,0.604,0.414,[0.312 0.517],0.176
-magic,mlp,prelim_unif,0.581,0.348,[0.149 0.547],0.092
-magic,mlp,prelim_gmm,0.576,0.393,[0.309 0.478],0.127
-magic,mlp,alpa,0.567,0.393,[0.355 0.431],0.127
-mushroom,logreg,prelim_smote,0.362,0.22,[0.188 0.252],-0.24
-mushroom,logreg,prelim_unif,0.591,0.417,[0.384 0.45 ],0.199
-mushroom,logreg,prelim_gmm,0.47,0.304,[0.255 0.352],-0.052
-mushroom,logreg,alpa,0.376,0.23,[0.205 0.256],-0.206
-mushroom,gaussian,prelim_smote,0.618,0.424,[0.538 0.311],0.198
-mushroom,gaussian,prelim_unif,0.727,0.558,[0.634 0.483],0.434
-mushroom,gaussian,prelim_gmm,0.636,0.457,[0.529 0.385],0.252
-mushroom,gaussian,alpa,0.6,0.429,[0.429 0.429],0.209
-mushroom,rf,prelim_smote,0.644,0.472,[0.514 0.429],0.289
-mushroom,rf,prelim_unif,0.683,0.504,[0.59  0.418],0.332
-mushroom,rf,prelim_gmm,0.594,0.422,[0.431 0.414],0.221
-mushroom,rf,alpa,0.644,0.472,[0.514 0.429],0.289
-mushroom,svm,prelim_smote,0.313,0.186,[0.179 0.192],-0.347
-mushroom,svm,prelim_unif,0.449,0.288,[0.325 0.25 ],-0.05
-mushroom,svm,prelim_gmm,0.687,0.514,[0.446 0.582],0.353
-mushroom,svm,alpa,0.272,0.157,[0.177 0.137],-0.403
-mushroom,knn,prelim_smote,0.515,0.346,[0.371 0.32 ],0.071
-mushroom,knn,prelim_unif,0.507,0.34,[0.323 0.356],0.029
-mushroom,knn,prelim_gmm,0.537,0.366,[0.351 0.382],0.087
-mushroom,knn,alpa,0.515,0.346,[0.371 0.32 ],0.071
-mushroom,mlp,prelim_smote,0.478,0.312,[0.352 0.272],0.022
-mushroom,mlp,prelim_unif,0.469,0.302,[0.362 0.241],0.02
-mushroom,mlp,prelim_gmm,0.504,0.334,[0.378 0.291],0.074
-mushroom,mlp,alpa,0.478,0.312,[0.352 0.272],0.022
+lupus,mlp,prelim_kde,0.563,0.38,[0.298 0.463],0.126
+magic,logreg,prelim_smote,0.741,0.587,[0.61  0.564],0.497
+magic,logreg,prelim_unif,0.741,0.587,[0.567 0.608],0.481
+magic,logreg,prelim_gmm,0.755,0.605,[0.63  0.581],0.526
+magic,logreg,prelim_kde,0.748,0.596,[0.619 0.574],0.511
+magic,gaussian,prelim_smote,0.606,0.426,[0.495 0.356],0.293
+magic,gaussian,prelim_unif,0.662,0.493,[0.525 0.461],0.374
+magic,gaussian,prelim_gmm,0.62,0.443,[0.5   0.386],0.311
+magic,gaussian,prelim_kde,0.641,0.467,[0.514 0.42 ],0.344
+magic,rf,prelim_smote,0.714,0.554,[0.576 0.533],0.46
+magic,rf,prelim_unif,0.696,0.531,[0.497 0.565],0.392
+magic,rf,prelim_gmm,0.722,0.564,[0.575 0.553],0.468
+magic,rf,prelim_kde,0.718,0.56,[0.555 0.565],0.452
+magic,svm,prelim_smote,0.742,0.582,[0.636 0.529],0.49
+magic,svm,prelim_unif,0.734,0.578,[0.548 0.607],0.465
+magic,svm,prelim_gmm,0.774,0.629,[0.663 0.594],0.552
+magic,svm,prelim_kde,0.71,0.543,[0.6   0.486],0.426
+magic,knn,prelim_smote,0.648,0.474,[0.415 0.532],0.282
+magic,knn,prelim_unif,0.627,0.424,[0.286 0.562],0.208
+magic,knn,prelim_gmm,0.638,0.459,[0.386 0.532],0.256
+magic,knn,prelim_kde,0.657,0.479,[0.409 0.549],0.294
+magic,mlp,prelim_smote,0.599,0.422,[0.359 0.484],0.181
+magic,mlp,prelim_unif,0.583,0.375,[0.224 0.526],0.102
+magic,mlp,prelim_gmm,0.572,0.377,[0.257 0.497],0.095
+magic,mlp,prelim_kde,0.554,0.376,[0.308 0.443],0.086
+mushroom,logreg,prelim_smote,0.511,0.343,[0.343 0.343],0.022
+mushroom,logreg,prelim_unif,0.529,0.358,[0.329 0.387],0.06
+mushroom,logreg,prelim_gmm,0.564,0.392,[0.37  0.414],0.13
+mushroom,logreg,prelim_kde,0.523,0.354,[0.361 0.346],0.045
+mushroom,gaussian,prelim_smote,0.584,0.412,[0.426 0.399],0.168
+mushroom,gaussian,prelim_unif,0.612,0.44,[0.45  0.431],0.224
+mushroom,gaussian,prelim_gmm,0.655,0.486,[0.507 0.465],0.308
+mushroom,gaussian,prelim_kde,0.547,0.376,[0.397 0.355],0.092
+mushroom,rf,prelim_smote,0.655,0.486,[0.505 0.467],0.308
+mushroom,rf,prelim_unif,0.657,0.486,[0.529 0.442],0.306
+mushroom,rf,prelim_gmm,0.62,0.449,[0.448 0.45 ],0.243
+mushroom,rf,prelim_kde,0.629,0.458,[0.471 0.446],0.258
+mushroom,svm,prelim_smote,0.468,0.306,[0.304 0.307],-0.059
+mushroom,svm,prelim_unif,0.561,0.39,[0.398 0.381],0.129
+mushroom,svm,prelim_gmm,0.674,0.49,[0.394 0.587],0.327
+mushroom,svm,prelim_kde,0.474,0.31,[0.329 0.292],-0.039
+mushroom,knn,prelim_smote,0.581,0.406,[0.446 0.366],0.163
+mushroom,knn,prelim_unif,0.557,0.386,[0.395 0.377],0.114
+mushroom,knn,prelim_gmm,0.527,0.358,[0.352 0.364],0.055
+mushroom,knn,prelim_kde,0.566,0.392,[0.433 0.351],0.134
+mushroom,mlp,prelim_smote,0.544,0.363,[0.446 0.279],0.105
+mushroom,mlp,prelim_unif,0.553,0.376,[0.436 0.316],0.118
+mushroom,mlp,prelim_gmm,0.552,0.377,[0.429 0.325],0.115
+mushroom,mlp,prelim_kde,0.547,0.369,[0.435 0.303],0.108
 new_thyroid,logreg,prelim_smote,0.409,0.245,[0.25  0.013 0.473],0.212
 new_thyroid,logreg,prelim_unif,0.74,0.578,[0.534 0.571 0.628],0.586
 new_thyroid,logreg,prelim_gmm,0.493,0.315,[0.224 0.235 0.486],0.262
-new_thyroid,logreg,alpa,0.435,0.279,[0.236 0.177 0.423],0.229
+new_thyroid,logreg,prelim_kde,0.601,0.404,[0.415 0.204 0.594],0.394
 new_thyroid,gaussian,prelim_smote,0.599,0.362,[0.281 0.162 0.643],0.342
 new_thyroid,gaussian,prelim_unif,0.728,0.516,[0.536 0.31  0.701],0.55
 new_thyroid,gaussian,prelim_gmm,0.333,0.199,[0.265 0.115 0.217],0.071
-new_thyroid,gaussian,alpa,0.677,0.423,[0.493 0.152 0.624],0.444
+new_thyroid,gaussian,prelim_kde,0.477,0.282,[0.381 0.203 0.261],0.165
 new_thyroid,rf,prelim_smote,0.565,0.343,[0.517 0.364 0.149],0.198
 new_thyroid,rf,prelim_unif,0.918,0.812,[0.852 0.71  0.875],0.857
 new_thyroid,rf,prelim_gmm,0.544,0.356,[0.443 0.35  0.276],0.167
-new_thyroid,rf,alpa,0.409,0.203,[0.391 0.115 0.104],0.055
+new_thyroid,rf,prelim_kde,0.577,0.278,[0.284 0.023 0.528],0.246
 new_thyroid,svm,prelim_smote,0.36,0.176,[0.177 0.05  0.3  ],0.054
 new_thyroid,svm,prelim_unif,0.632,0.456,[0.471 0.387 0.51 ],0.426
 new_thyroid,svm,prelim_gmm,0.472,0.306,[0.182 0.321 0.415],0.239
-new_thyroid,svm,alpa,0.513,0.287,[0.436 0.076 0.348],0.194
+new_thyroid,svm,prelim_kde,0.44,0.276,[0.122 0.296 0.41 ],0.2
 new_thyroid,knn,prelim_smote,0.401,0.18,[0.111 0.041 0.388],0.042
 new_thyroid,knn,prelim_unif,0.562,0.382,[0.339 0.365 0.443],0.325
 new_thyroid,knn,prelim_gmm,0.426,0.259,[0.169 0.329 0.279],0.118
-new_thyroid,knn,alpa,0.409,0.193,[0.187 0.    0.393],0.072
+new_thyroid,knn,prelim_kde,0.407,0.184,[0.115 0.05  0.388],0.051
 new_thyroid,mlp,prelim_smote,0.46,0.228,[0.134 0.095 0.455],0.1
 new_thyroid,mlp,prelim_unif,0.582,0.371,[0.279 0.4   0.434],0.23
 new_thyroid,mlp,prelim_gmm,0.515,0.314,[0.23  0.422 0.289],0.179
-new_thyroid,mlp,alpa,0.453,0.227,[0.134 0.098 0.45 ],0.103
-page_blocks,logreg,prelim_smote,0.416,0.245,[0.099 0.304 0.3   0.297 0.225],0.249
-page_blocks,logreg,prelim_unif,0.468,0.258,[0.092 0.375 0.338 0.236 0.249],0.28
-page_blocks,logreg,prelim_gmm,0.412,0.231,[0.134 0.286 0.318 0.147 0.269],0.235
-page_blocks,logreg,alpa,0.306,0.176,[0.058 0.303 0.226 0.162 0.129],0.165
-page_blocks,gaussian,prelim_smote,0.438,0.22,[0.087 0.313 0.38  0.018 0.301],0.211
-page_blocks,gaussian,prelim_unif,0.488,0.251,[0.21  0.318 0.452 0.024 0.249],0.279
-page_blocks,gaussian,prelim_gmm,0.385,0.196,[0.074 0.326 0.364 0.037 0.181],0.183
-page_blocks,gaussian,alpa,0.361,0.191,[0.168 0.297 0.386 0.027 0.077],0.176
-page_blocks,rf,prelim_smote,0.725,0.535,[0.448 0.66  0.204 0.948 0.414],0.64
-page_blocks,rf,prelim_unif,0.761,0.597,[0.614 0.509 0.649 0.951 0.263],0.675
-page_blocks,rf,prelim_gmm,0.752,0.578,[0.492 0.676 0.196 0.988 0.538],0.669
-page_blocks,rf,alpa,0.772,0.586,[0.554 0.776 0.213 0.977 0.409],0.699
-page_blocks,svm,prelim_smote,0.357,0.206,[0.121 0.341 0.17  0.163 0.236],0.197
-page_blocks,svm,prelim_unif,0.464,0.297,[0.145 0.419 0.324 0.318 0.278],0.316
-page_blocks,svm,prelim_gmm,0.403,0.249,[0.16  0.252 0.362 0.273 0.199],0.242
-page_blocks,svm,alpa,0.424,0.254,[0.161 0.422 0.286 0.153 0.248],0.272
-page_blocks,knn,prelim_smote,0.345,0.201,[0.253 0.212 0.124 0.244 0.17 ],0.159
-page_blocks,knn,prelim_unif,0.417,0.265,[0.156 0.323 0.273 0.284 0.29 ],0.254
-page_blocks,knn,prelim_gmm,0.363,0.218,[0.228 0.304 0.122 0.224 0.214],0.21
-page_blocks,knn,alpa,0.335,0.192,[0.263 0.223 0.117 0.191 0.168],0.17
-page_blocks,mlp,prelim_smote,0.324,0.179,[0.243 0.267 0.161 0.13  0.093],0.151
-page_blocks,mlp,prelim_unif,0.364,0.187,[0.275 0.322 0.042 0.073 0.222],0.143
-page_blocks,mlp,prelim_gmm,0.391,0.238,[0.221 0.236 0.314 0.2   0.221],0.231
-page_blocks,mlp,alpa,0.364,0.207,[0.2   0.327 0.077 0.141 0.289],0.191
-penguins,logreg,prelim_smote,0.576,0.383,[0.436 0.449 0.264],0.333
-penguins,logreg,prelim_unif,0.603,0.432,[0.47  0.422 0.403],0.398
-penguins,logreg,prelim_gmm,0.55,0.373,[0.474 0.371 0.273],0.314
-penguins,logreg,alpa,0.612,0.441,[0.51  0.408 0.404],0.414
-penguins,gaussian,prelim_smote,0.562,0.31,[0.498 0.423 0.008],0.242
-penguins,gaussian,prelim_unif,0.636,0.439,[0.494 0.615 0.207],0.403
-penguins,gaussian,prelim_gmm,0.667,0.49,[0.515 0.573 0.383],0.46
-penguins,gaussian,alpa,0.616,0.427,[0.447 0.597 0.238],0.386
-penguins,rf,prelim_smote,0.561,0.372,[0.543 0.341 0.233],0.334
-penguins,rf,prelim_unif,0.672,0.503,[0.524 0.515 0.471],0.51
-penguins,rf,prelim_gmm,0.608,0.432,[0.597 0.414 0.286],0.412
-penguins,rf,alpa,0.608,0.434,[0.475 0.461 0.367],0.408
-penguins,svm,prelim_smote,0.619,0.416,[0.492 0.495 0.261],0.394
-penguins,svm,prelim_unif,0.573,0.401,[0.47  0.347 0.387],0.347
-penguins,svm,prelim_gmm,0.597,0.402,[0.591 0.415 0.201],0.378
-penguins,svm,alpa,0.548,0.373,[0.485 0.397 0.238],0.308
-penguins,knn,prelim_smote,0.518,0.33,[0.415 0.365 0.211],0.253
-penguins,knn,prelim_unif,0.604,0.425,[0.49  0.438 0.347],0.395
-penguins,knn,prelim_gmm,0.557,0.365,[0.471 0.41  0.214],0.313
-penguins,knn,alpa,0.574,0.36,[0.491 0.465 0.123],0.326
-penguins,mlp,prelim_smote,0.475,0.293,[0.343 0.316 0.221],0.167
-penguins,mlp,prelim_unif,0.593,0.414,[0.455 0.415 0.371],0.353
-penguins,mlp,prelim_gmm,0.504,0.322,[0.412 0.346 0.208],0.223
-penguins,mlp,alpa,0.501,0.346,[0.297 0.337 0.403],0.217
+new_thyroid,mlp,prelim_kde,0.498,0.276,[0.162 0.438 0.229],0.132
+page_blocks,logreg,prelim_smote,0.311,0.162,[0.018 0.245 0.09  0.177 0.279],0.135
+page_blocks,logreg,prelim_unif,0.484,0.274,[0.15  0.355 0.382 0.265 0.218],0.294
+page_blocks,logreg,prelim_gmm,0.333,0.183,[0.097 0.231 0.185 0.176 0.224],0.138
+page_blocks,logreg,prelim_kde,0.351,0.164,[0.046 0.236 0.096 0.095 0.345],0.158
+page_blocks,gaussian,prelim_smote,0.476,0.194,[0.056 0.134 0.351 0.037 0.394],0.173
+page_blocks,gaussian,prelim_unif,0.504,0.226,[0.191 0.08  0.426 0.05  0.383],0.279
+page_blocks,gaussian,prelim_gmm,0.34,0.173,[0.089 0.304 0.333 0.03  0.111],0.153
+page_blocks,gaussian,prelim_kde,0.443,0.198,[0.045 0.148 0.358 0.085 0.356],0.17
+page_blocks,rf,prelim_smote,0.691,0.506,[0.36  0.639 0.075 0.966 0.492],0.601
+page_blocks,rf,prelim_unif,0.781,0.676,[0.6   0.59  0.7   0.969 0.523],0.703
+page_blocks,rf,prelim_gmm,0.685,0.47,[0.502 0.554 0.081 0.995 0.216],0.552
+page_blocks,rf,prelim_kde,0.703,0.48,[0.542 0.663 0.077 0.975 0.141],0.568
+page_blocks,svm,prelim_smote,0.297,0.169,[0.204 0.198 0.08  0.104 0.257],0.133
+page_blocks,svm,prelim_unif,0.432,0.254,[0.127 0.424 0.215 0.177 0.326],0.268
+page_blocks,svm,prelim_gmm,0.34,0.218,[0.127 0.17  0.244 0.256 0.294],0.164
+page_blocks,svm,prelim_kde,0.371,0.215,[0.038 0.31  0.187 0.231 0.308],0.179
+page_blocks,knn,prelim_smote,0.295,0.167,[0.202 0.159 0.153 0.095 0.226],0.115
+page_blocks,knn,prelim_unif,0.389,0.222,[0.161 0.209 0.341 0.207 0.191],0.183
+page_blocks,knn,prelim_gmm,0.34,0.197,[0.205 0.209 0.136 0.156 0.279],0.164
+page_blocks,knn,prelim_kde,0.357,0.208,[0.161 0.203 0.163 0.169 0.342],0.185
+page_blocks,mlp,prelim_smote,0.283,0.151,[0.163 0.271 0.146 0.108 0.068],0.114
+page_blocks,mlp,prelim_unif,0.355,0.184,[0.283 0.261 0.155 0.088 0.134],0.137
+page_blocks,mlp,prelim_gmm,0.307,0.176,[0.155 0.102 0.207 0.195 0.223],0.135
+page_blocks,mlp,prelim_kde,0.306,0.192,[0.17  0.2   0.191 0.259 0.138],0.124
+penguins,logreg,prelim_smote,0.565,0.387,[0.358 0.461 0.343],0.335
+penguins,logreg,prelim_unif,0.668,0.5,[0.537 0.487 0.476],0.498
+penguins,logreg,prelim_gmm,0.555,0.38,[0.429 0.4   0.31 ],0.328
+penguins,logreg,prelim_kde,0.555,0.367,[0.399 0.447 0.254],0.313
+penguins,gaussian,prelim_smote,0.578,0.327,[0.517 0.457 0.006],0.269
+penguins,gaussian,prelim_unif,0.64,0.432,[0.516 0.657 0.124],0.398
+penguins,gaussian,prelim_gmm,0.665,0.464,[0.548 0.697 0.146],0.436
+penguins,gaussian,prelim_kde,0.615,0.409,[0.481 0.594 0.152],0.363
+penguins,rf,prelim_smote,0.547,0.369,[0.466 0.313 0.328],0.322
+penguins,rf,prelim_unif,0.735,0.572,[0.573 0.505 0.637],0.588
+penguins,rf,prelim_gmm,0.613,0.427,[0.542 0.421 0.317],0.41
+penguins,rf,prelim_kde,0.623,0.437,[0.552 0.408 0.352],0.426
+penguins,svm,prelim_smote,0.662,0.471,[0.545 0.547 0.321],0.473
+penguins,svm,prelim_unif,0.627,0.437,[0.512 0.489 0.311],0.422
+penguins,svm,prelim_gmm,0.643,0.453,[0.601 0.493 0.265],0.453
+penguins,svm,prelim_kde,0.655,0.445,[0.562 0.54  0.232],0.454
+penguins,knn,prelim_smote,0.52,0.346,[0.374 0.339 0.324],0.259
+penguins,knn,prelim_unif,0.617,0.446,[0.439 0.485 0.415],0.42
+penguins,knn,prelim_gmm,0.509,0.326,[0.399 0.365 0.213],0.245
+penguins,knn,prelim_kde,0.535,0.335,[0.441 0.407 0.157],0.284
+penguins,mlp,prelim_smote,0.489,0.323,[0.332 0.313 0.324],0.218
+penguins,mlp,prelim_unif,0.608,0.422,[0.49  0.449 0.328],0.393
+penguins,mlp,prelim_gmm,0.515,0.334,[0.365 0.394 0.242],0.252
+penguins,mlp,prelim_kde,0.604,0.406,[0.424 0.524 0.269],0.378
 phoneme,logreg,prelim_smote,0.56,0.38,[0.454 0.305],0.122
 phoneme,logreg,prelim_unif,0.606,0.433,[0.464 0.402],0.213
 phoneme,logreg,prelim_gmm,0.566,0.39,[0.447 0.332],0.134
-phoneme,logreg,alpa,0.552,0.362,[0.473 0.251],0.107
+phoneme,logreg,prelim_kde,0.564,0.392,[0.417 0.367],0.129
 phoneme,gaussian,prelim_smote,0.551,0.376,[0.323 0.429],0.116
 phoneme,gaussian,prelim_unif,0.7,0.537,[0.562 0.512],0.397
 phoneme,gaussian,prelim_gmm,0.578,0.406,[0.43  0.381],0.153
-phoneme,gaussian,alpa,0.578,0.406,[0.419 0.393],0.156
+phoneme,gaussian,prelim_kde,0.569,0.397,[0.415 0.38 ],0.137
 phoneme,rf,prelim_smote,0.632,0.462,[0.473 0.451],0.264
 phoneme,rf,prelim_unif,0.748,0.597,[0.595 0.599],0.497
 phoneme,rf,prelim_gmm,0.729,0.573,[0.588 0.558],0.457
-phoneme,rf,alpa,0.731,0.573,[0.606 0.54 ],0.458
+phoneme,rf,prelim_kde,0.719,0.56,[0.563 0.558],0.438
 phoneme,svm,prelim_smote,0.564,0.392,[0.411 0.373],0.127
 phoneme,svm,prelim_unif,0.626,0.454,[0.422 0.485],0.251
 phoneme,svm,prelim_gmm,0.562,0.389,[0.421 0.357],0.124
+phoneme,svm,prelim_kde,0.559,0.38,[0.452 0.307],0.118
 phoneme,knn,prelim_smote,0.588,0.414,[0.45  0.378],0.171
 phoneme,knn,prelim_unif,0.636,0.461,[0.515 0.407],0.265
 phoneme,knn,prelim_gmm,0.585,0.396,[0.498 0.294],0.153
-phoneme,knn,alpa,0.565,0.39,[0.44  0.339],0.123
+phoneme,knn,prelim_kde,0.604,0.432,[0.45  0.414],0.207
 phoneme,mlp,prelim_smote,0.595,0.42,[0.466 0.373],0.184
 phoneme,mlp,prelim_unif,0.621,0.448,[0.479 0.418],0.238
 phoneme,mlp,prelim_gmm,0.583,0.41,[0.441 0.378],0.162
-phoneme,mlp,alpa,0.57,0.395,[0.442 0.348],0.134
-prnn_crabs,logreg,prelim_smote,0.577,0.402,[0.446 0.358],0.164
-prnn_crabs,logreg,prelim_unif,0.582,0.41,[0.382 0.437],0.162
-prnn_crabs,logreg,prelim_gmm,0.618,0.44,[0.501 0.38 ],0.248
-prnn_crabs,logreg,alpa,0.588,0.412,[0.461 0.363],0.187
-prnn_crabs,gaussian,prelim_smote,0.564,0.349,[0.517 0.181],0.142
-prnn_crabs,gaussian,prelim_unif,0.614,0.427,[0.331 0.523],0.22
-prnn_crabs,gaussian,prelim_gmm,0.625,0.453,[0.482 0.424],0.253
-prnn_crabs,gaussian,alpa,0.629,0.458,[0.437 0.48 ],0.257
-prnn_crabs,rf,prelim_smote,0.611,0.439,[0.452 0.426],0.223
-prnn_crabs,rf,prelim_unif,0.608,0.436,[0.448 0.425],0.218
-prnn_crabs,rf,prelim_gmm,0.642,0.468,[0.517 0.418],0.287
-prnn_crabs,rf,alpa,0.584,0.412,[0.401 0.423],0.167
-prnn_crabs,svm,prelim_smote,0.572,0.4,[0.408 0.393],0.145
-prnn_crabs,svm,prelim_unif,0.548,0.375,[0.336 0.414],0.093
-prnn_crabs,svm,prelim_gmm,0.604,0.429,[0.475 0.383],0.213
-prnn_crabs,svm,alpa,0.562,0.389,[0.424 0.354],0.129
-prnn_crabs,knn,prelim_smote,0.561,0.387,[0.431 0.343],0.125
-prnn_crabs,knn,prelim_unif,0.549,0.378,[0.374 0.383],0.098
-prnn_crabs,knn,prelim_gmm,0.566,0.395,[0.408 0.382],0.133
-prnn_crabs,knn,alpa,0.574,0.403,[0.403 0.403],0.149
-prnn_crabs,mlp,prelim_smote,0.547,0.36,[0.464 0.256],0.115
-prnn_crabs,mlp,prelim_unif,0.552,0.38,[0.363 0.398],0.103
-prnn_crabs,mlp,prelim_gmm,0.556,0.367,[0.473 0.261],0.132
-prnn_crabs,mlp,alpa,0.583,0.403,[0.472 0.335],0.18
+phoneme,mlp,prelim_kde,0.59,0.417,[0.452 0.382],0.177
+prnn_crabs,logreg,prelim_smote,0.591,0.418,[0.398 0.439],0.18
+prnn_crabs,logreg,prelim_unif,0.623,0.452,[0.457 0.447],0.246
+prnn_crabs,logreg,prelim_gmm,0.606,0.434,[0.457 0.412],0.214
+prnn_crabs,logreg,prelim_kde,0.619,0.448,[0.459 0.438],0.239
+prnn_crabs,gaussian,prelim_smote,0.614,0.428,[0.522 0.333],0.233
+prnn_crabs,gaussian,prelim_unif,0.645,0.468,[0.404 0.532],0.287
+prnn_crabs,gaussian,prelim_gmm,0.662,0.493,[0.526 0.46 ],0.326
+prnn_crabs,gaussian,prelim_kde,0.651,0.482,[0.503 0.461],0.304
+prnn_crabs,rf,prelim_smote,0.653,0.484,[0.496 0.473],0.307
+prnn_crabs,rf,prelim_unif,0.655,0.487,[0.496 0.478],0.312
+prnn_crabs,rf,prelim_gmm,0.654,0.481,[0.533 0.429],0.314
+prnn_crabs,rf,prelim_kde,0.714,0.555,[0.545 0.565],0.427
+prnn_crabs,svm,prelim_smote,0.605,0.432,[0.396 0.467],0.207
+prnn_crabs,svm,prelim_unif,0.586,0.414,[0.406 0.422],0.171
+prnn_crabs,svm,prelim_gmm,0.61,0.438,[0.433 0.444],0.22
+prnn_crabs,svm,prelim_kde,0.625,0.454,[0.443 0.466],0.25
+prnn_crabs,knn,prelim_smote,0.583,0.41,[0.394 0.427],0.165
+prnn_crabs,knn,prelim_unif,0.577,0.404,[0.382 0.426],0.153
+prnn_crabs,knn,prelim_gmm,0.603,0.431,[0.436 0.426],0.205
+prnn_crabs,knn,prelim_kde,0.611,0.436,[0.397 0.476],0.221
+prnn_crabs,mlp,prelim_smote,0.565,0.394,[0.405 0.383],0.131
+prnn_crabs,mlp,prelim_unif,0.596,0.424,[0.423 0.426],0.192
+prnn_crabs,mlp,prelim_gmm,0.57,0.396,[0.433 0.359],0.139
+prnn_crabs,mlp,prelim_kde,0.605,0.434,[0.453 0.414],0.21
 prnn_synth,logreg,prelim_smote,0.578,0.401,[0.347 0.455],0.159
 prnn_synth,logreg,prelim_unif,0.626,0.455,[0.457 0.453],0.251
 prnn_synth,logreg,prelim_gmm,0.61,0.438,[0.443 0.434],0.219
-prnn_synth,logreg,alpa,0.561,0.386,[0.339 0.434],0.126
+prnn_synth,logreg,prelim_kde,0.604,0.433,[0.422 0.444],0.209
 prnn_synth,gaussian,prelim_smote,0.636,0.464,[0.432 0.496],0.274
 prnn_synth,gaussian,prelim_unif,0.692,0.526,[0.487 0.565],0.387
 prnn_synth,gaussian,prelim_gmm,0.682,0.516,[0.541 0.492],0.363
-prnn_synth,gaussian,alpa,0.667,0.493,[0.43  0.555],0.337
+prnn_synth,gaussian,prelim_kde,0.672,0.506,[0.504 0.508],0.344
 prnn_synth,rf,prelim_smote,0.668,0.491,[0.564 0.418],0.326
 prnn_synth,rf,prelim_unif,0.731,0.575,[0.563 0.587],0.464
 prnn_synth,rf,prelim_gmm,0.728,0.572,[0.588 0.556],0.455
-prnn_synth,rf,alpa,0.635,0.463,[0.492 0.434],0.266
+prnn_synth,rf,prelim_kde,0.755,0.605,[0.628 0.582],0.508
 prnn_synth,svm,prelim_smote,0.595,0.418,[0.364 0.473],0.189
 prnn_synth,svm,prelim_unif,0.626,0.456,[0.445 0.466],0.253
 prnn_synth,svm,prelim_gmm,0.611,0.438,[0.413 0.464],0.221
-prnn_synth,svm,alpa,0.579,0.408,[0.403 0.412],0.158
+prnn_synth,svm,prelim_kde,0.621,0.448,[0.419 0.478],0.242
 prnn_synth,knn,prelim_smote,0.585,0.41,[0.456 0.364],0.168
 prnn_synth,knn,prelim_unif,0.608,0.433,[0.477 0.389],0.213
 prnn_synth,knn,prelim_gmm,0.612,0.441,[0.446 0.436],0.225
-prnn_synth,knn,alpa,0.588,0.416,[0.409 0.423],0.175
+prnn_synth,knn,prelim_kde,0.648,0.478,[0.472 0.485],0.295
 prnn_synth,mlp,prelim_smote,0.596,0.416,[0.35  0.483],0.193
 prnn_synth,mlp,prelim_unif,0.617,0.444,[0.479 0.408],0.232
 prnn_synth,mlp,prelim_gmm,0.601,0.426,[0.384 0.469],0.203
-prnn_synth,mlp,alpa,0.601,0.425,[0.374 0.476],0.203
-profb,logreg,prelim_smote,0.902,0.82,[0.842 0.797],0.803
-profb,logreg,prelim_unif,0.963,0.928,[0.928 0.928],0.925
-profb,logreg,prelim_gmm,0.991,0.982,[0.983 0.981],0.982
-profb,logreg,alpa,0.902,0.82,[0.842 0.797],0.803
-profb,gaussian,prelim_smote,0.542,0.365,[0.43 0.3 ],0.084
-profb,gaussian,prelim_unif,0.553,0.372,[0.452 0.291],0.105
-profb,gaussian,prelim_gmm,0.608,0.434,[0.479 0.388],0.216
-profb,gaussian,alpa,0.59,0.417,[0.39  0.444],0.179
-profb,rf,prelim_smote,0.561,0.389,[0.375 0.403],0.126
-profb,rf,prelim_unif,0.582,0.404,[0.466 0.342],0.155
-profb,rf,prelim_gmm,0.573,0.401,[0.394 0.409],0.149
-profb,rf,alpa,0.608,0.436,[0.417 0.456],0.222
-profb,svm,prelim_smote,0.589,0.41,[0.339 0.48 ],0.175
-profb,svm,prelim_unif,0.633,0.454,[0.386 0.523],0.262
-profb,svm,prelim_gmm,0.632,0.456,[0.397 0.514],0.261
-profb,knn,prelim_smote,0.521,0.318,[0.469 0.168],0.02
-profb,knn,prelim_unif,0.535,0.342,[0.464 0.221],0.053
-profb,knn,prelim_gmm,0.526,0.328,[0.466 0.19 ],0.033
-profb,knn,alpa,0.517,0.324,[0.452 0.196],0.016
-profb,mlp,prelim_smote,0.529,0.336,[0.462 0.209],0.036
-profb,mlp,prelim_unif,0.529,0.333,[0.467 0.199],0.035
-profb,mlp,prelim_gmm,0.527,0.306,[0.495 0.117],0.021
-profb,mlp,alpa,0.516,0.328,[0.445 0.21 ],0.011
-ring,logreg,prelim_smote,0.639,0.454,[0.361 0.547],0.272
-ring,logreg,prelim_unif,0.657,0.462,[0.339 0.584],0.307
-ring,logreg,prelim_gmm,0.602,0.419,[0.338 0.5  ],0.198
-ring,logreg,alpa,0.63,0.454,[0.403 0.506],0.256
-ring,gaussian,prelim_smote,0.654,0.486,[0.493 0.478],0.313
-ring,gaussian,prelim_unif,0.657,0.487,[0.524 0.449],0.307
-ring,gaussian,prelim_gmm,0.657,0.487,[0.525 0.448],0.307
-ring,gaussian,alpa,0.607,0.436,[0.437 0.435],0.223
-ring,rf,prelim_smote,0.729,0.567,[0.516 0.618],0.469
-ring,rf,prelim_unif,0.72,0.558,[0.515 0.601],0.45
-ring,rf,prelim_gmm,0.714,0.552,[0.52  0.585],0.436
-ring,rf,alpa,0.678,0.505,[0.441 0.569],0.373
-ring,svm,prelim_smote,0.645,0.45,[0.329 0.57 ],0.284
-ring,svm,prelim_unif,0.587,0.406,[0.329 0.482],0.17
-ring,svm,prelim_gmm,0.601,0.406,[0.286 0.526],0.196
-ring,svm,alpa,0.58,0.39,[0.284 0.496],0.154
-ring,knn,prelim_smote,0.615,0.437,[0.502 0.372],0.218
-ring,knn,prelim_unif,0.595,0.403,[0.513 0.294],0.168
-ring,knn,prelim_gmm,0.589,0.414,[0.462 0.365],0.17
-ring,knn,alpa,0.578,0.403,[0.448 0.358],0.147
-ring,mlp,prelim_smote,0.642,0.473,[0.482 0.463],0.284
-ring,mlp,prelim_unif,0.681,0.517,[0.508 0.526],0.365
-ring,mlp,prelim_gmm,0.669,0.502,[0.483 0.521],0.342
-ring,mlp,alpa,0.657,0.488,[0.509 0.467],0.312
-saheart,logreg,prelim_smote,0.557,0.378,[0.45  0.305],0.134
-saheart,logreg,prelim_unif,0.571,0.397,[0.442 0.352],0.156
-saheart,logreg,prelim_gmm,0.58,0.399,[0.323 0.475],0.145
-saheart,logreg,alpa,0.587,0.414,[0.378 0.449],0.168
-saheart,gaussian,prelim_smote,0.582,0.41,[0.403 0.418],0.165
-saheart,gaussian,prelim_unif,0.587,0.414,[0.439 0.39 ],0.182
-saheart,gaussian,prelim_gmm,0.582,0.407,[0.359 0.455],0.156
-saheart,gaussian,alpa,0.587,0.412,[0.37  0.455],0.167
-saheart,rf,prelim_smote,0.65,0.481,[0.493 0.469],0.3
-saheart,rf,prelim_unif,0.668,0.498,[0.452 0.543],0.333
-saheart,rf,prelim_gmm,0.699,0.536,[0.506 0.565],0.396
-saheart,rf,alpa,0.633,0.449,[0.536 0.362],0.27
-saheart,svm,prelim_smote,0.607,0.432,[0.391 0.473],0.209
-saheart,svm,prelim_unif,0.602,0.429,[0.46  0.398],0.209
-saheart,svm,prelim_gmm,0.589,0.415,[0.379 0.451],0.174
-saheart,knn,prelim_smote,0.536,0.331,[0.484 0.178],0.046
-saheart,knn,prelim_unif,0.519,0.327,[0.453 0.201],0.016
-saheart,knn,prelim_gmm,0.533,0.358,[0.414 0.303],0.058
-saheart,knn,alpa,0.54,0.349,[0.463 0.235],0.06
-saheart,mlp,prelim_smote,0.542,0.366,[0.428 0.303],0.083
-saheart,mlp,prelim_unif,0.504,0.314,[0.44  0.187],0.007
-saheart,mlp,prelim_gmm,0.55,0.374,[0.43  0.318],0.099
-saheart,mlp,alpa,0.521,0.352,[0.355 0.35 ],0.043
-schizo,logreg,prelim_smote,0.489,0.312,[0.257 0.391 0.287],0.203
-schizo,logreg,prelim_unif,0.519,0.351,[0.363 0.328 0.361],0.285
-schizo,logreg,prelim_gmm,0.526,0.335,[0.27  0.448 0.288],0.254
-schizo,logreg,alpa,0.479,0.305,[0.357 0.331 0.227],0.207
-schizo,gaussian,prelim_smote,0.559,0.399,[0.471 0.333 0.394],0.341
-schizo,gaussian,prelim_unif,0.574,0.353,[0.143 0.47  0.447],0.267
-schizo,gaussian,prelim_gmm,0.599,0.436,[0.447 0.395 0.465],0.38
-schizo,gaussian,alpa,0.529,0.372,[0.42  0.304 0.392],0.287
-schizo,rf,prelim_smote,0.568,0.36,[0.422 0.428 0.229],0.287
-schizo,rf,prelim_unif,0.538,0.315,[0.167 0.474 0.304],0.198
-schizo,rf,prelim_gmm,0.553,0.333,[0.302 0.492 0.204],0.251
-schizo,rf,alpa,0.551,0.361,[0.35  0.422 0.312],0.26
-schizo,svm,prelim_smote,0.539,0.573,[0.438 1.    0.28 ],0.067
-schizo,svm,prelim_unif,0.585,0.606,[0.459 1.    0.359],0.164
-schizo,svm,prelim_gmm,0.537,0.577,[0.405 1.    0.325],0.07
-schizo,knn,prelim_smote,0.515,0.35,[0.243 0.388 0.42 ],0.215
-schizo,knn,prelim_unif,0.496,0.299,[0.162 0.435 0.299],0.157
-schizo,knn,prelim_gmm,0.524,0.302,[0.194 0.469 0.244],0.176
-schizo,knn,alpa,0.503,0.337,[0.273 0.374 0.363],0.222
-schizo,mlp,prelim_smote,0.468,0.276,[0.178 0.391 0.259],0.122
-schizo,mlp,prelim_unif,0.467,0.284,[0.181 0.374 0.296],0.115
-schizo,mlp,prelim_gmm,0.471,0.267,[0.136 0.42  0.244],0.104
-schizo,mlp,alpa,0.481,0.289,[0.204 0.398 0.265],0.136
-sleep,logreg,prelim_smote,0.457,0.271,[0.286 0.25  0.383 0.203 0.233],0.26
-sleep,logreg,prelim_unif,0.431,0.25,[0.385 0.345 0.187 0.073 0.258],0.203
-sleep,logreg,alpa,0.463,0.27,[0.373 0.218 0.36  0.203 0.197],0.277
-sleep,gaussian,prelim_smote,0.475,0.329,[0.3   0.469 0.34  0.266 0.271],0.272
-sleep,gaussian,prelim_unif,0.504,0.303,[0.376 0.292 0.384 0.17  0.291],0.307
-sleep,gaussian,alpa,0.477,0.335,[0.244 0.469 0.342 0.351 0.271],0.288
-sleep,rf,prelim_smote,0.505,0.279,[0.335 0.116 0.407 0.26  0.277],0.294
-sleep,rf,prelim_unif,0.481,0.182,[0.373 0.085 0.378 0.05  0.022],0.186
-sleep,rf,alpa,0.477,0.244,[0.279 0.036 0.394 0.234 0.277],0.245
-sleep,svm,prelim_smote,0.487,0.307,[0.284 0.324 0.419 0.196 0.312],0.31
-sleep,svm,prelim_unif,0.469,0.299,[0.403 0.433 0.265 0.145 0.247],0.248
-sleep,knn,prelim_smote,0.485,0.196,[0.304 0.    0.361 0.282 0.032],0.175
-sleep,knn,prelim_unif,0.508,0.168,[0.281 0.    0.44  0.085 0.032],0.165
-sleep,knn,alpa,0.519,0.211,[0.348 0.    0.392 0.285 0.032],0.225
-sleep,mlp,prelim_smote,0.453,0.199,[0.302 0.    0.319 0.346 0.028],0.189
-sleep,mlp,prelim_unif,0.476,0.202,[0.289 0.    0.391 0.331 0.   ],0.218
-sleep,mlp,alpa,0.447,0.192,[0.311 0.087 0.335 0.196 0.029],0.155
-sonar,logreg,prelim_smote,0.571,0.394,[0.454 0.333],0.142
-sonar,logreg,prelim_unif,0.545,0.346,[0.483 0.209],0.091
-sonar,logreg,prelim_gmm,0.608,0.437,[0.434 0.44 ],0.216
-sonar,logreg,alpa,0.58,0.397,[0.478 0.317],0.161
-sonar,gaussian,prelim_smote,0.59,0.416,[0.453 0.38 ],0.175
-sonar,gaussian,prelim_unif,0.588,0.401,[0.496 0.306],0.16
-sonar,gaussian,prelim_gmm,0.637,0.454,[0.538 0.37 ],0.261
-sonar,gaussian,alpa,0.602,0.424,[0.485 0.364],0.195
-sonar,rf,prelim_smote,0.666,0.498,[0.488 0.509],0.334
-sonar,rf,prelim_unif,0.596,0.408,[0.509 0.306],0.179
-sonar,rf,prelim_gmm,0.6,0.428,[0.426 0.431],0.202
-sonar,rf,alpa,0.606,0.435,[0.421 0.449],0.216
-sonar,svm,prelim_smote,0.589,0.416,[0.433 0.4  ],0.179
-sonar,svm,prelim_unif,0.544,0.33,[0.499 0.162],0.102
-sonar,svm,prelim_gmm,0.583,0.412,[0.4   0.423],0.166
-sonar,svm,alpa,0.576,0.4,[0.452 0.349],0.158
-sonar,knn,prelim_smote,0.575,0.4,[0.443 0.358],0.146
-sonar,knn,prelim_unif,0.538,0.344,[0.47  0.218],0.063
-sonar,knn,prelim_gmm,0.586,0.41,[0.461 0.36 ],0.168
-sonar,knn,alpa,0.583,0.406,[0.463 0.349],0.16
-sonar,mlp,prelim_smote,0.589,0.41,[0.479 0.34 ],0.177
-sonar,mlp,prelim_unif,0.575,0.376,[0.508 0.244],0.147
-sonar,mlp,prelim_gmm,0.594,0.421,[0.454 0.388],0.188
-sonar,mlp,alpa,0.581,0.408,[0.434 0.382],0.16
-spambase,logreg,prelim_smote,0.542,0.359,[0.449 0.269],0.081
-spambase,logreg,prelim_unif,0.52,0.332,[0.445 0.22 ],0.036
-spambase,logreg,prelim_gmm,0.562,0.39,[0.413 0.367],0.124
-spambase,logreg,alpa,0.547,0.376,[0.384 0.368],0.093
-spambase,gaussian,prelim_smote,0.522,0.341,[0.432 0.25 ],0.004
-spambase,gaussian,prelim_unif,0.509,0.328,[0.421 0.236],-0.024
-spambase,gaussian,prelim_gmm,0.535,0.36,[0.415 0.306],0.056
-spambase,gaussian,alpa,0.545,0.329,[0.505 0.153],-0.01
-spambase,rf,prelim_smote,0.548,0.376,[0.404 0.349],0.103
-spambase,rf,prelim_unif,0.574,0.376,[0.504 0.248],0.083
-spambase,rf,prelim_gmm,0.523,0.352,[0.387 0.316],0.047
-spambase,rf,alpa,0.531,0.356,[0.412 0.3  ],0.047
-spambase,svm,prelim_smote,0.532,0.361,[0.397 0.324],0.07
-spambase,svm,prelim_unif,0.518,0.348,[0.38  0.316],0.042
-spambase,svm,prelim_gmm,0.578,0.406,[0.426 0.386],0.159
-spambase,svm,alpa,0.514,0.343,[0.383 0.303],0.034
-spambase,knn,prelim_smote,0.54,0.367,[0.407 0.327],0.078
-spambase,knn,prelim_unif,0.536,0.366,[0.384 0.348],0.072
-spambase,knn,prelim_gmm,0.558,0.387,[0.388 0.386],0.117
-spambase,knn,alpa,0.533,0.363,[0.39  0.335],0.065
-spambase,mlp,prelim_smote,0.558,0.386,[0.383 0.39 ],0.116
-spambase,mlp,prelim_unif,0.558,0.38,[0.445 0.316],0.111
-spambase,mlp,prelim_gmm,0.538,0.363,[0.419 0.307],0.072
-spambase,mlp,alpa,0.55,0.38,[0.379 0.38 ],0.101
-spectf,logreg,prelim_smote,0.549,0.365,[0.271 0.458],0.091
-spectf,logreg,prelim_unif,0.554,0.34,[0.172 0.508],0.094
-spectf,logreg,prelim_gmm,0.598,0.422,[0.369 0.475],0.193
-spectf,logreg,alpa,0.555,0.376,[0.303 0.448],0.104
-spectf,gaussian,prelim_smote,0.541,0.366,[0.421 0.311],0.132
-spectf,gaussian,prelim_unif,0.61,0.438,[0.426 0.451],0.229
-spectf,gaussian,prelim_gmm,0.579,0.406,[0.437 0.374],0.192
-spectf,gaussian,alpa,0.516,0.328,[0.442 0.214],0.114
-spectf,rf,prelim_smote,0.63,0.46,[0.437 0.482],0.269
-spectf,rf,prelim_unif,0.599,0.367,[0.172 0.562],0.087
-spectf,rf,prelim_gmm,0.604,0.432,[0.424 0.441],0.227
-spectf,rf,alpa,0.615,0.425,[0.321 0.529],0.182
-spectf,svm,prelim_smote,0.606,0.434,[0.452 0.417],0.212
-spectf,svm,prelim_unif,0.57,0.387,[0.304 0.471],0.139
-spectf,svm,prelim_gmm,0.572,0.398,[0.434 0.363],0.145
-spectf,knn,prelim_smote,0.506,0.339,[0.343 0.335],0.019
-spectf,knn,prelim_unif,0.549,0.314,[0.104 0.524],0.044
-spectf,knn,prelim_gmm,0.57,0.397,[0.368 0.427],0.136
-spectf,knn,alpa,0.594,0.422,[0.412 0.432],0.189
-spectf,mlp,prelim_smote,0.534,0.364,[0.348 0.38 ],0.068
-spectf,mlp,prelim_unif,0.544,0.374,[0.38  0.368],0.09
-spectf,mlp,prelim_gmm,0.52,0.332,[0.216 0.448],0.028
-spectf,mlp,alpa,0.521,0.329,[0.204 0.454],0.029
+prnn_synth,mlp,prelim_kde,0.627,0.456,[0.433 0.478],0.254
+profb,logreg,prelim_smote,0.967,0.936,[0.936 0.935],0.933
+profb,logreg,prelim_unif,0.986,0.972,[0.971 0.973],0.972
+profb,logreg,prelim_gmm,0.999,0.997,[0.997 0.997],0.997
+profb,logreg,prelim_kde,0.994,0.988,[0.988 0.989],0.989
+profb,gaussian,prelim_smote,0.582,0.405,[0.464 0.346],0.164
+profb,gaussian,prelim_unif,0.57,0.396,[0.431 0.362],0.139
+profb,gaussian,prelim_gmm,0.544,0.374,[0.383 0.365],0.088
+profb,gaussian,prelim_kde,0.566,0.395,[0.394 0.396],0.132
+profb,rf,prelim_smote,0.618,0.445,[0.478 0.412],0.231
+profb,rf,prelim_unif,0.638,0.466,[0.504 0.427],0.27
+profb,rf,prelim_gmm,0.647,0.478,[0.466 0.49 ],0.298
+profb,rf,prelim_kde,0.64,0.469,[0.502 0.436],0.276
+profb,svm,prelim_smote,0.654,0.485,[0.454 0.515],0.316
+profb,svm,prelim_unif,0.617,0.44,[0.375 0.504],0.249
+profb,svm,prelim_gmm,0.639,0.464,[0.408 0.519],0.29
+profb,svm,prelim_kde,0.656,0.487,[0.453 0.52 ],0.321
+profb,knn,prelim_smote,0.568,0.376,[0.49  0.261],0.099
+profb,knn,prelim_unif,0.575,0.374,[0.51  0.237],0.106
+profb,knn,prelim_gmm,0.547,0.362,[0.46  0.263],0.063
+profb,knn,prelim_kde,0.565,0.383,[0.463 0.303],0.106
+profb,mlp,prelim_smote,0.524,0.335,[0.451 0.219],0.015
+profb,mlp,prelim_unif,0.538,0.34,[0.474 0.207],0.037
+profb,mlp,prelim_gmm,0.534,0.334,[0.475 0.192],0.026
+profb,mlp,prelim_kde,0.54,0.353,[0.456 0.25 ],0.051
+ring,logreg,prelim_smote,0.536,0.366,[0.377 0.356],0.077
+ring,logreg,prelim_unif,0.554,0.376,[0.442 0.31 ],0.123
+ring,logreg,prelim_gmm,0.582,0.41,[0.415 0.405],0.166
+ring,logreg,prelim_kde,0.583,0.41,[0.376 0.443],0.161
+ring,gaussian,prelim_smote,0.586,0.397,[0.294 0.5  ],0.153
+ring,gaussian,prelim_unif,0.613,0.442,[0.451 0.433],0.23
+ring,gaussian,prelim_gmm,0.613,0.432,[0.359 0.506],0.213
+ring,gaussian,prelim_kde,0.603,0.432,[0.42  0.444],0.207
+ring,rf,prelim_smote,0.611,0.42,[0.314 0.527],0.244
+ring,rf,prelim_unif,0.629,0.444,[0.356 0.533],0.275
+ring,rf,prelim_gmm,0.641,0.46,[0.381 0.539],0.297
+ring,rf,prelim_kde,0.636,0.448,[0.351 0.546],0.29
+ring,svm,prelim_smote,0.575,0.394,[0.319 0.47 ],0.138
+ring,svm,prelim_unif,0.559,0.387,[0.409 0.365],0.123
+ring,svm,prelim_gmm,0.59,0.411,[0.344 0.478],0.17
+ring,svm,prelim_kde,0.594,0.42,[0.387 0.454],0.184
+ring,knn,prelim_smote,0.572,0.4,[0.415 0.386],0.144
+ring,knn,prelim_unif,0.58,0.405,[0.453 0.357],0.152
+ring,knn,prelim_gmm,0.57,0.398,[0.4   0.397],0.142
+ring,knn,prelim_kde,0.572,0.399,[0.419 0.38 ],0.142
+ring,mlp,prelim_smote,0.573,0.385,[0.287 0.484],0.143
+ring,mlp,prelim_unif,0.587,0.416,[0.423 0.408],0.174
+ring,mlp,prelim_gmm,0.587,0.386,[0.254 0.519],0.171
+ring,mlp,prelim_kde,0.578,0.382,[0.262 0.503],0.152
+saheart,logreg,prelim_smote,0.556,0.378,[0.315 0.442],0.12
+saheart,logreg,prelim_unif,0.593,0.419,[0.383 0.455],0.19
+saheart,logreg,prelim_gmm,0.559,0.386,[0.351 0.421],0.122
+saheart,logreg,prelim_kde,0.557,0.38,[0.318 0.441],0.121
+saheart,gaussian,prelim_smote,0.569,0.394,[0.435 0.354],0.144
+saheart,gaussian,prelim_unif,0.609,0.436,[0.397 0.474],0.214
+saheart,gaussian,prelim_gmm,0.58,0.408,[0.431 0.385],0.165
+saheart,gaussian,prelim_kde,0.586,0.408,[0.468 0.348],0.18
+saheart,rf,prelim_smote,0.638,0.466,[0.507 0.424],0.272
+saheart,rf,prelim_unif,0.727,0.569,[0.601 0.537],0.452
+saheart,rf,prelim_gmm,0.669,0.502,[0.507 0.498],0.338
+saheart,rf,prelim_kde,0.637,0.466,[0.494 0.439],0.272
+saheart,svm,prelim_smote,0.583,0.403,[0.333 0.474],0.162
+saheart,svm,prelim_unif,0.586,0.414,[0.394 0.433],0.171
+saheart,svm,prelim_gmm,0.589,0.418,[0.419 0.416],0.179
+saheart,svm,prelim_kde,0.585,0.414,[0.426 0.401],0.171
+saheart,knn,prelim_smote,0.533,0.346,[0.453 0.239],0.062
+saheart,knn,prelim_unif,0.536,0.363,[0.41  0.316],0.07
+saheart,knn,prelim_gmm,0.539,0.357,[0.446 0.267],0.074
+saheart,knn,prelim_kde,0.539,0.363,[0.426 0.3  ],0.076
+saheart,mlp,prelim_smote,0.524,0.349,[0.409 0.289],0.051
+saheart,mlp,prelim_unif,0.513,0.342,[0.392 0.291],0.029
+saheart,mlp,prelim_gmm,0.532,0.358,[0.412 0.305],0.068
+saheart,mlp,prelim_kde,0.532,0.36,[0.394 0.326],0.065
+schizo,logreg,prelim_smote,0.473,0.295,[0.394 0.261 0.229],0.195
+schizo,logreg,prelim_unif,0.496,0.322,[0.392 0.277 0.298],0.233
+schizo,logreg,prelim_gmm,0.541,0.37,[0.37  0.391 0.349],0.311
+schizo,logreg,prelim_kde,0.535,0.361,[0.386 0.324 0.374],0.293
+schizo,gaussian,prelim_smote,0.534,0.361,[0.351 0.378 0.354],0.25
+schizo,gaussian,prelim_unif,0.551,0.324,[0.163 0.419 0.391],0.221
+schizo,gaussian,prelim_gmm,0.541,0.341,[0.267 0.418 0.339],0.216
+schizo,gaussian,prelim_kde,0.552,0.362,[0.303 0.396 0.387],0.245
+schizo,rf,prelim_smote,0.485,0.32,[0.309 0.325 0.325],0.213
+schizo,rf,prelim_unif,0.517,0.312,[0.253 0.442 0.241],0.208
+schizo,rf,prelim_gmm,0.503,0.318,[0.233 0.415 0.307],0.209
+schizo,rf,prelim_kde,0.455,0.292,[0.292 0.31  0.274],0.172
+schizo,svm,prelim_smote,0.548,0.585,[0.386 1.    0.368],0.1
+schizo,svm,prelim_unif,0.543,0.582,[0.365 1.    0.38 ],0.096
+schizo,svm,prelim_gmm,0.572,0.597,[0.452 1.    0.34 ],0.131
+schizo,svm,prelim_kde,0.582,0.603,[0.462 1.    0.347],0.149
+schizo,knn,prelim_smote,0.538,0.316,[0.128 0.465 0.354],0.198
+schizo,knn,prelim_unif,0.524,0.315,[0.141 0.443 0.36 ],0.203
+schizo,knn,prelim_gmm,0.526,0.281,[0.146 0.482 0.215],0.14
+schizo,knn,prelim_kde,0.543,0.326,[0.172 0.461 0.345],0.219
+schizo,mlp,prelim_smote,0.44,0.258,[0.167 0.353 0.253],0.109
+schizo,mlp,prelim_unif,0.432,0.267,[0.199 0.308 0.294],0.127
+schizo,mlp,prelim_gmm,0.469,0.283,[0.178 0.358 0.313],0.154
+schizo,mlp,prelim_kde,0.425,0.252,[0.146 0.334 0.275],0.101
+sleep,logreg,prelim_smote,0.465,0.281,[0.326 0.178 0.302 0.294 0.304],0.301
+sleep,logreg,prelim_unif,0.478,0.255,[0.438 0.216 0.165 0.177 0.278],0.259
+sleep,logreg,prelim_kde,0.409,0.226,[0.338 0.15  0.201 0.171 0.268],0.227
+sleep,gaussian,prelim_smote,0.52,0.328,[0.344 0.141 0.318 0.484 0.352],0.38
+sleep,gaussian,prelim_unif,0.523,0.274,[0.452 0.    0.302 0.303 0.315],0.343
+sleep,gaussian,prelim_kde,0.512,0.318,[0.342 0.141 0.324 0.451 0.33 ],0.368
+sleep,rf,prelim_smote,0.517,0.35,[0.315 0.191 0.372 0.463 0.41 ],0.37
+sleep,rf,prelim_unif,0.527,0.286,[0.467 0.055 0.34  0.285 0.284],0.318
+sleep,rf,prelim_kde,0.518,0.349,[0.326 0.19  0.373 0.448 0.41 ],0.368
+sleep,svm,prelim_smote,0.371,0.206,[0.292 0.106 0.213 0.196 0.225],0.209
+sleep,svm,prelim_unif,0.471,0.255,[0.435 0.268 0.185 0.117 0.269],0.242
+sleep,svm,prelim_kde,0.411,0.232,[0.357 0.167 0.197 0.22  0.22 ],0.236
+sleep,knn,prelim_smote,0.507,0.276,[0.332 0.    0.374 0.372 0.303],0.312
+sleep,knn,prelim_unif,0.538,0.243,[0.447 0.    0.41  0.142 0.216],0.306
+sleep,knn,prelim_kde,0.532,0.301,[0.359 0.    0.386 0.451 0.307],0.347
+sleep,mlp,prelim_smote,0.469,0.252,[0.274 0.    0.338 0.37  0.279],0.254
+sleep,mlp,prelim_unif,0.5,0.237,[0.429 0.    0.25  0.28  0.227],0.228
+sleep,mlp,prelim_kde,0.486,0.252,[0.338 0.    0.337 0.344 0.243],0.254
+sonar,logreg,prelim_smote,0.563,0.39,[0.424 0.356],0.144
+sonar,logreg,prelim_unif,0.546,0.366,[0.439 0.294],0.122
+sonar,logreg,prelim_gmm,0.577,0.405,[0.425 0.385],0.167
+sonar,logreg,prelim_kde,0.553,0.371,[0.454 0.288],0.139
+sonar,gaussian,prelim_smote,0.585,0.407,[0.348 0.466],0.164
+sonar,gaussian,prelim_unif,0.669,0.502,[0.521 0.483],0.34
+sonar,gaussian,prelim_gmm,0.627,0.457,[0.464 0.45 ],0.256
+sonar,gaussian,prelim_kde,0.625,0.444,[0.364 0.523],0.243
+sonar,rf,prelim_smote,0.644,0.475,[0.493 0.456],0.29
+sonar,rf,prelim_unif,0.587,0.411,[0.463 0.359],0.178
+sonar,rf,prelim_gmm,0.604,0.431,[0.402 0.46 ],0.206
+sonar,rf,prelim_kde,0.59,0.388,[0.525 0.252],0.191
+sonar,svm,prelim_smote,0.569,0.395,[0.438 0.352],0.159
+sonar,svm,prelim_unif,0.539,0.361,[0.435 0.287],0.11
+sonar,svm,prelim_gmm,0.552,0.381,[0.394 0.368],0.115
+sonar,svm,prelim_kde,0.579,0.406,[0.425 0.388],0.169
+sonar,knn,prelim_smote,0.564,0.368,[0.494 0.241],0.126
+sonar,knn,prelim_unif,0.503,0.309,[0.447 0.171],0.003
+sonar,knn,prelim_gmm,0.569,0.382,[0.479 0.286],0.136
+sonar,knn,prelim_kde,0.576,0.398,[0.462 0.334],0.151
+sonar,mlp,prelim_smote,0.546,0.37,[0.429 0.311],0.098
+sonar,mlp,prelim_unif,0.543,0.341,[0.487 0.195],0.101
+sonar,mlp,prelim_gmm,0.561,0.388,[0.411 0.366],0.124
+sonar,mlp,prelim_kde,0.573,0.4,[0.425 0.376],0.149
+spambase,logreg,prelim_smote,0.563,0.379,[0.468 0.29 ],0.113
+spambase,logreg,prelim_unif,0.552,0.358,[0.48  0.235],0.086
+spambase,logreg,prelim_gmm,0.542,0.368,[0.419 0.316],0.077
+spambase,logreg,prelim_kde,0.539,0.352,[0.458 0.245],0.063
+spambase,gaussian,prelim_smote,0.533,0.34,[0.465 0.214],0.014
+spambase,gaussian,prelim_unif,0.517,0.338,[0.422 0.255],0.004
+spambase,gaussian,prelim_gmm,0.52,0.343,[0.419 0.267],0.014
+spambase,gaussian,prelim_kde,0.531,0.328,[0.477 0.18 ],-0.003
+spambase,rf,prelim_smote,0.543,0.372,[0.388 0.357],0.103
+spambase,rf,prelim_unif,0.592,0.4,[0.51  0.291],0.132
+spambase,rf,prelim_gmm,0.544,0.371,[0.41  0.332],0.087
+spambase,rf,prelim_kde,0.572,0.387,[0.478 0.296],0.106
+spambase,svm,prelim_smote,0.541,0.37,[0.38  0.361],0.081
+spambase,svm,prelim_unif,0.539,0.367,[0.406 0.328],0.075
+spambase,svm,prelim_gmm,0.52,0.347,[0.402 0.292],0.035
+spambase,svm,prelim_kde,0.544,0.363,[0.45  0.275],0.081
+spambase,knn,prelim_smote,0.511,0.336,[0.407 0.264],0.017
+spambase,knn,prelim_unif,0.531,0.361,[0.37  0.352],0.061
+spambase,knn,prelim_gmm,0.523,0.353,[0.38  0.326],0.044
+spambase,knn,prelim_kde,0.513,0.345,[0.361 0.329],0.025
+spambase,mlp,prelim_smote,0.54,0.369,[0.395 0.342],0.076
+spambase,mlp,prelim_unif,0.539,0.365,[0.415 0.315],0.068
+spambase,mlp,prelim_gmm,0.527,0.354,[0.408 0.299],0.044
+spambase,mlp,prelim_kde,0.526,0.356,[0.384 0.328],0.049
+spectf,logreg,prelim_smote,0.612,0.434,[0.373 0.496],0.225
+spectf,logreg,prelim_unif,0.639,0.466,[0.424 0.509],0.278
+spectf,logreg,prelim_gmm,0.577,0.397,[0.325 0.469],0.154
+spectf,logreg,prelim_kde,0.631,0.458,[0.428 0.489],0.261
+spectf,gaussian,prelim_smote,0.614,0.44,[0.403 0.478],0.23
+spectf,gaussian,prelim_unif,0.614,0.442,[0.424 0.461],0.244
+spectf,gaussian,prelim_gmm,0.614,0.442,[0.424 0.461],0.244
+spectf,gaussian,prelim_kde,0.624,0.451,[0.484 0.418],0.299
+spectf,rf,prelim_smote,0.629,0.446,[0.364 0.529],0.228
+spectf,rf,prelim_unif,0.598,0.413,[0.321 0.505],0.161
+spectf,rf,prelim_gmm,0.609,0.436,[0.402 0.469],0.215
+spectf,rf,prelim_kde,0.694,0.532,[0.516 0.547],0.394
+spectf,svm,prelim_smote,0.575,0.386,[0.284 0.488],0.158
+spectf,svm,prelim_unif,0.588,0.401,[0.303 0.499],0.184
+spectf,svm,prelim_gmm,0.553,0.371,[0.286 0.456],0.114
+spectf,svm,prelim_kde,0.576,0.391,[0.304 0.479],0.159
+spectf,knn,prelim_smote,0.592,0.415,[0.359 0.471],0.17
+spectf,knn,prelim_unif,0.592,0.41,[0.331 0.489],0.159
+spectf,knn,prelim_gmm,0.605,0.39,[0.228 0.552],0.147
+spectf,knn,prelim_kde,0.539,0.369,[0.36  0.378],0.086
+spectf,mlp,prelim_smote,0.551,0.354,[0.222 0.485],0.059
+spectf,mlp,prelim_unif,0.547,0.376,[0.381 0.371],0.103
+spectf,mlp,prelim_gmm,0.58,0.395,[0.306 0.484],0.134
+spectf,mlp,prelim_kde,0.562,0.347,[0.179 0.515],0.067
 tae,logreg,prelim_smote,0.466,0.294,[0.268 0.388 0.227],0.192
 tae,logreg,prelim_unif,0.54,0.378,[0.425 0.383 0.327],0.297
 tae,logreg,prelim_gmm,0.488,0.322,[0.289 0.374 0.304],0.217
-tae,logreg,alpa,0.471,0.308,[0.297 0.321 0.306],0.199
+tae,logreg,prelim_kde,0.481,0.316,[0.292 0.39  0.265],0.216
 tae,gaussian,prelim_smote,0.551,0.373,[0.312 0.451 0.355],0.315
 tae,gaussian,prelim_unif,0.587,0.419,[0.339 0.493 0.425],0.388
 tae,gaussian,prelim_gmm,0.587,0.402,[0.412 0.461 0.333],0.358
-tae,gaussian,alpa,0.517,0.337,[0.209 0.448 0.355],0.271
+tae,gaussian,prelim_kde,0.546,0.364,[0.268 0.469 0.355],0.313
 tae,rf,prelim_smote,0.523,0.339,[0.275 0.311 0.432],0.239
 tae,rf,prelim_unif,0.638,0.431,[0.285 0.496 0.512],0.406
 tae,rf,prelim_gmm,0.551,0.354,[0.252 0.418 0.393],0.27
-tae,rf,alpa,0.519,0.313,[0.196 0.288 0.454],0.226
+tae,rf,prelim_kde,0.528,0.353,[0.328 0.368 0.363],0.261
 tae,svm,prelim_smote,0.554,0.377,[0.443 0.453 0.235],0.293
 tae,svm,prelim_unif,0.591,0.431,[0.491 0.406 0.396],0.364
 tae,svm,prelim_gmm,0.584,0.413,[0.521 0.473 0.245],0.346
-tae,svm,alpa,0.466,0.28,[0.297 0.421 0.122],0.174
+tae,svm,prelim_kde,0.513,0.338,[0.329 0.414 0.27 ],0.243
 tae,knn,prelim_smote,0.452,0.293,[0.267 0.286 0.325],0.176
 tae,knn,prelim_unif,0.482,0.316,[0.331 0.296 0.32 ],0.216
 tae,knn,prelim_gmm,0.455,0.295,[0.285 0.303 0.298],0.176
-tae,knn,alpa,0.422,0.267,[0.269 0.263 0.27 ],0.138
+tae,knn,prelim_kde,0.469,0.303,[0.306 0.274 0.33 ],0.198
 tae,mlp,prelim_smote,0.446,0.277,[0.206 0.289 0.336],0.15
 tae,mlp,prelim_unif,0.512,0.338,[0.259 0.388 0.368],0.251
 tae,mlp,prelim_gmm,0.455,0.294,[0.283 0.313 0.287],0.188
-tae,mlp,alpa,0.4,0.249,[0.288 0.243 0.216],0.123
-titanic,logreg,prelim_smote,0.6,0.424,[0.374 0.474],0.195
-titanic,logreg,prelim_unif,0.6,0.424,[0.374 0.474],0.195
-titanic,logreg,prelim_gmm,0.529,0.32,[0.485 0.155],0.078
-titanic,logreg,alpa,0.529,0.36,[0.375 0.344],0.061
-titanic,gaussian,prelim_smote,0.544,0.34,[0.191 0.489],0.112
-titanic,gaussian,prelim_unif,0.544,0.34,[0.191 0.489],0.112
-titanic,gaussian,prelim_gmm,0.549,0.326,[0.14  0.513],0.127
-titanic,gaussian,alpa,0.848,0.736,[0.742 0.73 ],0.696
-titanic,rf,prelim_smote,0.86,0.752,[0.731 0.774],0.718
-titanic,rf,prelim_unif,0.708,0.53,[0.439 0.621],0.402
-titanic,rf,prelim_gmm,0.874,0.776,[0.771 0.781],0.748
-titanic,rf,alpa,0.832,0.71,[0.683 0.738],0.662
-titanic,svm,prelim_smote,0.553,0.35,[0.203 0.496],0.097
-titanic,svm,prelim_unif,0.561,0.362,[0.227 0.496],0.113
-titanic,svm,prelim_gmm,0.644,0.456,[0.356 0.557],0.283
-titanic,svm,alpa,0.659,0.478,[0.392 0.563],0.314
-titanic,knn,prelim_smote,0.525,0.345,[0.261 0.429],0.051
-titanic,knn,prelim_unif,0.541,0.368,[0.326 0.409],0.082
-titanic,knn,prelim_gmm,0.534,0.364,[0.365 0.364],0.069
-titanic,knn,alpa,0.539,0.366,[0.41  0.323],0.078
-titanic,mlp,prelim_smote,0.561,0.384,[0.445 0.324],0.125
-titanic,mlp,prelim_unif,0.544,0.373,[0.366 0.38 ],0.087
-titanic,mlp,prelim_gmm,0.536,0.361,[0.421 0.301],0.076
-titanic,mlp,alpa,0.538,0.351,[0.456 0.245],0.081
-tokyo1,logreg,prelim_smote,0.546,0.338,[0.179 0.496],0.046
-tokyo1,logreg,prelim_unif,0.583,0.41,[0.374 0.445],0.16
-tokyo1,logreg,prelim_gmm,0.63,0.434,[0.312 0.555],0.23
-tokyo1,logreg,alpa,0.531,0.361,[0.372 0.35 ],0.071
-tokyo1,gaussian,prelim_smote,0.527,0.355,[0.399 0.311],0.046
-tokyo1,gaussian,prelim_unif,0.5,0.334,[0.325 0.342],0.007
-tokyo1,gaussian,prelim_gmm,0.521,0.352,[0.378 0.326],0.04
-tokyo1,gaussian,alpa,0.488,0.323,[0.316 0.33 ],-0.018
-tokyo1,rf,prelim_smote,0.675,0.48,[0.355 0.605],0.333
-tokyo1,rf,prelim_unif,0.621,0.445,[0.387 0.503],0.235
-tokyo1,rf,prelim_gmm,0.647,0.473,[0.418 0.527],0.286
-tokyo1,rf,alpa,0.633,0.456,[0.519 0.393],0.278
-tokyo1,svm,prelim_smote,0.561,0.351,[0.192 0.51 ],0.07
-tokyo1,svm,prelim_unif,0.565,0.372,[0.254 0.489],0.092
-tokyo1,svm,prelim_gmm,0.508,0.34,[0.337 0.343],0.022
-tokyo1,svm,alpa,0.509,0.335,[0.4  0.27],0.052
-tokyo1,knn,prelim_smote,0.504,0.334,[0.378 0.291],0.012
-tokyo1,knn,prelim_unif,0.501,0.328,[0.391 0.266],0.009
-tokyo1,knn,prelim_gmm,0.549,0.368,[0.448 0.288],0.104
-tokyo1,knn,alpa,0.501,0.332,[0.295 0.37 ],-0.0
-tokyo1,mlp,prelim_smote,0.501,0.318,[0.212 0.423],-0.014
-tokyo1,mlp,prelim_unif,0.534,0.364,[0.35  0.378],0.068
-tokyo1,mlp,prelim_gmm,0.513,0.344,[0.375 0.313],0.033
-tokyo1,mlp,alpa,0.518,0.344,[0.4   0.289],0.045
-twonorm,logreg,prelim_smote,0.603,0.431,[0.446 0.416],0.207
-twonorm,logreg,prelim_unif,0.612,0.44,[0.453 0.428],0.225
-twonorm,logreg,prelim_gmm,0.617,0.446,[0.441 0.451],0.234
-twonorm,logreg,alpa,0.601,0.43,[0.445 0.414],0.204
-twonorm,gaussian,prelim_smote,0.62,0.448,[0.424 0.473],0.239
-twonorm,gaussian,prelim_unif,0.612,0.439,[0.412 0.466],0.222
-twonorm,gaussian,prelim_gmm,0.618,0.446,[0.42  0.471],0.234
-twonorm,gaussian,alpa,0.618,0.447,[0.44  0.454],0.236
-twonorm,rf,prelim_smote,0.609,0.437,[0.409 0.465],0.218
-twonorm,rf,prelim_unif,0.635,0.466,[0.465 0.466],0.271
-twonorm,rf,prelim_gmm,0.658,0.491,[0.496 0.486],0.317
-twonorm,rf,alpa,0.626,0.452,[0.414 0.491],0.25
-twonorm,svm,prelim_smote,0.604,0.432,[0.443 0.422],0.209
-twonorm,svm,prelim_unif,0.612,0.441,[0.441 0.441],0.224
-twonorm,svm,prelim_gmm,0.626,0.455,[0.445 0.465],0.252
-twonorm,svm,alpa,0.608,0.431,[0.374 0.488],0.212
-twonorm,knn,prelim_smote,0.614,0.442,[0.465 0.42 ],0.229
-twonorm,knn,prelim_unif,0.585,0.413,[0.404 0.422],0.169
-twonorm,knn,prelim_gmm,0.618,0.446,[0.471 0.422],0.237
-twonorm,knn,alpa,0.613,0.441,[0.459 0.423],0.225
-twonorm,mlp,prelim_smote,0.611,0.438,[0.472 0.404],0.222
-twonorm,mlp,prelim_unif,0.616,0.446,[0.458 0.433],0.233
-twonorm,mlp,prelim_gmm,0.638,0.468,[0.48  0.457],0.277
-twonorm,mlp,alpa,0.603,0.431,[0.455 0.407],0.207
-vehicle,logreg,prelim_smote,0.362,0.208,[0.095 0.185 0.348 0.202],0.148
-vehicle,logreg,prelim_unif,0.435,0.253,[0.126 0.236 0.245 0.406],0.22
-vehicle,logreg,prelim_gmm,0.407,0.236,[0.134 0.255 0.404 0.149],0.2
-vehicle,logreg,alpa,0.354,0.218,[0.191 0.177 0.228 0.276],0.152
-vehicle,gaussian,prelim_smote,0.428,0.257,[0.294 0.181 0.128 0.424],0.232
-vehicle,gaussian,prelim_unif,0.517,0.322,[0.403 0.173 0.42  0.291],0.295
-vehicle,gaussian,prelim_gmm,0.354,0.229,[0.158 0.274 0.113 0.371],0.187
-vehicle,gaussian,alpa,0.445,0.287,[0.288 0.255 0.31  0.295],0.258
-vehicle,rf,prelim_smote,0.473,0.305,[0.289 0.24  0.299 0.393],0.309
-vehicle,rf,prelim_unif,0.549,0.337,[0.318 0.241 0.515 0.275],0.349
-vehicle,rf,prelim_gmm,0.515,0.334,[0.252 0.268 0.382 0.436],0.354
-vehicle,rf,alpa,0.42,0.263,[0.158 0.277 0.166 0.452],0.247
-vehicle,svm,prelim_smote,0.396,0.227,[0.133 0.221 0.359 0.194],0.168
-vehicle,svm,prelim_unif,0.415,0.253,[0.152 0.226 0.244 0.389],0.214
-vehicle,svm,prelim_gmm,0.492,0.312,[0.27  0.251 0.377 0.352],0.301
-vehicle,svm,alpa,0.402,0.249,[0.193 0.247 0.161 0.395],0.221
-vehicle,knn,prelim_smote,0.391,0.239,[0.259 0.198 0.27  0.229],0.194
-vehicle,knn,prelim_unif,0.376,0.226,[0.166 0.169 0.266 0.305],0.156
-vehicle,knn,prelim_gmm,0.403,0.236,[0.128 0.231 0.365 0.222],0.187
-vehicle,knn,alpa,0.349,0.21,[0.192 0.17  0.243 0.237],0.138
-vehicle,mlp,prelim_smote,0.317,0.187,[0.124 0.166 0.257 0.201],0.094
-vehicle,mlp,prelim_unif,0.409,0.217,[0.132 0.174 0.398 0.163],0.149
-vehicle,mlp,prelim_gmm,0.341,0.199,[0.091 0.207 0.292 0.205],0.107
-vehicle,mlp,alpa,0.319,0.192,[0.071 0.212 0.285 0.199],0.09
-waveform_21,logreg,prelim_smote,0.696,0.517,[0.367 0.601 0.582],0.532
-waveform_21,logreg,prelim_unif,0.69,0.512,[0.3   0.678 0.558],0.528
-waveform_21,logreg,prelim_gmm,0.687,0.525,[0.558 0.512 0.504],0.522
-waveform_21,logreg,alpa,0.654,0.465,[0.334 0.516 0.545],0.463
-waveform_21,gaussian,prelim_smote,0.705,0.538,[0.508 0.557 0.55 ],0.544
-waveform_21,gaussian,prelim_unif,0.611,0.381,[0.115 0.52  0.509],0.389
-waveform_21,gaussian,prelim_gmm,0.777,0.628,[0.631 0.708 0.546],0.655
-waveform_21,gaussian,alpa,0.705,0.557,[0.7   0.572 0.399],0.552
-waveform_21,rf,prelim_smote,0.711,0.56,[0.555 0.626 0.5  ],0.563
-waveform_21,rf,prelim_unif,0.711,0.561,[0.511 0.635 0.537],0.559
-waveform_21,rf,prelim_gmm,0.637,0.447,[0.4   0.415 0.525],0.42
-waveform_21,rf,alpa,0.674,0.508,[0.494 0.516 0.515],0.495
-waveform_21,svm,prelim_smote,0.689,0.524,[0.467 0.64  0.466],0.532
-waveform_21,svm,prelim_unif,0.696,0.531,[0.47  0.652 0.472],0.545
-waveform_21,svm,prelim_gmm,0.686,0.51,[0.383 0.588 0.56 ],0.519
-waveform_21,svm,alpa,0.68,0.51,[0.609 0.432 0.489],0.513
-waveform_21,knn,prelim_smote,0.607,0.438,[0.381 0.52  0.414],0.406
-waveform_21,knn,prelim_unif,0.624,0.462,[0.462 0.546 0.378],0.438
-waveform_21,knn,prelim_gmm,0.613,0.424,[0.415 0.366 0.492],0.389
-waveform_21,knn,alpa,0.613,0.435,[0.385 0.442 0.478],0.394
-waveform_21,mlp,prelim_smote,0.716,0.562,[0.63  0.605 0.451],0.567
-waveform_21,mlp,prelim_unif,0.761,0.611,[0.624 0.686 0.522],0.634
-waveform_21,mlp,prelim_gmm,0.7,0.541,[0.601 0.444 0.577],0.549
-waveform_21,mlp,alpa,0.761,0.611,[0.677 0.668 0.487],0.635
-waveform_40,logreg,prelim_smote,0.716,0.55,[0.457 0.608 0.584],0.575
-waveform_40,logreg,prelim_unif,0.733,0.577,[0.584 0.525 0.623],0.6
-waveform_40,logreg,prelim_gmm,0.724,0.565,[0.509 0.616 0.57 ],0.586
-waveform_40,logreg,alpa,0.678,0.505,[0.477 0.443 0.594],0.517
-waveform_40,gaussian,prelim_smote,0.739,0.587,[0.622 0.602 0.537],0.608
-waveform_40,gaussian,prelim_unif,0.638,0.436,[0.244 0.576 0.489],0.452
-waveform_40,gaussian,prelim_gmm,0.737,0.582,[0.671 0.615 0.459],0.608
-waveform_40,gaussian,alpa,0.763,0.614,[0.604 0.593 0.645],0.641
-waveform_40,rf,prelim_smote,0.735,0.58,[0.574 0.573 0.594],0.602
-waveform_40,rf,prelim_unif,0.728,0.567,[0.526 0.645 0.53 ],0.592
-waveform_40,rf,prelim_gmm,0.729,0.568,[0.51  0.573 0.621],0.593
-waveform_40,rf,alpa,0.766,0.62,[0.607 0.647 0.606],0.65
-waveform_40,svm,prelim_smote,0.703,0.541,[0.467 0.614 0.541],0.555
-waveform_40,svm,prelim_unif,0.712,0.545,[0.437 0.596 0.601],0.569
-waveform_40,svm,prelim_gmm,0.728,0.567,[0.522 0.623 0.556],0.591
-waveform_40,svm,alpa,0.719,0.556,[0.478 0.557 0.633],0.58
-waveform_40,knn,prelim_smote,0.615,0.439,[0.415 0.51  0.393],0.421
-waveform_40,knn,prelim_unif,0.605,0.427,[0.389 0.51  0.382],0.405
-waveform_40,knn,prelim_gmm,0.617,0.443,[0.382 0.503 0.443],0.424
-waveform_40,knn,alpa,0.605,0.422,[0.43  0.514 0.323],0.403
-waveform_40,mlp,prelim_smote,0.635,0.465,[0.497 0.452 0.446],0.453
-waveform_40,mlp,prelim_unif,0.649,0.475,[0.397 0.516 0.511],0.472
-waveform_40,mlp,prelim_gmm,0.641,0.46,[0.379 0.445 0.556],0.459
-waveform_40,mlp,alpa,0.662,0.494,[0.513 0.533 0.435],0.493
-wine_recognition,logreg,prelim_smote,0.547,0.376,[0.472 0.35  0.305],0.324
-wine_recognition,logreg,prelim_unif,0.587,0.413,[0.412 0.433 0.395],0.375
-wine_recognition,logreg,prelim_gmm,0.553,0.388,[0.452 0.356 0.357],0.326
-wine_recognition,logreg,alpa,0.526,0.359,[0.39  0.358 0.328],0.281
-wine_recognition,gaussian,prelim_smote,0.54,0.374,[0.407 0.255 0.461],0.33
-wine_recognition,gaussian,prelim_unif,0.573,0.396,[0.364 0.424 0.399],0.335
-wine_recognition,gaussian,prelim_gmm,0.575,0.41,[0.456 0.348 0.427],0.364
-wine_recognition,gaussian,alpa,0.559,0.381,[0.336 0.4   0.408],0.321
-wine_recognition,rf,prelim_smote,0.624,0.452,[0.427 0.46  0.47 ],0.419
-wine_recognition,rf,prelim_unif,0.679,0.511,[0.495 0.535 0.502],0.51
-wine_recognition,rf,prelim_gmm,0.71,0.555,[0.611 0.488 0.566],0.568
-wine_recognition,rf,alpa,0.67,0.513,[0.576 0.412 0.551],0.508
-wine_recognition,svm,prelim_smote,0.537,0.374,[0.413 0.322 0.386],0.295
-wine_recognition,svm,prelim_unif,0.557,0.38,[0.404 0.407 0.33 ],0.32
-wine_recognition,svm,prelim_gmm,0.574,0.402,[0.436 0.388 0.383],0.357
-wine_recognition,svm,alpa,0.569,0.399,[0.406 0.384 0.406],0.348
-wine_recognition,knn,prelim_smote,0.603,0.429,[0.473 0.447 0.367],0.398
-wine_recognition,knn,prelim_unif,0.512,0.338,[0.362 0.372 0.281],0.265
-wine_recognition,knn,prelim_gmm,0.585,0.414,[0.42  0.405 0.417],0.372
-wine_recognition,knn,alpa,0.514,0.336,[0.235 0.339 0.433],0.256
-wine_recognition,mlp,prelim_smote,0.492,0.33,[0.35  0.298 0.343],0.233
-wine_recognition,mlp,prelim_unif,0.542,0.372,[0.353 0.36  0.403],0.303
-wine_recognition,mlp,prelim_gmm,0.565,0.396,[0.437 0.338 0.412],0.35
-wine_recognition,mlp,alpa,0.557,0.388,[0.469 0.336 0.359],0.336
+tae,mlp,prelim_kde,0.456,0.273,[0.137 0.35  0.331],0.167
+titanic,logreg,prelim_smote,0.677,0.508,[0.462 0.553],0.361
+titanic,logreg,prelim_unif,0.674,0.505,[0.46  0.549],0.356
+titanic,logreg,prelim_gmm,0.656,0.486,[0.455 0.517],0.317
+titanic,logreg,prelim_kde,0.666,0.497,[0.457 0.536],0.339
+titanic,gaussian,prelim_smote,0.672,0.504,[0.469 0.538],0.354
+titanic,gaussian,prelim_unif,0.703,0.539,[0.499 0.579],0.417
+titanic,gaussian,prelim_gmm,0.655,0.481,[0.428 0.534],0.324
+titanic,gaussian,prelim_kde,0.678,0.51,[0.478 0.542],0.364
+titanic,rf,prelim_smote,0.866,0.763,[0.751 0.775],0.732
+titanic,rf,prelim_unif,0.825,0.702,[0.705 0.698],0.649
+titanic,rf,prelim_gmm,0.862,0.758,[0.748 0.767],0.725
+titanic,rf,prelim_kde,0.835,0.716,[0.708 0.725],0.67
+titanic,svm,prelim_smote,0.648,0.473,[0.412 0.533],0.294
+titanic,svm,prelim_unif,0.668,0.489,[0.41  0.568],0.332
+titanic,svm,prelim_gmm,0.643,0.473,[0.441 0.504],0.285
+titanic,svm,prelim_kde,0.618,0.446,[0.417 0.474],0.234
+titanic,knn,prelim_smote,0.62,0.448,[0.434 0.463],0.24
+titanic,knn,prelim_unif,0.597,0.424,[0.395 0.453],0.195
+titanic,knn,prelim_gmm,0.581,0.408,[0.384 0.432],0.163
+titanic,knn,prelim_kde,0.613,0.442,[0.457 0.426],0.226
+titanic,mlp,prelim_smote,0.557,0.386,[0.396 0.377],0.115
+titanic,mlp,prelim_unif,0.569,0.392,[0.335 0.449],0.144
+titanic,mlp,prelim_gmm,0.556,0.378,[0.445 0.311],0.106
+titanic,mlp,prelim_kde,0.563,0.389,[0.425 0.354],0.123
+tokyo1,logreg,prelim_smote,0.482,0.317,[0.295 0.339],-0.035
+tokyo1,logreg,prelim_unif,0.558,0.386,[0.407 0.365],0.115
+tokyo1,logreg,prelim_gmm,0.576,0.403,[0.38  0.426],0.152
+tokyo1,logreg,prelim_kde,0.636,0.465,[0.493 0.437],0.271
+tokyo1,gaussian,prelim_smote,0.527,0.356,[0.39  0.321],0.05
+tokyo1,gaussian,prelim_unif,0.524,0.355,[0.336 0.374],0.052
+tokyo1,gaussian,prelim_gmm,0.491,0.31,[0.414 0.205],-0.031
+tokyo1,gaussian,prelim_kde,0.518,0.344,[0.405 0.283],0.029
+tokyo1,rf,prelim_smote,0.619,0.409,[0.257 0.561],0.216
+tokyo1,rf,prelim_unif,0.643,0.474,[0.49  0.457],0.29
+tokyo1,rf,prelim_gmm,0.653,0.484,[0.46  0.507],0.303
+tokyo1,rf,prelim_kde,0.671,0.501,[0.452 0.549],0.337
+tokyo1,svm,prelim_smote,0.516,0.344,[0.291 0.397],0.033
+tokyo1,svm,prelim_unif,0.514,0.342,[0.294 0.391],0.028
+tokyo1,svm,prelim_gmm,0.601,0.426,[0.468 0.384],0.202
+tokyo1,svm,prelim_kde,0.562,0.377,[0.469 0.285],0.124
+tokyo1,knn,prelim_smote,0.53,0.33,[0.472 0.189],0.028
+tokyo1,knn,prelim_unif,0.527,0.326,[0.471 0.181],0.021
+tokyo1,knn,prelim_gmm,0.56,0.336,[0.524 0.147],0.08
+tokyo1,knn,prelim_kde,0.587,0.4,[0.497 0.303],0.155
+tokyo1,mlp,prelim_smote,0.504,0.334,[0.297 0.372],0.008
+tokyo1,mlp,prelim_unif,0.497,0.328,[0.296 0.361],-0.005
+tokyo1,mlp,prelim_gmm,0.556,0.372,[0.46  0.285],0.109
+tokyo1,mlp,prelim_kde,0.575,0.402,[0.425 0.38 ],0.149
+twonorm,logreg,prelim_smote,0.578,0.403,[0.363 0.444],0.162
+twonorm,logreg,prelim_unif,0.605,0.427,[0.367 0.487],0.218
+twonorm,logreg,prelim_gmm,0.582,0.41,[0.405 0.414],0.165
+twonorm,logreg,prelim_kde,0.596,0.424,[0.41  0.439],0.195
+twonorm,gaussian,prelim_smote,0.573,0.396,[0.342 0.451],0.153
+twonorm,gaussian,prelim_unif,0.565,0.39,[0.349 0.432],0.136
+twonorm,gaussian,prelim_gmm,0.576,0.404,[0.39  0.418],0.154
+twonorm,gaussian,prelim_kde,0.586,0.414,[0.39  0.437],0.176
+twonorm,rf,prelim_smote,0.585,0.411,[0.372 0.45 ],0.18
+twonorm,rf,prelim_unif,0.607,0.43,[0.376 0.484],0.226
+twonorm,rf,prelim_gmm,0.625,0.454,[0.455 0.454],0.252
+twonorm,rf,prelim_kde,0.593,0.422,[0.416 0.427],0.19
+twonorm,svm,prelim_smote,0.571,0.397,[0.359 0.436],0.15
+twonorm,svm,prelim_unif,0.587,0.412,[0.369 0.455],0.182
+twonorm,svm,prelim_gmm,0.588,0.416,[0.402 0.429],0.179
+twonorm,svm,prelim_kde,0.605,0.434,[0.417 0.451],0.215
+twonorm,knn,prelim_smote,0.575,0.403,[0.383 0.423],0.156
+twonorm,knn,prelim_unif,0.581,0.408,[0.395 0.422],0.166
+twonorm,knn,prelim_gmm,0.548,0.376,[0.386 0.367],0.096
+twonorm,knn,prelim_kde,0.562,0.376,[0.474 0.277],0.106
+twonorm,mlp,prelim_smote,0.608,0.437,[0.433 0.441],0.219
+twonorm,mlp,prelim_unif,0.587,0.412,[0.365 0.459],0.185
+twonorm,mlp,prelim_gmm,0.566,0.392,[0.349 0.435],0.142
+twonorm,mlp,prelim_kde,0.563,0.392,[0.382 0.401],0.129
+vehicle,logreg,prelim_smote,0.32,0.184,[0.112 0.154 0.223 0.248],0.107
+vehicle,logreg,prelim_unif,0.486,0.268,[0.188 0.202 0.424 0.256],0.207
+vehicle,logreg,prelim_gmm,0.307,0.179,[0.16  0.131 0.212 0.214],0.132
+vehicle,logreg,prelim_kde,0.321,0.182,[0.107 0.153 0.261 0.207],0.095
+vehicle,gaussian,prelim_smote,0.375,0.221,[0.26  0.131 0.127 0.366],0.187
+vehicle,gaussian,prelim_unif,0.503,0.283,[0.291 0.113 0.404 0.325],0.251
+vehicle,gaussian,prelim_gmm,0.382,0.235,[0.264 0.173 0.146 0.358],0.205
+vehicle,gaussian,prelim_kde,0.383,0.234,[0.245 0.158 0.197 0.335],0.189
+vehicle,rf,prelim_smote,0.425,0.275,[0.243 0.168 0.169 0.52 ],0.259
+vehicle,rf,prelim_unif,0.664,0.459,[0.412 0.364 0.577 0.482],0.508
+vehicle,rf,prelim_gmm,0.567,0.377,[0.29  0.27  0.377 0.571],0.421
+vehicle,rf,prelim_kde,0.532,0.336,[0.172 0.371 0.411 0.39 ],0.343
+vehicle,svm,prelim_smote,0.317,0.183,[0.143 0.144 0.237 0.208],0.093
+vehicle,svm,prelim_unif,0.469,0.28,[0.137 0.29  0.383 0.309],0.231
+vehicle,svm,prelim_gmm,0.412,0.24,[0.288 0.14  0.309 0.223],0.208
+vehicle,svm,prelim_kde,0.339,0.206,[0.124 0.211 0.24  0.251],0.11
+vehicle,knn,prelim_smote,0.417,0.25,[0.328 0.22  0.171 0.282],0.222
+vehicle,knn,prelim_unif,0.386,0.241,[0.25  0.191 0.165 0.359],0.182
+vehicle,knn,prelim_gmm,0.419,0.264,[0.255 0.303 0.268 0.228],0.229
+vehicle,knn,prelim_kde,0.428,0.264,[0.315 0.311 0.182 0.249],0.236
+vehicle,mlp,prelim_smote,0.257,0.146,[0.125 0.112 0.208 0.138],0.087
+vehicle,mlp,prelim_unif,0.479,0.25,[0.197 0.146 0.442 0.215],0.203
+vehicle,mlp,prelim_gmm,0.273,0.16,[0.107 0.128 0.211 0.195],0.1
+vehicle,mlp,prelim_kde,0.394,0.222,[0.143 0.192 0.36  0.195],0.171
+waveform_21,logreg,prelim_smote,0.707,0.543,[0.504 0.511 0.615],0.558
+waveform_21,logreg,prelim_unif,0.688,0.525,[0.515 0.456 0.604],0.534
+waveform_21,logreg,prelim_gmm,0.674,0.507,[0.562 0.538 0.42 ],0.503
+waveform_21,logreg,prelim_kde,0.627,0.452,[0.413 0.468 0.476],0.427
+waveform_21,gaussian,prelim_smote,0.627,0.409,[0.212 0.502 0.513],0.401
+waveform_21,gaussian,prelim_unif,0.561,0.365,[0.252 0.442 0.401],0.305
+waveform_21,gaussian,prelim_gmm,0.67,0.501,[0.489 0.511 0.503],0.485
+waveform_21,gaussian,prelim_kde,0.621,0.447,[0.43  0.476 0.434],0.404
+waveform_21,rf,prelim_smote,0.655,0.491,[0.53  0.427 0.517],0.48
+waveform_21,rf,prelim_unif,0.642,0.478,[0.496 0.421 0.517],0.461
+waveform_21,rf,prelim_gmm,0.65,0.485,[0.531 0.383 0.542],0.479
+waveform_21,rf,prelim_kde,0.641,0.477,[0.451 0.407 0.572],0.462
+waveform_21,svm,prelim_smote,0.663,0.478,[0.482 0.564 0.387],0.477
+waveform_21,svm,prelim_unif,0.649,0.456,[0.349 0.553 0.465],0.455
+waveform_21,svm,prelim_gmm,0.697,0.52,[0.394 0.545 0.622],0.539
+waveform_21,svm,prelim_kde,0.613,0.439,[0.397 0.37  0.549],0.418
+waveform_21,knn,prelim_smote,0.551,0.37,[0.466 0.366 0.278],0.312
+waveform_21,knn,prelim_unif,0.593,0.423,[0.391 0.426 0.451],0.379
+waveform_21,knn,prelim_gmm,0.572,0.394,[0.275 0.398 0.51 ],0.358
+waveform_21,knn,prelim_kde,0.577,0.384,[0.257 0.477 0.417],0.342
+waveform_21,mlp,prelim_smote,0.717,0.56,[0.601 0.57  0.508],0.565
+waveform_21,mlp,prelim_unif,0.7,0.531,[0.488 0.556 0.55 ],0.537
+waveform_21,mlp,prelim_gmm,0.707,0.543,[0.507 0.53  0.592],0.554
+waveform_21,mlp,prelim_kde,0.651,0.468,[0.356 0.458 0.59 ],0.467
+waveform_40,logreg,prelim_smote,0.764,0.617,[0.57  0.621 0.66 ],0.647
+waveform_40,logreg,prelim_unif,0.767,0.62,[0.607 0.594 0.659],0.649
+waveform_40,logreg,prelim_gmm,0.747,0.597,[0.55  0.617 0.623],0.622
+waveform_40,logreg,prelim_kde,0.715,0.556,[0.565 0.578 0.525],0.574
+waveform_40,gaussian,prelim_smote,0.77,0.623,[0.591 0.659 0.619],0.655
+waveform_40,gaussian,prelim_unif,0.695,0.517,[0.391 0.617 0.542],0.544
+waveform_40,gaussian,prelim_gmm,0.732,0.569,[0.578 0.647 0.481],0.597
+waveform_40,gaussian,prelim_kde,0.749,0.596,[0.572 0.649 0.566],0.624
+waveform_40,rf,prelim_smote,0.755,0.61,[0.555 0.637 0.638],0.632
+waveform_40,rf,prelim_unif,0.741,0.59,[0.526 0.629 0.614],0.612
+waveform_40,rf,prelim_gmm,0.757,0.609,[0.54  0.655 0.631],0.635
+waveform_40,rf,prelim_kde,0.824,0.701,[0.649 0.75  0.704],0.736
+waveform_40,svm,prelim_smote,0.732,0.579,[0.537 0.605 0.595],0.598
+waveform_40,svm,prelim_unif,0.784,0.644,[0.585 0.659 0.689],0.677
+waveform_40,svm,prelim_gmm,0.774,0.632,[0.588 0.684 0.623],0.661
+waveform_40,svm,prelim_kde,0.761,0.612,[0.625 0.591 0.621],0.64
+waveform_40,knn,prelim_smote,0.66,0.488,[0.492 0.562 0.411],0.488
+waveform_40,knn,prelim_unif,0.63,0.457,[0.462 0.511 0.398],0.443
+waveform_40,knn,prelim_gmm,0.639,0.468,[0.471 0.519 0.413],0.457
+waveform_40,knn,prelim_kde,0.668,0.502,[0.447 0.547 0.512],0.503
+waveform_40,mlp,prelim_smote,0.677,0.508,[0.55  0.518 0.457],0.512
+waveform_40,mlp,prelim_unif,0.708,0.548,[0.557 0.532 0.554],0.562
+waveform_40,mlp,prelim_gmm,0.645,0.469,[0.459 0.409 0.54 ],0.467
+waveform_40,mlp,prelim_kde,0.693,0.526,[0.565 0.503 0.509],0.535
+wine_recognition,logreg,prelim_smote,0.616,0.434,[0.524 0.455 0.322],0.416
+wine_recognition,logreg,prelim_unif,0.605,0.421,[0.507 0.396 0.361],0.397
+wine_recognition,logreg,prelim_gmm,0.58,0.395,[0.481 0.402 0.302],0.358
+wine_recognition,logreg,prelim_kde,0.536,0.365,[0.32  0.372 0.402],0.307
+wine_recognition,gaussian,prelim_smote,0.484,0.327,[0.304 0.3   0.376],0.204
+wine_recognition,gaussian,prelim_unif,0.601,0.43,[0.417 0.431 0.442],0.391
+wine_recognition,gaussian,prelim_gmm,0.565,0.384,[0.498 0.285 0.369],0.34
+wine_recognition,gaussian,prelim_kde,0.559,0.389,[0.467 0.28  0.419],0.348
+wine_recognition,rf,prelim_smote,0.572,0.39,[0.326 0.443 0.4  ],0.339
+wine_recognition,rf,prelim_unif,0.741,0.584,[0.626 0.597 0.528],0.609
+wine_recognition,rf,prelim_gmm,0.693,0.535,[0.642 0.519 0.444],0.534
+wine_recognition,rf,prelim_kde,0.636,0.469,[0.483 0.444 0.48 ],0.451
+wine_recognition,svm,prelim_smote,0.534,0.355,[0.392 0.37  0.302],0.272
+wine_recognition,svm,prelim_unif,0.546,0.374,[0.376 0.388 0.357],0.312
+wine_recognition,svm,prelim_gmm,0.579,0.393,[0.495 0.277 0.407],0.364
+wine_recognition,svm,prelim_kde,0.558,0.387,[0.417 0.321 0.423],0.342
+wine_recognition,knn,prelim_smote,0.6,0.414,[0.495 0.444 0.304],0.385
+wine_recognition,knn,prelim_unif,0.569,0.398,[0.352 0.432 0.41 ],0.349
+wine_recognition,knn,prelim_gmm,0.569,0.395,[0.39  0.416 0.378],0.343
+wine_recognition,knn,prelim_kde,0.585,0.415,[0.401 0.393 0.452],0.379
+wine_recognition,mlp,prelim_smote,0.529,0.351,[0.411 0.367 0.274],0.292
+wine_recognition,mlp,prelim_unif,0.559,0.386,[0.385 0.401 0.373],0.333
+wine_recognition,mlp,prelim_gmm,0.543,0.363,[0.441 0.375 0.274],0.314
+wine_recognition,mlp,prelim_kde,0.565,0.393,[0.414 0.394 0.371],0.343
