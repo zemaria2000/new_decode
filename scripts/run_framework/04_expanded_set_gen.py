@@ -1,0 +1,236 @@
+"""
+    After AE optimisation, it is possible to generate the expanded sets. Those will be:
+    - ess_opt - dataset generated using ESS for optimisation of the framework's hyperparameters (smaller than the final explanation set)
+    - ess_final - dataset generated using ESS for creating the final explanation set (larger than the optimisation set)
+    - sobol_test - dataset generated using Sobol sequences for testing the framework's performance on unseen data (larger than the optimisation set)
+"""
+
+import numpy as np
+import os
+import tqdm
+import yaml
+from decode_comparison.utils import load_configs, load_ds_info, load_processed_data, load_scaler, scale_data, set_global_seed, handle_args, encode_data, decode_data, get_logger, inverse_scale_data
+from decode_comparison.mixed_ae import prepare_data, transform_preds
+import argparse
+from keras.models import load_model
+from decode_comparison.ess import sobol_sampling, ess_sampling
+from typing import Union
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("-s", "--seed", type=int, required=True, help = "Seed for reproducibility")
+    parser.add_argument("-d", "--dataset", nargs = '+', help = "Whether to use a specific dataset or all", default = ['all'], type = str)
+
+    return parser.parse_args()
+
+def generate_ess_dataset(X,
+                          ds_info,
+                          scaler,
+                          require_encoding: bool,
+                          n_samples: int,
+                          encoder = None,
+                          n_background_samples: Union[int, float] = 0.05,
+                          background_method: str = 'random',
+                          seed: int = 42,
+                          **ess_kwargs):
+    """
+        Function to generate an ESS dataset.
+        Note that the ESS dataset will be returned in the encoded space if an encoder is necessary, to spare some time and resources when storing the dataset.
+    """
+
+    # define the number of background samples for the ESS sampling process
+    if isinstance(n_background_samples, float):
+        n_background_samples = min(int(n_background_samples * n_samples), len(X))
+    elif isinstance(n_background_samples, int):
+        n_background_samples = min(n_background_samples, len(X))
+
+    # in case we have a small dataset, without need for an encoding process
+    if not require_encoding:   # because its dimension is small enough to be handled by the ESS sampling process  
+
+        # 2.1. ESS sampling
+        scaled_ess_ds, _ = ess_sampling(X = trainX_scaled,
+                                     n_background_samples = n_background_samples,
+                                     background_method = background_method,
+                                     n_samples = n_samples,
+                                     seed = seed,
+                                     **ess_kwargs)
+
+        # 2.2. Handling numerical and categorical variables
+        if 'C' in ds_info.feature_types:
+            cat_feature_idx = [i for i, ft in enumerate(ds_info.feature_types) if ft == 'C']
+            # cat_samples
+            for i, ft in enumerate(cat_feature_idx):
+                n_categories = ds_info.n_cat_values[ft]
+                scaled_ess_ds[:, ft] = np.clip(
+                    np.floor(scaled_ess_ds[:, ft] * n_categories / (n_categories - 1)), 0, n_categories - 1).astype(np.int8)
+
+        # 2.3. Inverse scaling the ESS samples
+        ess_ds = inverse_scale_data(scaled_ess_ds, scaler, ds_info)
+
+        return ess_ds
+
+    # otherwise, in case we have to utilise the autoencoder
+    else:
+
+        # 3.1. Prepare the data for the autoencoder
+        ae_X, _ = prepare_data(trainX_scaled, ds_info, return_info = False)
+        # 3.2. Encode the data 
+        encoded_ae_X = encoder.predict(ae_X, verbose = 0)
+        # 3.3. ESS sampling in the latent space
+        ess_latent_ds, _ = ess_sampling(X = encoded_ae_X,
+                                     n_background_samples = n_background_samples,
+                                     background_method = background_method,
+                                     n_samples = n_samples,
+                                     seed = seed,
+                                     **ess_kwargs)
+
+        return ess_latent_ds
+
+
+def generate_sobol_dataset(X,
+                            ds_info,
+                            scaler,
+                            require_encoding: bool,
+                            n_samples: int,
+                            encoder = None,
+                            seed: int = 42,
+                            **sobol_params):
+
+    """
+        Function to generate a Sobol dataset.
+        Note that the Sobol dataset will be returned in the encoded space if an encoder is necessary, to spare some time and resources when storing the dataset.
+    """
+
+    # in case we have a small dataset, without need for an encoding process
+    if not require_encoding:
+
+        # Sampling the Sobol dataset
+        sobolX_scaled = sobol_sampling(X = X,
+                                n_samples = n_samples,
+                                seed = seed,
+                                **sobol_params)
+
+        # handle the categorical variables
+        if 'C' in ds_info.feature_types:
+            cat_feature_idx = [i for i, ft in enumerate(ds_info.feature_types) if ft == 'C']
+            # cat_samples
+            for ft in cat_feature_idx:
+                n_categories = ds_info.n_cat_values[ft]
+                sobolX_scaled[:, ft] = np.clip(
+                    np.floor(sobolX_scaled[:, ft] * n_categories / (n_categories - 1)), 0, n_categories - 1).astype(np.int8)
+
+        # 5. Inverse scaling the Sobol samples
+        sobolX = inverse_scale_data(sobolX_scaled, scaler, ds_info)
+
+        return sobolX
+
+    # otherwise, in case we have to utilise the autoencoder
+    else:
+
+        # 1. Prepare the data for the autoencoder
+        ae_X, _ = prepare_data(X, ds_info, return_info = False)
+        # 2. Encode the data 
+        encoded_ae_X = encoder.predict(ae_X, verbose = 0)
+
+        # 3. generate the sobol dataset directly on the latent space dimension
+        sobolX_latent = sobol_sampling(X = encoded_ae_X,
+                                n_samples = n_samples,
+                                seed = seed) 
+
+        return sobolX_latent
+
+
+if __name__ == '__main__':
+
+    args = parse_args()
+    set_global_seed(args.seed)
+
+    # initial configs
+    configs = load_configs()
+    logger = get_logger(__file__, logs_dir = configs.folders.logs)
+
+    # handle the arguments
+    args = handle_args(args = args, configs = configs)     
+
+    with open(os.path.join(configs.folders.data, 'require_encoding.yaml'), 'r') as file:
+        require_encoding_ds_list = yaml.load(file, Loader = yaml.FullLoader)
+
+    logger.info(f"Script started with seed: {args.seed}")
+
+    for ds_name in tqdm.tqdm(args.dataset, desc = 'Dataset'):
+
+        # base info
+        target_data_path = os.path.join(configs.folders.data, ds_name, f'seed_{args.seed}')
+        model_path = os.path.join(configs.folders.models, ds_name, f'seed_{args.seed}')
+
+        # Load the real data
+        _, _, trainX, trainY, _, _ = load_processed_data(ds_name, args.seed, configs.folders.data)
+        ds_info = load_ds_info(ds_name, args.seed, configs.folders.data)
+        scaler = load_scaler(ds_name, args.seed, configs.folders.data)
+        trainX_scaled = scale_data(trainX, scaler, ds_info)
+        # Load the fitted autoencoder (if necessary)
+        if ds_name in require_encoding_ds_list:
+            ae = load_model(os.path.join(model_path, 'autoencoder.keras'))
+            encoder = ae.get_layer('encoder')
+            logger.debug(f"Loaded autoencoder for dataset: {ds_name}")
+        else:
+            encoder = None
+        require_encoding = ds_name in require_encoding_ds_list
+        
+        target_data_path = os.path.join(configs.folders.data, ds_name, f'seed_{args.seed}')
+
+        ####################################################
+        ################### ESS datasets ###################
+        ####################################################
+        # ess_opt - smaller variation for optimisation of the framework's hyperparameters
+        # ess_fit - larger variation for creating the final explanation set
+
+        for ess_type in ['ess_opt', 'ess_fit']:
+
+            n_samples = configs.synth_ds_sizes[ess_type]
+            n_back_samples = int(configs.general.back_sample_split*n_samples)
+            if ess_type == 'ess_opt': 
+                seed = args.seed + 1
+            else:
+                seed = args.seed
+
+            # 2 specific cases -- the dataset can either require encoding or not, depending on the number of features
+            ess_ds = generate_ess_dataset(X = trainX_scaled,
+                                           ds_info = ds_info,
+                                           scaler = scaler,
+                                           require_encoding = require_encoding,
+                                           n_samples = n_samples,
+                                           n_background_samples = n_back_samples,
+                                           background_method = 'random',
+                                           encoder = encoder,
+                                           seed = seed)
+            logger.debug(f"Generated {ess_type} dataset for dataset {ds_name} with {n_samples} samples.")
+
+            # store the ESS dataset
+            np.save(os.path.join(target_data_path, f"{ess_type}_dataset.npy"), ess_ds.astype(np.float32), allow_pickle = True)
+            
+            logger.info(f"Stored {ess_type} dataset for dataset: {ds_name}.")
+
+
+        ####################################################
+        ################### Sobol dataset ##################
+        ####################################################
+
+        # Generate the Sobol dataset
+        sobol_dataset = generate_sobol_dataset(X = trainX_scaled,
+                                                ds_info = ds_info,
+                                                scaler = scaler,
+                                                require_encoding = require_encoding,
+                                                n_samples = configs.synth_ds_sizes['sobol_test'],
+                                                encoder = encoder,
+                                                seed = args.seed)
+        
+        logger.debug(f"Generated Sobol dataset for dataset {ds_name} with {configs.synth_ds_sizes['sobol_test']} samples.")
+
+        # store the Sobol dataset
+        np.save(os.path.join(target_data_path, f"sobol_dataset.npy"), sobol_dataset.astype(np.float32), allow_pickle = True)
+
+        logger.info(f"Stored Sobol dataset for dataset: {ds_name}.")
+
+    logger.info("Script finished\n\n\n\n")
+    
