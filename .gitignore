@@ -215,7 +215,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-
 # Some folders
 models/**
 !models/.gitkeep
@@ -224,10 +223,13 @@ others/**
 data/**
 !data/filtered_datasets.yaml
 !data/failed_datasets.yml
-|data/all_summary_stats.tsv
-# results/**
-# !results/.gitkeep
-figures/PREVIOUS_FIGS/**
+!data/all_summary_stats.tsv
+!data/require_encoding.yaml
+|data/.gitkeep
+results/**
+!results/.gitkeep
+figures/**
+!figures/.gitkeep
 logs/**
 !logs/.gitkeep
 optimisations/**
