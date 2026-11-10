@@ -6,7 +6,6 @@ import os
 import pandas as pd
 import numpy as np
 import joblib
-from keras.models import load_model
 from copy import deepcopy
 import argparse
 import tqdm
@@ -261,6 +260,7 @@ def load_ae_model(ds_name: str, seed: int, model_path: str):
     """
         Function to load the autoencoder model for a given dataset
     """
+    from keras.models import load_model
     model_path = os.path.join(model_path, ds_name, f"seed_{seed}")
     if not os.path.exists(os.path.join(model_path, 'ae.keras')):
         raise FileNotFoundError(f"Autoencoder model for dataset {ds_name} not found in path {model_path}.")
@@ -391,10 +391,10 @@ def batch_predict(model, X, batch_size: int = 5000, proba = False):
         X_batch = X[start:end]
         # Predict current batch
         if proba:
-            batch_y = model.predict_proba(X_batch)
+            batch_y = model.predict_proba(X_batch).astype(np.float32)
             dtype = np.float32
         else:
-            batch_y = model.predict(X_batch)
+            batch_y = model.predict(X_batch).astype(np.int16)
             dtype = np.int16
         # Allocate output based on the first batch
         if y is None:
@@ -410,7 +410,7 @@ def get_or_predict(model,
                    X: np.ndarray, 
                    npz_path: str | Path, 
                    batch_size: int = 5000, 
-                   dtype: np.dtype = np.int16,
+                   dtype: np.dtype = None,
                    proba: bool = False, 
                    logger: logging.Logger | None = None) -> np.ndarray:
     """
@@ -446,6 +446,11 @@ def get_or_predict(model,
 
     if logger:
         logger.info(f"Computing predictions for '{model_name}' on {X.shape[0]} samples (batch_size={batch_size})")
+
+    if dtype is None and not proba:
+        dtype = np.int16
+    elif dtype is None and proba:
+        dtype = np.float32
 
     preds = batch_predict(model = model, X = X, batch_size = batch_size, proba = proba).astype(dtype)
     all_preds[model_name] = preds

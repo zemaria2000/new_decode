@@ -2,26 +2,39 @@
     Contains multiple elements that allow to evaluate the performance of DECODE/other surrogates, including just simple metrics functions to overall tests used throguhout the project
 """
 
-from pathlib import Path
-import yaml
-from munch import Munch
-import logging
-import os
-import pandas as pd
 import numpy as np
-import joblib
-from keras.models import load_model
-from copy import deepcopy
 from sklearn.metrics import cohen_kappa_score, accuracy_score, f1_score, precision_score, recall_score, matthews_corrcoef
 from .utils import scale_data
-from sklearn.metrics import pairwise_distances
+from sklearn.metrics import pairwise_distances, mean_absolute_error, mean_squared_error, r2_score
 import gower
 from sklearn.neighbors import KNeighborsClassifier as KNN
-
 
 #######################################################################
 ####################### PERFORMANCE METRICS ###########################
 #######################################################################
+
+# Reconstruction error metrics for the autoencoder
+def reconstruction_error_metrics(y_true, y_pred):
+    """
+    Computes the reconstruction error metrics for the autoencoder.
+    Args:
+        y_true: The true values.
+        y_pred: The predicted values.
+    Returns:
+        A dictionary containing the reconstruction error metrics.
+    """
+
+    mae = mean_absolute_error(y_true, y_pred)
+    mse = mean_squared_error(y_true, y_pred)
+    rmse = np.sqrt(mse)
+    r2 = r2_score(y_true, y_pred)
+
+    return {
+        'mae': mae,
+        'mse': mse,
+        'rmse': rmse,
+        'r2': r2
+    }
 
 def calculate_performance_metrics(true_labels, predictions):
     """
@@ -164,19 +177,19 @@ def multiple_zone_fidelity_test(real_ds, synth_ds, synth_bb_preds, synth_surroga
     
     # 5.2. Dividing the Sobol test set into 5 quantile based groups
     quantiles = np.quantile(nearest_distances, q = [0, 0.2, 0.4, 0.6, 0.8, 1.0])
-    sobol_ds_groups = []
+    sobol_ds_groups = dict()
     for i in range(len(quantiles) - 1):
         mask = (nearest_distances >= quantiles[i]) & (nearest_distances < quantiles[i + 1]) if i != len(quantiles) - 2 else (nearest_distances >= quantiles[i]) & (nearest_distances <= quantiles[i + 1])
         group_indices = np.where(mask)[0]
-        sobol_ds_groups.append(group_indices)
+        sobol_ds_groups[f"zone_{i}"] = group_indices
 
     # 5.3. Evaluate fidelity within each group
-    per_group_fidelity = []
-    for group in sobol_ds_groups:
+    per_group_fidelity = dict()
+    for key, group in sobol_ds_groups.items():
         # Fidelity measurements
-        per_group_fidelity.append(fidelity_score(bb_preds = synth_bb_preds[group], surr_preds = synth_surrogate_preds[group]))
+        per_group_fidelity[key] = fidelity_score(bb_preds = synth_bb_preds[group], surr_preds = synth_surrogate_preds[group]).round(3)
 
-    return np.round(np.array(per_group_fidelity), 3)
+    return per_group_fidelity
 
 
 def neighbour_fidelity_test(synth_ds, scaler, synth_bb_preds, synth_surrogate_preds, ds_info, cat_feature_mask, min_proportion: float = 0.2, **knn_kwargs):

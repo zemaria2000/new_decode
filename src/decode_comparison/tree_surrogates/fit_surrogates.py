@@ -2,9 +2,6 @@
     Defining a set of methods to fit different surrogate model variations
 """
 
-# Moved imports to here to avoid issues with multiprocessing...
-from xml.parsers.expat import model
-
 from decode_comparison.utils import scale_data
 import numpy as np
 

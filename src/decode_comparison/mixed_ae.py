@@ -3,17 +3,12 @@
 """
 
 import numpy as np
-import pandas as pd
-import os
 # Neural networks and DL 
 import keras
-import keras.backend as K
-from keras import layers, models, regularizers, callbacks, activations, optimizers, losses, initializers
-from decode_comparison.utils import load_ae_hyperparams, load_configs, load_processed_data, load_ds_info, load_scaler, scale_data, inverse_scale_data
+from keras import layers, models, regularizers, callbacks, optimizers, losses, initializers
+from decode_comparison.utils import load_configs, load_processed_data, load_ds_info, load_scaler, scale_data
 import tensorflow as tf
 from sklearn.preprocessing import OneHotEncoder
-
-from decode_comparison.utils import load_ae_hyperparams
 
 
 # Function required to prepare data for the mixed autoencoder
