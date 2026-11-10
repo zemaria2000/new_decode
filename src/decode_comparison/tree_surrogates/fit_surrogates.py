@@ -8,16 +8,16 @@ from xml.parsers.expat import model
 from decode_comparison.utils import scale_data
 import numpy as np
 
-def _fit_dt_surrogate(trainX, trainY, hyperparams, seed):
+def _fit_dt_surrogate(trainX, bb_model_preds, hyperparams, seed):
     """
         Fit a Decision Tree surrogate model
     """
     from sklearn.tree import DecisionTreeClassifier
     dt_model = DecisionTreeClassifier(random_state = seed, **hyperparams)
-    dt_model.fit(trainX, trainY)
+    dt_model.fit(trainX, bb_model_preds)
     return dt_model
 
-def _fit_decode_surrogate(bb_model, trainX, trainY, scaler, ds_info, seed, hyperparams):
+def _fit_decode_surrogate(bb_model, trainX, bb_model_preds, bb_model_probs, scaler, ds_info, seed, hyperparams):
     """
         Fit a DECODE surrogate model
     """
@@ -25,7 +25,8 @@ def _fit_decode_surrogate(bb_model, trainX, trainY, scaler, ds_info, seed, hyper
     decode_model = ClassificationTree(model = bb_model,
                                       scalerX = scaler,
                                       dataset = trainX,
-                                      targets = trainY,
+                                      targets = bb_model_preds,
+                                      target_probs = bb_model_probs,
                                       feature_types = ds_info.feature_types,
                                       feature_names = ds_info.feature_names,
                                       seed = seed,
@@ -94,6 +95,8 @@ def fit_model(model_name: str,
               bb_model,
               trainX: np.ndarray,
               trainY: np.ndarray,
+              bb_model_preds: np.ndarray,
+              bb_model_probs: np.ndarray,
               scaler,
               ds_info,
               seed,
@@ -105,7 +108,7 @@ def fit_model(model_name: str,
             - model_name (str): the name of the surrogate model to fit
             - bb_model: the black-box model to be explained (already fitted)
             - trainX (np.ndarray): the training data to fit the surrogate model (not normalised)
-            - trainY (np.ndarray): the training labels to fit the surrogate model (should be the black-box model preds)
+            - trainY (np.ndarray): the training labels from the dataset (could be the original labels if using the real dataset, or none if using a synthetic dataset)
             - scaler: the scaler used to normalise the data (used for DECODE)
             - ds_info: the dataset info object created for the current repository
             - seed: the random seed used for reproducibility
@@ -113,7 +116,7 @@ def fit_model(model_name: str,
             - dt_hyperparams: the hyperparameters for the Decision Tree model (used for PRELIM and ALPA, otherwise it can be None)
     """
 
-    if model_name.lower() not in ['dt', 'decode', 'trepan', 'prelim', 'alpa', 'bat', 'decode_unlimited', 'decode_optimised']:
+    if model_name.lower() not in ['dt', 'decode', 'trepan', 'prelim_kde', 'prelim_unif', 'prelim_gmm', 'prelim_smote', 'alpa', 'bat', 'decode_unl', 'decode_opt']:
         raise ValueError(f"Model name {model_name} is not supported. Please choose from ['dt', 'decode', 'trepan', 'prelim', 'alpa', 'bat'].")
     
     # Create auxiliary variables if required
@@ -123,16 +126,22 @@ def fit_model(model_name: str,
     # Scaling the data
     trainX_scaled = scale_data(trainX, scaler = scaler, ds_info = ds_info)
 
+    # DT - should be trained on the labels from the black-box model
     if model_name.lower() == 'dt':
-        return _fit_dt_surrogate(trainX, trainY, method_hyperparams, seed)
-    if model_name.lower() in ['decode', 'decode_unlimited', 'decode_optimised']:
-        return _fit_decode_surrogate(bb_model, trainX, trainY, scaler, ds_info, seed, method_hyperparams)
+        return _fit_dt_surrogate(trainX, bb_model_preds, method_hyperparams, seed)
+    # DECODE - should be trained on the black-box labels + probs
+    if 'decode' in model_name.lower():
+        return _fit_decode_surrogate(bb_model, trainX, bb_model_preds, bb_model_probs, scaler, ds_info, seed, method_hyperparams)
+    # TREPAN - it does not actually require a y val, as it will continuously query the black-box model. We provide it anyway
     if model_name.lower() == 'trepan':
         return _fit_trepan(bb_model, trainX_scaled, trainY, seed, cat_feature_idxs, method_hyperparams)
-    if model_name.lower() == 'prelim':
+    # PRELIM uses the real labels from the dataset, and it then generates new sets of points which will be labelled by the black-box model
+    if 'prelim' in model_name.lower():
         return _fit_prelim(bb_model, trainX_scaled, trainY, seed, dt_hyperparams, method_hyperparams)
+    # ALPA does not require labels from the dataset
     if model_name.lower() == 'alpa':
         return _fit_alpa(bb_model, trainX_scaled, seed, cat_feature_idxs, dt_hyperparams, method_hyperparams)
+    # Similar to TREPAN, BAT will continuously query the black-box model. Nonetheless, for validation purposes, and if using 'original' mode, it will also require the original dataset labels
     if model_name.lower() == 'bat':
         return _fit_bat(bb_model, trainX_scaled, trainY, seed, cat_feature_idxs, method_hyperparams)
 
@@ -146,7 +155,7 @@ def extract_complexity_info(surr_model_name: str,
         Function that will extract all relevant complexity-related information from a fitted surrogate model
     """
 
-    if surr_model_name.lower() in ['dt', 'prelim', 'alpa']:
+    if surr_model_name.lower() in ['dt', 'alpa'] or surr_model_name.lower() in ['prelim_kde', 'prelim_unif', 'prelim_gmm', 'prelim_smote']:
         if surr_model_name.lower() == 'alpa':
             tree = surr_model.rule_model_.tree_
         else:
@@ -230,7 +239,7 @@ def extract_complexity_info(surr_model_name: str,
         # 2. total number of processed samples
         total_samples = total_nodes * surr_model.ns_ + surr_model.X_original_.shape[0]  # NOTE: For each node, BAT creates ns_ synthetic samples. We also have the original sapmles that were used to fit the model!
 
-    elif surr_model_name.lower() in ['decode', 'decode_unlimited', 'decode_optimised']:
+    elif 'decode' in surr_model_name.lower():
 
         n_leaves = np.sum(np.array(surr_model.LEAF) == 1)
         total_nodes = len(surr_model.LEAF)
