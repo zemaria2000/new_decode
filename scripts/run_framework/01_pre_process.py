@@ -151,7 +151,9 @@ if __name__ == '__main__':
     configs = load_configs()
     args = handle_args(args = args, configs = configs)
 
-    logger = get_logger(__file__, logs_dir = configs.folders.logs)
+    log_dir = os.path.join(configs.folders.logs, "run_framework")
+    os.makedirs(log_dir, exist_ok = True)
+    logger = get_logger(__file__, logs_dir = log_dir)
     logger.info(f"Script started with seed: {args.seed}")
     logger.info("Starting pre-processing...")
 

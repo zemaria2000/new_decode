@@ -27,7 +27,9 @@ if __name__ == '__main__':
 
     # initial configs
     configs = load_configs()
-    logger = get_logger(__file__, logs_dir = configs.folders.logs)
+    log_dir = os.path.join(configs.folders.logs, "run_framework")
+    os.makedirs(log_dir, exist_ok = True)
+    logger = get_logger(__file__, logs_dir = log_dir)
 
     # handle the arguments
     args = handle_args(args = args, configs = configs)
