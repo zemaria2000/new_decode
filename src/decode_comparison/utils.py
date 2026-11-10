@@ -8,6 +8,8 @@ import numpy as np
 import joblib
 from keras.models import load_model
 from copy import deepcopy
+import argparse
+import tqdm
 
 def load_configs():
     """
@@ -27,6 +29,55 @@ def load_configs():
     
     return configs
 
+def handle_args(args: argparse.Namespace, 
+                configs,
+                ds_list: list = None,
+                model_list: list = None):
+    """
+        Function to handle the command line arguments and set the global seed for reproducibility.
+    """
+
+    args = deepcopy(args)
+
+    model_list = model_list if model_list is not None else list(base_bb_models(seed = 1).keys())
+    ds_list = ds_list if ds_list is not None else yaml.safe_load(open(os.path.join(configs.folders.data, 'final_datasets.yaml'), 'r'))
+    surr_list = ['dt', 'decode', 'decode_opt', 'decode_unl', 'trepan', 'prelim_kde', 'prelim_unif', 'prelim_smote', 'prelim_gmm', 'alpa', 'bat']
+
+    # handling model arguments
+    if hasattr(args, 'model'):
+        if args.model != ['all']:
+            for model in args.model:
+                if model not in model_list:
+                    raise ValueError(f"Model {model} not found in the list of models to use. Please check the name and try again.")
+            args.model = args.model
+        else:
+            args.model = model_list
+
+    # handling dataset arguments (exactly the same principle, just a different list)
+    if hasattr(args, 'dataset'):
+        if args.dataset != ['all']:
+            for dataset in args.dataset:
+                if dataset not in ds_list:
+                    raise ValueError(f"Dataset {dataset} not found in the list of datasets to use. Please check the name and try again.")
+            args.dataset = args.dataset
+        else:
+            args.dataset = ds_list
+
+    # handling dataset arguments (exactly the same principle, just a different list)
+    if hasattr(args, 'surrogate'):
+        if args.surrogate != ['all']:
+            for surrogate in args.surrogate:
+                if surrogate not in ['dt', 'trepan', 'prelim_kde', 'prelim_unif', 'prelim_smote', 'prelim_gmm', 'alpa', 'bat', 'decode', 'decode_opt', 'decode_unl']:
+                    raise ValueError(f"Surrogate {surrogate} not found in the list of surrogates to use. Please check the name and try again.")
+            args.surrogate = args.surrogate
+        else:
+            args.surrogate = ['dt', 'trepan', 'prelim_kde', 'prelim_unif', 'prelim_smote', 'prelim_gmm', 'alpa', 'bat', 'decode', 'decode_opt', 'decode_unl']
+
+    return args
+
+def set_global_seed(seed: int):
+    import keras
+    keras.utils.set_random_seed(seed)
 
 def get_logger(
     script_file: str,
@@ -51,7 +102,7 @@ def get_logger(
     logs_path.mkdir(parents=True, exist_ok=True)
 
     logger = logging.getLogger(script_name)
-    logger.setLevel(logging.INFO)
+    logger.setLevel(logging.DEBUG)
     logger.propagate = False
 
     # Prevent duplicate handlers if get_logger() is called more than once
@@ -97,7 +148,7 @@ def set_logging_config(level = logging.INFO,
 ####################### LOAD PRE-PROCESSED DATA #######################
 #######################################################################
 
-def load_processed_data(ds_name: str, data_path: str):
+def load_processed_data(ds_name: str, seed: int, data_path: str):
     """
         Function to load the pre-processed data from the path and return the data and labels as the dataframe
         Args:
@@ -105,7 +156,7 @@ def load_processed_data(ds_name: str, data_path: str):
             - processed_data_path (str): path to the folder where the pre-processed datasets are stored
     """
 
-    path = os.path.join(data_path, ds_name)
+    path = os.path.join(data_path, ds_name, f"seed_{seed}")
     try:
         data = np.load(os.path.join(path, 'data.npz'), allow_pickle = True)
     except Exception as e:
@@ -116,22 +167,22 @@ def load_processed_data(ds_name: str, data_path: str):
     testX, testY = data['testX'], data['testY']
     return original_data, labels, trainX, trainY, testX, testY
 
-def load_ds_info(ds_name: str, data_path: str):
+def load_ds_info(ds_name: str, seed: int, data_path: str):
     """
         Function to load the dataset information from the info.yaml file and return it as a Munch object
     """
-    info_path = os.path.join(data_path, ds_name)
+    info_path = os.path.join(data_path, ds_name, f"seed_{seed}")
     if not os.path.exists(os.path.join(info_path, 'info.yaml')):
         raise FileNotFoundError(f"Info file for dataset {ds_name} not found in path {data_path}.")
     with open(os.path.join(info_path, 'info.yaml'), 'r') as file:
         ds_info = Munch.fromDict(yaml.safe_load(file))
     return ds_info
 
-def load_scaler(ds_name: str, data_path: str):
+def load_scaler(ds_name: str, seed: int, data_path: str):
     """
         Small function to load the scaler used for the normalisation of the dataset
     """
-    scaler_path = os.path.join(data_path, ds_name)
+    scaler_path = os.path.join(data_path, ds_name, f"seed_{seed}")
     # NOTE: if scaler is not found, return None
     if not os.path.exists(os.path.join(scaler_path, 'scaler.pkl')):
         return None
@@ -188,12 +239,12 @@ def decode_data(decoder, encoded_X):
     """
     return decoder.predict(encoded_X)
 
-def load_ae_hyperparams(configs, ds_name: str, path = None):
+def load_ae_hyperparams(configs, ds_name: str, seed: int, path = None):
     """
         Function that simply loads the hyperparameters for the optimised autoencoder (it has a small detail regarding separating the batch size from the rest of the hyperparameters)
     """
     if path is None:
-        path = os.path.join(configs.folders.optimisations, 'autoencoders', ds_name, 'hyperparams.yaml')
+        path = os.path.join(configs.folders.optimisations, 'autoencoders', ds_name, f"seed_{seed}", 'hyperparams.yaml')
 
     try:
         with open(path, 'r') as f:
@@ -206,16 +257,36 @@ def load_ae_hyperparams(configs, ds_name: str, path = None):
 
     return hyperparams, batch_size
 
-def load_ae_model(ds_name: str, model_path: str):
+def load_ae_model(ds_name: str, seed: int, model_path: str):
     """
         Function to load the autoencoder model for a given dataset
     """
-    model_path = os.path.join(model_path, 'autoencoders', ds_name)
-    if not os.path.exists(os.path.join(model_path, 'ae_model.keras')):
+    model_path = os.path.join(model_path, ds_name, f"seed_{seed}")
+    if not os.path.exists(os.path.join(model_path, 'ae.keras')):
         raise FileNotFoundError(f"Autoencoder model for dataset {ds_name} not found in path {model_path}.")
     else:
-        ae_model = load_model(os.path.join(model_path, 'ae_model.keras'))
+        ae_model = load_model(os.path.join(model_path, 'ae.keras'))
         return ae_model
+
+def transform_synth_datasets(synth_set: np.ndarray,
+                             ds_info,
+                             scaler,
+                             require_encoding: bool,
+                             decoder = None):
+    """
+        Given that the datasets are either stored in their final un-scaled format (if no encoder is needed) or in their encoded format (if an encoder is needed), this function will transform the datasets to their final un-scaled format, ready to be used for the optimisation process.
+    """
+    if require_encoding:
+        from .mixed_ae import transform_preds
+        # decode the dataset
+        decoded_synth_set = decoder.predict(synth_set)
+        # transform the preds back to the original format (espcieally for categorical dataset)
+        scaled_synth_set = transform_preds(decoded_synth_set, ds_info)
+        # Put the set in the original space (inverse scaling)
+        final_synth_set = inverse_scale_data(scaled_synth_set, scaler = scaler, ds_info = ds_info)
+        return final_synth_set
+
+    return synth_set
 
 #######################################################################
 ########################## BASELINE MODELS ############################
@@ -240,6 +311,7 @@ def base_bb_models(seed: int = 42):
     bb_models = {
             'logreg': LogisticRegression(max_iter = 500,
                                                     class_weight = 'balanced',
+                                                    random_state = seed
                                                     ),
             'gaussian': GaussianNB(),
             # 'dt': DecisionTreeClassifier(criterion = 'gini',
@@ -247,13 +319,16 @@ def base_bb_models(seed: int = 42):
                                                 # max_depth = 3),
             'rf': RandomForestClassifier(n_estimators = 100,
                                                 criterion = 'gini',
-                                                max_depth = 3,
+                                                max_depth = 5,
+                                                random_state = seed
             ),
             'svm': SVC(class_weight = 'balanced',
-                       probability = True),
+                       probability = True,
+                       random_state = seed),
             'knn': KNeighborsClassifier(algorithm = 'auto'),
             'mlp': MLPClassifier(max_iter = 500,
-                                 n_iter_no_change = 10
+                                 n_iter_no_change = 10,
+                                 random_state = seed
             ),
             # 'dummy': DummyClassifier(strategy = 'uniform', random_state = seed)
     }
@@ -261,9 +336,9 @@ def base_bb_models(seed: int = 42):
     return bb_models
 
 
-def load_baseline_hyperparams(configs, ds_name: str, model_name: str, path = None):
+def load_baseline_hyperparams(configs, ds_name: str, model_name: str, seed: int, path = None):
     if path is None:
-        path = os.path.join(configs.folders.optimisations, 'baseline', ds_name, model_name, 'hyperparams.yaml')
+        path = os.path.join(configs.folders.optimisations, 'baseline', ds_name, f"seed_{seed}", model_name,'hyperparams.yaml')
     try:
         with open(path, 'r') as f:
             hyperparams = Munch.fromDict(yaml.safe_load(f)).hyperparams
@@ -272,11 +347,11 @@ def load_baseline_hyperparams(configs, ds_name: str, model_name: str, path = Non
 
     return hyperparams
 
-def load_bb_model(ds_name: str, model_name: str, model_path: str):
+def load_bb_model(ds_name: str, model_name: str, seed: int, model_path: str):
     """
         Function to load the black-box model for a given dataset
     """
-    model_path = os.path.join(model_path, 'baseline', ds_name)
+    model_path = os.path.join(model_path, ds_name, f"seed_{seed}")
     if not os.path.exists(os.path.join(model_path, f'{model_name}.joblib')):
         raise FileNotFoundError(f"Black-box model for dataset {ds_name} not found in path {model_path}.")
     else:
@@ -304,16 +379,96 @@ def fit_bb_model(ds_name: str,
         return base_model
 
 
+def batch_predict(model, X, batch_size: int = 5000, proba = False):
+    """
+        Function to predict the labels of the data in batches to avoid memory issues
+    """
+    y = None
+
+    for start in tqdm.tqdm(range(0, X.shape[0], batch_size), desc = "Batch Predicting", unit = "batch"
+    ):
+        end = min(start + batch_size, X.shape[0])
+        X_batch = X[start:end]
+        # Predict current batch
+        if proba:
+            batch_y = model.predict_proba(X_batch)
+            dtype = np.float32
+        else:
+            batch_y = model.predict(X_batch)
+            dtype = np.int16
+        # Allocate output based on the first batch
+        if y is None:
+            y = np.empty((X.shape[0], *batch_y.shape[1:]), dtype=dtype)
+        # Store predictions
+        y[start:end] = batch_y
+
+    return y
+
+
+def get_or_predict(model, 
+                   model_name: str, 
+                   X: np.ndarray, 
+                   npz_path: str | Path, 
+                   batch_size: int = 5000, 
+                   dtype: np.dtype = np.int16,
+                   proba: bool = False, 
+                   logger: logging.Logger | None = None) -> np.ndarray:
+    """
+    Retrieves predictions for `model_name` from a compressed .npz archive if available.
+    Otherwise, computes predictions via `batch_predict`, adds/updates them in the .npz archive, and returns the predicted labels.
+
+    Args:
+        model: Fitted black-box model implementing a `.predict()` method.
+        model_name: Name of the model (key in the .npz archive).
+        X: Input samples array of shape (N, ...).
+        npz_path: File path to the .npz archive.
+        batch_size: Batch size for `batch_predict` (default: 5000).
+        proba: Whether to return prediction probabilities (default: False).
+        dtype: Data type for storing predicted labels (default: np.int64).
+        logger: Optional logger for info/debug messages.
+
+    Returns:
+        np.ndarray: Predicted labels for X.
+    """
+    npz_path = str(npz_path)
+    if not npz_path.endswith(".npz"):
+        npz_path += ".npz"
+
+    all_preds = {}
+    if os.path.exists(npz_path):
+        with np.load(npz_path) as data:
+            if model_name in data.files:
+                if logger:
+                    logger.debug(f"Loaded cached predictions for '{model_name}' from {npz_path}")
+                return data[model_name]
+            # Load existing predictions to preserve them when updating the archive
+            all_preds = {k: data[k] for k in data.files}
+
+    if logger:
+        logger.info(f"Computing predictions for '{model_name}' on {X.shape[0]} samples (batch_size={batch_size})")
+
+    preds = batch_predict(model = model, X = X, batch_size = batch_size, proba = proba).astype(dtype)
+    all_preds[model_name] = preds
+
+    os.makedirs(os.path.dirname(os.path.abspath(npz_path)), exist_ok=True)
+    np.savez_compressed(npz_path, **all_preds)
+    if logger:
+        logger.debug(f"Saved predictions for '{model_name}' to {npz_path}")
+
+    return preds
+
+
+
 #######################################################################
 ######################### DECODE FUNCTIONS ############################
 #######################################################################
 
-def load_decode_hyperparams(configs, ds_name: str, model_name: str, path = None):
+def load_decode_hyperparams(configs, ds_name: str, seed: int, model_name: str, path = None):
     """
         Function that simply loads the hyperparameters for the optimised DECODE model (it has a small detail regarding separating the batch size from the rest of the hyperparameters)
     """
     if path is None:
-        path = os.path.join(configs.folders.optimisations, 'decode', ds_name, model_name, 'hyperparams.yaml')
+        path = os.path.join(configs.folders.optimisations, 'decode', ds_name, f"seed_{seed}", model_name, 'hyperparams.yaml')
 
     # If the path exists, load the hyperparams. Otherwise, we'll just use the default ones
     try:
