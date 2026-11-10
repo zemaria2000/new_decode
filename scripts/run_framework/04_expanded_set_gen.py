@@ -189,7 +189,13 @@ if __name__ == '__main__':
 
         for ess_type in ['ess_opt', 'ess_fit']:
 
-            n_samples = configs.synth_ds_sizes[ess_type]
+            # Defining the number of samples for each synthetic dataset
+            if require_encoding:
+                n_samples = configs.synth_ds_sizes.dim5[ess_type]
+            else:
+                dataset_n_dims = trainX_scaled.shape[1]
+                n_samples = configs.synth_ds_sizes[f"dim{dataset_n_dims}"][ess_type]
+
             n_back_samples = int(configs.general.back_sample_split*n_samples)
             if ess_type == 'ess_opt': 
                 seed = args.seed + 1
@@ -219,15 +225,20 @@ if __name__ == '__main__':
         ####################################################
 
         # Generate the Sobol dataset
+        if require_encoding:
+            n_samples = configs.synth_ds_sizes.dim5['sobol_test']
+        else:
+            dataset_n_dims = trainX_scaled.shape[1]
+            n_samples = configs.synth_ds_sizes[f"dim{dataset_n_dims}"]['sobol_test']
         sobol_dataset = generate_sobol_dataset(X = trainX_scaled,
                                                 ds_info = ds_info,
                                                 scaler = scaler,
                                                 require_encoding = require_encoding,
-                                                n_samples = configs.synth_ds_sizes['sobol_test'],
+                                                n_samples = n_samples,
                                                 encoder = encoder,
                                                 seed = args.seed)
         
-        logger.debug(f"Generated Sobol dataset for dataset {ds_name} with {configs.synth_ds_sizes['sobol_test']} samples.")
+        logger.debug(f"Generated Sobol dataset for dataset {ds_name} with {n_samples} samples.")
 
         # store the Sobol dataset
         np.save(os.path.join(target_data_path, f"sobol_dataset.npy"), sobol_dataset.astype(np.float32), allow_pickle = True)
