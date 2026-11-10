@@ -3,8 +3,7 @@
     Note that only datasets with lower than a specific number of features will be attributed with an autoencoder, just to reduce the size of the latent space. The threshold is set in the configs file
 """
 
-
-
+import logging
 import numpy as np
 import os
 import pandas as pd
@@ -12,12 +11,11 @@ import yaml
 from munch import Munch
 from sklearn import metrics
 import optuna
-optuna.logging.set_verbosity(optuna.logging.INFO)
 from ..utils import load_configs, make_serializable, load_processed_data, load_processed_data, load_ds_info, load_scaler, scale_data, base_bb_models
 from sklearn.model_selection import train_test_split
 from copy import deepcopy
 import warnings
-warnings.filterwarnings("ignore", module="sklearn")
+warnings.filterwarnings("ignore", module = "sklearn")
 
 
 # Early stopping callback for optuna studies
@@ -58,8 +56,10 @@ class OptBaseline:
     def __init__(self, 
                  ds_name: str,
                  model_name: str,
+                 seed: int,
                  obj_function: str = None,
-                 opt_direction: str = 'maximize'):
+                 opt_direction: str = 'maximize',
+                 logger = None):
         """  
             Args:
                 - model_name (str): name of the baseline model to be optimised
@@ -70,23 +70,26 @@ class OptBaseline:
         self.ds_name = ds_name
         self.model_name = model_name
         self.opt_direction = opt_direction
+        self.seed = seed
+        self.logger = logger if logger is not None else logging.getLogger(__name__)
 
         # Load the data
-        _, _, optX, optY, _, _ = load_processed_data(ds_name = self.ds_name, data_path = self.configs.folders.data)
+        _, _, optX, optY, _, _ = load_processed_data(ds_name = self.ds_name, seed = self.seed, data_path = self.configs.folders.data)
 
         # Load the scaler and dataset info
-        self.scaler = load_scaler(ds_name = self.ds_name, data_path = self.configs.folders.data)
-        self.ds_info = load_ds_info(ds_name = self.ds_name, data_path = self.configs.folders.data)
+        self.scaler = load_scaler(ds_name = self.ds_name, seed = self.seed, data_path = self.configs.folders.data)
+        self.ds_info = load_ds_info(ds_name = self.ds_name, seed = self.seed, data_path = self.configs.folders.data)
+
+        # Setting up the base model
+        base_models = base_bb_models(seed = self.seed)
+        self.base_model = base_models[self.model_name]
 
         # Split the data into training and testing (validation) sets for evaluation during optimisation
-        trainX, testX, self.trainY, self.testY = train_test_split(optX, optY, test_size = 0.1, random_state = self.configs.general.seed)        
+        trainX, testX, self.trainY, self.testY = train_test_split(optX, optY, test_size = 0.1, random_state = self.seed)        
 
         # Scale the data
         self.trainX = scale_data(trainX, self.scaler, self.ds_info)
         self.testX = scale_data(testX, self.scaler, self.ds_info)
-
-        # Loading the base models as well
-        self.base_models = base_bb_models(seed = self.configs.general.seed)
 
         if obj_function is not None:
             self.obj_function_name = obj_function.strip().lower().replace(" ", "_") # NOTE: Check the compatible name in https://scikit-learn.org/stable/modules/model_evaluation.html
@@ -94,7 +97,17 @@ class OptBaseline:
             self.obj_function_name = 'matthews_corrcoef'
         self.obj_function = getattr(metrics, self.obj_function_name)
 
-
+    # Callback for logging purposes
+    def log_trial(self, study, trial):
+        if trial.state == optuna.trial.TrialState.COMPLETE:
+            self.logger.debug(
+                f"Trial {trial.number} completed | "
+                f"Value: {trial.value:.6f} | Best: {study.best_value:.6f}"
+            )
+        else:
+            self.logger.warning(
+                f"Trial {trial.number} ended with state: {trial.state.name}"
+            )
 
     def generate_hyperparams(self, trial):
         """ 
@@ -152,7 +165,7 @@ class OptBaseline:
             'solver': solver,
             'penalty': penalty,
             'C': c,
-            'random_state': self.configs.general.seed,
+            'random_state': self.seed,
             'l1_ratio': l1_ratio,
         }
 
@@ -173,7 +186,7 @@ class OptBaseline:
             "C": c,
             "kernel": kernel,
             "class_weight": "balanced",
-            "random_state": self.configs.general.seed,
+            "random_state": self.seed,
         }
 
         if kernel == "rbf":
@@ -239,7 +252,7 @@ class OptBaseline:
             'alpha': alpha,
             'learning_rate_init': learning_rate_init,
             'max_iter': 500,
-            'random_state': self.configs.general.seed,
+            'random_state': self.seed,
             'batch_size': batch_size,
             'early_stopping': early_stopping,
             'n_iter_no_change': 10
@@ -250,27 +263,6 @@ class OptBaseline:
         var_smoothing = trial.suggest_float('var_smoothing', 1e-10, 1e-5, log = True)
         hyperparams = {
             'var_smoothing': var_smoothing
-        }
-        return hyperparams
-
-    def _generate_hyperparams_dt(self, trial):
-        criterion = trial.suggest_categorical('criterion', ['gini', 'log_loss'])
-        max_depth = trial.suggest_int('max_depth', 2, 15)
-        min_samples_split = trial.suggest_categorical('min_samples_split', [2, 5, 10])
-        min_samples_leaf = trial.suggest_int("min_samples_leaf", 1, 10)
-        max_features = trial.suggest_categorical("max_features", ["sqrt", "log2", None])
-        splitter = trial.suggest_categorical("splitter", ["best", "random"])
-        class_weight = 'balanced'
-        trial.set_user_attr('class_weight', class_weight)
-        hyperparams = {
-            'criterion': criterion,
-            'max_depth': max_depth,
-            'min_samples_split': min_samples_split,
-            'class_weight': class_weight,
-            'random_state': self.configs.general.seed,
-            'min_samples_leaf': min_samples_leaf,
-            'max_features': max_features,
-            'splitter': splitter
         }
         return hyperparams
     
@@ -289,7 +281,7 @@ class OptBaseline:
             'max_depth': max_depth,
             'min_samples_split': min_samples_split,
             'class_weight': class_weight,
-            'random_state': self.configs.general.seed,
+            'random_state': self.seed,
             'min_samples_leaf': min_samples_leaf,
             'max_features': max_features
         }
@@ -309,7 +301,7 @@ class OptBaseline:
         
         # Fitting the model with the current hyperparams
         try:
-            model = deepcopy(self.base_models[self.model_name])
+            model = deepcopy(self.base_model)
             model.set_params(**hyperparams)
             model.fit(self.trainX, self.trainY)
             # Evaluating the predictions
@@ -334,13 +326,13 @@ class OptBaseline:
         """
         
         self.study = optuna.create_study(direction = self.opt_direction, 
-                                         sampler = optuna.samplers.TPESampler(seed = self.configs.general.seed, warn_independent_sampling = False),
+                                         sampler = optuna.samplers.TPESampler(seed = self.seed, warn_independent_sampling = False),
                                          pruner = optuna.pruners.MedianPruner(n_startup_trials = 10, n_warmup_steps = 5, interval_steps = 10),
                                          load_if_exists = False)
         self.study.optimize(self.objective, 
                             n_trials = kwargs.get('n_trials', self.configs.baseline_models.opt.n_trials),
                             n_jobs = 1, 
-                            callbacks = [EarlyStoppingCallback(patience = self.configs.baseline_models.opt.patience)])
+                            callbacks = [EarlyStoppingCallback(patience = self.configs.baseline_models.opt.patience), self.log_trial])
 
 
     def store_opt_results(self, store_params: bool = True):
@@ -364,7 +356,7 @@ class OptBaseline:
         df.rename(columns = {'index': 'trial_no'}, inplace = True)
 
         # Storing the df in the specific folder
-        target_folder_name = os.path.join(self.configs.folders.optimisations, 'baseline', self.ds_name, self.model_name)
+        target_folder_name = os.path.join(self.configs.folders.optimisations, 'baseline', self.ds_name, f"seed_{self.seed}", self.model_name)
         os.makedirs(target_folder_name, exist_ok = True)
         df.to_csv(os.path.join(target_folder_name, 'opt_results.csv'))
 
