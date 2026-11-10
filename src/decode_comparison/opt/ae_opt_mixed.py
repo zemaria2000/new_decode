@@ -20,6 +20,7 @@ from sklearn.metrics import mean_squared_error as mse
 import keras
 import ast
 import warnings
+import logging
 warnings.filterwarnings("ignore", module="sklearn")
 
 
@@ -59,7 +60,10 @@ class EarlyStoppingCallback:
 class OptAEMixed:
 
     def __init__(self, 
-                 ds_name: str,):
+                 ds_name: str,
+                 seed: int,
+                 logger = None,
+                 **fit_kwargs):
         """  
             Args:
                 - model_name (str): name of the baseline model to be optimised
@@ -68,19 +72,23 @@ class OptAEMixed:
         """
         self.configs = load_configs()
         self.ds_name = ds_name
+        self.seed = seed
+        self.logger = logger if logger is not None else logging.getLogger(__name__)
+        self.fit_kwargs = fit_kwargs
+
 
         # Load the data
-        _, _, optX, _, _, _ = load_processed_data(ds_name = self.ds_name, data_path = self.configs.folders.data)
+        _, _, optX, _, _, _ = load_processed_data(ds_name = self.ds_name, seed = self.seed, data_path = self.configs.folders.data)
 
         # Load the scaler and dataset info
-        self.scaler = load_scaler(ds_name = self.ds_name, data_path = self.configs.folders.data)
-        self.ds_info = load_ds_info(ds_name = self.ds_name, data_path = self.configs.folders.data)
+        self.scaler = load_scaler(ds_name = self.ds_name, seed = self.seed, data_path = self.configs.folders.data)
+        self.ds_info = load_ds_info(ds_name = self.ds_name, seed = self.seed, data_path = self.configs.folders.data)
 
         # Scale the data
         optX = scale_data(optX, self.scaler, self.ds_info)
 
         # Split the data into training and testing (validation) sets for evaluation during optimisation
-        self.trainX, self.testX = train_test_split(optX, test_size = 0.1, random_state = self.configs.general.seed)        
+        self.trainX, self.testX = train_test_split(optX, test_size = 0.1, random_state = self.seed)        
         
         # Prepare the data for the autoencoder
         self.ae_trainX, self.ae_trainY, self.category_values, self.category_sizes, self.n_numerical_features = prepare_data(self.trainX, self.ds_info, return_info = True)
@@ -95,6 +103,18 @@ class OptAEMixed:
 
         # Valid combinations for the hidden layers
         self._define_hidden_layer_combinations()
+
+    # Callback for logging purposes
+    def log_trial(self, study, trial):
+        if trial.state == optuna.trial.TrialState.COMPLETE:
+            self.logger.debug(
+                f"Trial {trial.number} completed | "
+                f"Value: {trial.value:.6f} | Best: {study.best_value:.6f}"
+            )
+        else:
+            self.logger.warning(
+                f"Trial {trial.number} ended with state: {trial.state.name}"
+            )
 
     def _define_hidden_layer_combinations(self):  
         n_inputs = self.ae_trainX.shape[1]
@@ -127,24 +147,18 @@ class OptAEMixed:
 
         if len(num_idx) > 0:
             ranges = np.asarray(numerical_ranges)[num_idx]
-
             # Exclude constant numerical features
             valid = ranges > 0
-
             if np.any(valid):
                 numerical_dist = np.abs(
                     trueX[:, num_idx[valid]] - predX[:, num_idx[valid]]
                 ) / ranges[valid]
-
                 distances.append(np.clip(numerical_dist, 0, 1))
-
         if len(cat_idx) > 0:
             categorical_dist = (
                 trueX[:, cat_idx] != predX[:, cat_idx]
             ).astype(float)
-
             distances.append(categorical_dist)
-
         if not distances:
             return 0.0
 
@@ -165,24 +179,22 @@ class OptAEMixed:
         latent_dim = 5
         trial.set_user_attr('latent_dim', latent_dim)
         # Activation function
-        activation = trial.suggest_categorical("activation", ["relu", "leaky_relu", "elu", "tanh", "silu"])
+        activation = trial.suggest_categorical("activation", ["leaky_relu", "elu", "tanh", "silu"])
         # Dropout
-        dropout_rate = trial.suggest_float("dropout_rate", 0.0, 0.3, step = 0.05)
+        dropout_rate = trial.suggest_float("dropout_rate", 0.0, 0.2, step = 0.05)
         # Regularisation
-        l1_reg = trial.suggest_categorical("l1_reg", [1e-8, 1e-7, 1e-6, 1e-5, 1e-4, 1e-3])
-        l2_reg = trial.suggest_categorical("l2_reg", [1e-8, 1e-7, 1e-6, 1e-5, 1e-4, 1e-3])
+        l2_reg = trial.suggest_categorical("l2_reg", [1e-7, 1e-6, 1e-5, 1e-4])
         # Learning rate
-        lr = trial.suggest_categorical("lr", [1e-5, 1e-4, 1e-3, 1e-2])
+        lr = trial.suggest_categorical("lr", [1e-4, 5e-4, 1e-3])
 
         return {
             "hidden_layers": hidden_layers,
             "latent_dim": int(latent_dim),
             "activation": str(activation),
             "dropout_rate": float(dropout_rate),
-            "l1_reg": float(l1_reg),
             "l2_reg": float(l2_reg),
             "lr": float(lr),
-            "seed": int(self.configs.general.seed)
+            "seed": int(self.seed)
         }
 
 
@@ -213,12 +225,12 @@ class OptAEMixed:
             model.fit(self.ae_trainX, 
                       self.ae_trainY, 
                       batch_size = batch_size, 
-                      epochs = int(self.configs.ae.opt.epochs) if hasattr(self.configs.ae.opt, 'epochs') else 20,
+                      epochs = int(self.fit_kwargs.get('epochs', int(self.configs.ae.opt.epochs))), 
                       shuffle = True,
                       verbose = 0, 
-                      validation_split = 0.1, 
+                      validation_split = float(self.fit_kwargs.get('validation_split', 0.1)), 
                       callbacks = [callbacks.EarlyStopping(monitor = 'val_loss', 
-                                                           patience = int(self.configs.ae.opt.patience) if hasattr(self.configs.ae.opt, 'patience') else 1, 
+                                                           patience = int(self.fit_kwargs.get('patience', int(self.configs.ae.opt.epochs))), 
                                                            restore_best_weights = True)])
             # Evaluating the predictions
             preds = model.predict(self.ae_testX)
@@ -246,22 +258,22 @@ class OptAEMixed:
         
         return score
         
-    def run_optimisation(self, **kwargs):
+    def run_optimisation(self):
         """  
             Running the optimisation through optuna
         """
         
         self.study = optuna.create_study(direction = 'minimize', 
-                                         sampler = optuna.samplers.TPESampler(seed = self.configs.general.seed, warn_independent_sampling = False),
+                                         sampler = optuna.samplers.TPESampler(seed = self.seed, warn_independent_sampling = False),
                                          pruner = optuna.pruners.MedianPruner(n_startup_trials = 10, n_warmup_steps = 5, interval_steps = 10),
                                          load_if_exists = False)
         self.study.optimize(self.objective, 
-                            n_trials = kwargs.get('n_trials', self.configs.ae.opt.n_trials),
+                            n_trials = int(self.fit_kwargs.get('n_trials', int(self.configs.ae.opt.n_trials))),
                             n_jobs = 1, 
-                            callbacks = [EarlyStoppingCallback(patience = self.configs.ae.opt.opt_patience)])
+                            callbacks = [EarlyStoppingCallback(patience = int(self.fit_kwargs.get('n_trials', int(self.configs.ae.opt.opt_patience)))), self.log_trial])
 
 
-    def store_opt_results(self, opt_name: str = None, store_params: bool = True):
+    def store_opt_results(self, store_params: bool = True):
         """
             Store the results from the optimisation process, based on the optuna study
             Args:
@@ -282,13 +294,9 @@ class OptAEMixed:
         df.rename(columns = {'index': 'trial_no'}, inplace = True)
 
         # Storing the df in the specific folder
-        target_folder_name = os.path.join(self.configs.folders.optimisations, 'autoencoders', opt_name if opt_name is not None else datetime.now().strftime("%Y-%m-%d %H-%M-%S"))
+        target_folder_name = os.path.join(self.configs.folders.optimisations, 'autoencoders', self.ds_name, f"seed_{self.seed}")
         os.makedirs(target_folder_name, exist_ok = True)
         df.to_csv(os.path.join(target_folder_name, 'opt_results.csv'))
-
-        # # Building a plot also with optimisation history
-        # fig = optuna.visualization.plot_optimization_history(self.study)
-        # fig.write_image(os.path.join(target_folder_name, 'opt_history.pdf'))
 
         # Storing the yaml with main information
         if store_params:

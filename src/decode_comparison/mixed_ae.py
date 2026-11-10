@@ -66,10 +66,10 @@ def build_model(
                 n_numerical_features,
                 category_sizes,
                 hidden_layers: list = [64, 32],
-                latent_dim: int = 8,
-                activation: str = 'relu',
+                latent_dim: int = 5,
+                activation: str = 'leaky_relu',
                 dropout_rate: float = 0.0,
-                l1_reg: float = 0.0,
+                l1_reg: float = 0.000,
                 l2_reg: float = 0.001,
                 lr: float = 0.001,
                 seed: int = 42,
@@ -156,6 +156,7 @@ def fit_model(
                 batch_size: int = 32, 
                 validation_split: float = 0.2, 
                 verbose: int = 1,
+                seed: int = 42,
                 patience: int = 5,
                 **hyperparams):
 
@@ -171,6 +172,7 @@ def fit_model(
         input_shape = (X_ae.shape[1], ),
         n_numerical_features = n_numerical_features,
         category_sizes = category_sizes,
+        seed = seed,
         **hyperparams
     )
 
@@ -183,7 +185,20 @@ def fit_model(
         shuffle = True,
         verbose = verbose,
         validation_split = validation_split,
-        callbacks = [callbacks.EarlyStopping(monitor='val_loss', patience=patience, restore_best_weights=True)]
+        callbacks = [
+            callbacks.EarlyStopping(
+                monitor = 'val_loss', 
+                patience = patience, 
+                restore_best_weights = True),
+            callbacks.ReduceLROnPlateau(
+                monitor = 'val_loss',
+                factor = 0.5,
+                patience = 5,
+                min_lr = 1e-6,
+                mode = 'min',
+                verbose = 1
+            )
+        ]
     )
 
     return autoencoder, encoder, decoder, history
@@ -210,7 +225,6 @@ def transform_preds(preds: np.ndarray, ds_info):
 
     return final_preds
 
-    
 
 if __name__ == '__main__':
 
