@@ -72,7 +72,7 @@ if __name__ == '__main__':
         for model_name in tqdm.tqdm(args.model, desc = 'Model', leave = False):
             
             # load the trained bb model
-            bb_model = joblib.load(os.path.join(configs.folders.models, ds_name.lower(), f"seed_{args.seed}", f"{model_name.lower()}.joblib"))
+            bb_model = load_bb_model(ds_name = ds_name, model_name = model_name, seed = args.seed, model_path = configs.folders.models)
             
             # label the dataset according to the bb model knowledge
             ess_opt_set_scaled = scale_data(ess_opt_set, scaler = scaler, ds_info = ds_info)
@@ -80,8 +80,7 @@ if __name__ == '__main__':
                                     model_name = model_name,
                                     X = ess_opt_set_scaled,
                                     npz_path = os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}", f"ess_opt_probs.npz"),
-                                    proba = True,
-                                    dtype = np.float32)
+                                    proba = True)
             y_pred = np.argmax(y_prob, axis = 1)
 
             # if we only have 1 predicted class...
