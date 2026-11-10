@@ -6,8 +6,7 @@ import yaml
 from munch import Munch
 from decode_comparison.mixed_ae import build_model, prepare_data, transform_preds
 from decode_comparison.utils import load_configs, get_logger, load_ds_info, load_processed_data, load_scaler, load_ds_info, scale_data, base_bb_models, load_bb_model, load_decode_hyperparams, load_ae_hyperparams, set_global_seed, handle_args
-from decode_comparison.eval import multiple_zone_fidelity_test, neighbour_fidelity_test, performance_test, xai_test
-from decode import ClassificationTree
+from decode_comparison.eval import multiple_zone_fidelity_test, neighbour_fidelity_test, performance_test, xai_test, reconstruction_error_metrics
 import tqdm
 import warnings
 from keras.models import load_model
@@ -20,9 +19,21 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("-s", "--seed", type=int, required=True, help = "Seed for reproducibility")
     parser.add_argument("-d", "--dataset", nargs = '+', help = "Whether to use a specific dataset or all", default = ['all'], type = str)
     parser.add_argument("-m", "--model", nargs = "+", help = "Whether to use a specific model or all", default = ['all'], type = str)
-    parser.add_argument("-o", "--overwrite", help = "Whether to overwrite existing results or not. If true, results are overwritten. If false, results are appended and any duplicates are removed", type = bool, default = False)
+    parser.add_argument("-o", "--overwrite", action = "store_true", help = "Whether to overwrite existing results or not. If true, results are overwritten. If false, results are appended and any duplicates are removed")
     return parser.parse_args()
 
+def handle_dataframes(df_path: str, overwrite_flag: bool, logger):
+    """
+        Will either load the existing dataframe or create a new one, depending on the overwrite flag and the existence of the file.
+    """
+    if not overwrite_flag and os.path.exists(df_path):
+        logger.info(f"Results already exist at {df_path}. Appending new results and replacing duplicates with the latest.")
+        df = pd.read_csv(df_path)
+    else:
+        logger.info(f"Creating new results at {df_path}.")
+        os.makedirs(os.path.dirname(df_path), exist_ok = True)
+        df = pd.DataFrame()
+    return df
 
 if __name__ == '__main__':
 
@@ -43,13 +54,8 @@ if __name__ == '__main__':
 
     # checking if results already exist for the given seed and if overwrite is set to False, then append new results to the existing ones
     results_path = os.path.join(configs.folders.results, 'ae_reconstruction_tests', f"seed_{args.seed}")
-    if not args.overwrite and os.path.exists(os.path.join(results_path, 'test_fidelity.csv')):
-        logger.info(f"Results for seed {args.seed} already exist. Appending new reuslts and replacing duplicates with the latest.")
-        results_df = pd.read_csv(os.path.join(results_path, 'test_fidelity.csv'))
-    else:
-        logger.info(f"Creating new results for seed {args.seed}.")
-        os.makedirs(results_path, exist_ok = True)
-        results_df = pd.DataFrame()
+    ae_metrics_df = handle_dataframes(os.path.join(results_path, 'ae_metrics.csv'), args.overwrite, logger)
+    clf_fidelity_metrics_df = handle_dataframes(os.path.join(results_path, 'clf_fidelity_metrics.csv'), args.overwrite, logger)
 
     for ds_name in tqdm.tqdm(args.dataset, desc = 'Dataset'):
 
@@ -73,6 +79,14 @@ if __name__ == '__main__':
         ae_X_preds = ae.predict(ae_X)
         ae_X_reconstructed_scaled = transform_preds(ae_X_preds, ds_info)
 
+        # Evaluate the reconstruction errors
+        reconstruction_metrics = reconstruction_error_metrics(testX_scaled, ae_X_reconstructed_scaled)
+        aux_ae_metrics_df = pd.DataFrame(reconstruction_metrics, index = [0])
+        aux_ae_metrics_df.insert(0, 'dataset', ds_name)
+        ae_metrics_df = pd.concat([ae_metrics_df, aux_ae_metrics_df], ignore_index = True)
+        ae_metrics_df = ae_metrics_df.drop_duplicates(subset = ["dataset"], keep = "last").reset_index(drop = True)
+        ae_metrics_df.to_csv(os.path.join(results_path, 'ae_metrics.csv'), index = False)
+
         for model_name in tqdm.tqdm(args.model, desc = 'Model', leave = False):
             logger.info(f"Processing model: {model_name}")
 
@@ -82,19 +96,27 @@ if __name__ == '__main__':
             reconstructed_bb_labels = bb_model.predict(ae_X_reconstructed_scaled)
 
             # Evaluate the performance of the black-box model on the original and reconstructed data
+            # auxiliary variables for future analysis
+            n_correct_preds = np.sum(reconstructed_bb_labels == testY)
+            n_clf_aligned_preds = np.sum(reconstructed_bb_labels == test_bb_labels)
+            np_preds = len(testY)
+            
             perf_metrics = dict(
                 real_accuracy = np.mean(test_bb_labels == testY),
                 reconstructed_accuracy = np.mean(reconstructed_bb_labels == testY),
-                reconstructed_fidelity = np.mean(reconstructed_bb_labels == test_bb_labels)
+                reconstructed_fidelity = np.mean(reconstructed_bb_labels == test_bb_labels),
+                n_correct_preds = n_correct_preds,
+                n_clf_aligned_preds = n_clf_aligned_preds,
+                np_preds = np_preds
             )
             # Aux dataframes
             aux_test_df = pd.DataFrame(perf_metrics, index = [0])
             aux_test_df.insert(0, 'dataset', ds_name)
             aux_test_df.insert(1, 'model', model_name)
 
-            results_df = pd.concat([results_df, aux_test_df], ignore_index = True)
-            results_df = results_df.drop_duplicates(subset = ["model", "dataset"], keep = "last").reset_index(drop = True)
-            results_df.to_csv(os.path.join(results_path, 'test_fidelity.csv'), index = False)
+            clf_fidelity_metrics_df = pd.concat([clf_fidelity_metrics_df, aux_test_df], ignore_index = True)
+            clf_fidelity_metrics_df = clf_fidelity_metrics_df.drop_duplicates(subset = ["model", "dataset"], keep = "last").reset_index(drop = True)
+            clf_fidelity_metrics_df.to_csv(os.path.join(results_path, 'clf_fidelity_metrics.csv'), index = False)
 
             logger.info(f"Finished processing model: {model_name} for dataset {ds_name}")
 

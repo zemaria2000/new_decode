@@ -3,7 +3,10 @@
 """
 
 import numpy as np
+import pandas as pd
+from copy import deepcopy
 from decode_comparison.utils import load_configs, load_processed_data, set_global_seed, get_logger, handle_args, load_baseline_hyperparams, base_bb_models, load_scaler, scale_data, load_ds_info
+from decode_comparison.eval import calculate_performance_metrics
 from decode_comparison.opt.baseline_opt import OptBaseline
 import tqdm
 import argparse
@@ -17,6 +20,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("-s", "--seed", type=int, required=True, help = "Seed for reproducibility")
     parser.add_argument("-d", "--dataset", nargs = '+', help = "Whether to use a specific dataset or all", default = ['all'], type = str)
     parser.add_argument("-m", "--model", nargs = "+", help = "Whether to use a specific model or all", default = ['all'], type = str)
+    parser.add_argument("-o", "--overwrite", action = "store_true", help = "Whether to overwrite existing results or not. If true, results are overwritten. If false, results are appended and any duplicates are removed")
     return parser.parse_args()
 
 
@@ -33,6 +37,14 @@ if __name__ == '__main__':
 
     # handle the arguments
     args = handle_args(args = args, configs = configs)
+
+    # results path for the metrics
+    results_path = os.path.join(configs.folders.results, 'baseline_metrics', f"seed_{args.seed}")
+    if not args.overwrite and os.path.exists(os.path.join(results_path, 'baseline_metrics.csv')):
+        metrics_df = pd.read_csv(os.path.join(results_path, 'baseline_metrics.csv'))
+    else:
+        os.makedirs(results_path, exist_ok = True)
+        metrics_df = pd.DataFrame()
 
     logger.info(f"Starting the optimisation of baseline models for datasets: {args.dataset} and models: {args.model} with seed: {args.seed}")
 
@@ -58,17 +70,27 @@ if __name__ == '__main__':
             # FIT THE BASELINE MODEL AND IMMEDIATELY STORE IT 
             # load hyperparams + data + scaler
             best_hyperparams = load_baseline_hyperparams(configs = configs, ds_name = ds_name, seed = args.seed, model_name = model_name)
-            _, _, trainX, trainY, _, _ = load_processed_data(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
+            _, _, trainX, trainY, testX, testY = load_processed_data(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
             scaler = load_scaler(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
             ds_info = load_ds_info(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
             trainX_scaled = scale_data(trainX, scaler = scaler, ds_info = ds_info)
+            testX_scaled = scale_data(testX, scaler = scaler, ds_info = ds_info)
             # fit the model and store it
-            base_model = base_bb_models(seed = args.seed)[model_name]
-            base_model.set_params(**best_hyperparams)
-            base_model.fit(trainX_scaled, trainY)
-            joblib.dump(base_model, os.path.join(model_path, f"{model_name}.joblib"))
+            model = deepcopy(base_bb_models(seed = args.seed)[model_name])
+            model.set_params(**best_hyperparams)
+            model.fit(trainX_scaled, trainY)
+            joblib.dump(model, os.path.join(model_path, f"{model_name}.joblib"))
 
-            logger.info(f"Finished fitting and storing the baseline model: {model_name} for dataset: {ds_name} in path: {model_path}")
+            ## EVALUATE THE BASELINE MODEL AND STORE THE RESULTS
+            test_preds = model.predict(testX_scaled)
+            perf_metrics = calculate_performance_metrics(testY, test_preds)
+            aux_metrics_df = pd.DataFrame(perf_metrics, index = [0])
+            aux_metrics_df.insert(0, 'dataset', ds_name)
+            aux_metrics_df.insert(1, 'model', model_name)
+            metrics_df = pd.concat([metrics_df, aux_metrics_df], ignore_index = True)
+            metrics_df = metrics_df.drop_duplicates(subset = ["dataset", "model"], keep = "last").reset_index(drop = True)
+            metrics_df.to_csv(os.path.join(results_path, 'baseline_metrics.csv'), index = False)
+            logger.info(f"Finished evaluating and storing the baseline model: {model_name} for dataset: {ds_name} in path: {model_path}")
 
         logger.info(f"Finished processing all models for dataset: {ds_name}")
 

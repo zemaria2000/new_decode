@@ -37,7 +37,7 @@ def clear_folders(folders, apply = False):
         for item in path.iterdir():
 
             # skipping some protected files
-            if item.name in ['.gitignore', '.gitkeep', 'final_datasets.yaml', 'final_datasets_name_mapping.yaml', 'all_summary_stats.tsv']:
+            if item.name in ['.gitignore', '.gitkeep', 'final_datasets.yaml', 'final_datasets_name_mapping.yaml', 'all_summary_stats.tsv', 'require_encoding.yaml', 'failed_datasets.yaml']:
                 print(f"Skipped protected file: {item}")
                 continue
 

@@ -14,7 +14,7 @@ import multiprocessing as mp
 import traceback
 import time
 import joblib
-from keras.models import load_model
+import json
 from decode_comparison.utils import load_configs, get_logger, load_ds_info, load_processed_data, load_scaler, scale_data, base_bb_models, load_bb_model, load_decode_hyperparams, handle_args, set_global_seed, transform_synth_datasets, batch_predict, get_or_predict
 from decode_comparison.tree_surrogates.fit_surrogates import fit_model, extract_complexity_info
 from sklearn.metrics import cohen_kappa_score
@@ -41,6 +41,38 @@ def handle_dataframes(df_path: str, overwrite_flag: bool, logger):
         logger.info(f"Creating new results at {df_path}.")
         df = pd.DataFrame()
     return df
+
+def handle_counters(json_path: str, overwrite_flag: bool, models: list, surrogates: list, logger):
+    """
+    Load existing counters or create new ones.
+
+    - If overwrite_flag is True, reset all counters.
+    - If overwrite_flag is False, preserve existing counters.
+    - Automatically add missing models and surrogates.
+    """
+
+    if not overwrite_flag and os.path.exists(json_path):
+        logger.info(f"Loading existing counters from {json_path}.")
+        with open(json_path, "r") as f:
+            counters = json.load(f)
+    else:
+        logger.info(f"Creating new counters at {json_path}.")
+        counters = {
+            "timeout": {},
+            "error": {}
+        }
+
+    # Include special DECODE cases
+    all_surrogates = list(surrogates) + [f"decode_opt_pruned_{depth}" for depth in [3, 5, 7]]
+
+    # Add missing keys without overwriting existing values
+    for counter_type in ["timeout", "error"]:
+        counters.setdefault(counter_type, {})
+        for model in models:
+            counters[counter_type].setdefault(model, {})
+            for surrogate in all_surrogates:
+                counters[counter_type][model].setdefault(surrogate, 0)
+    return counters
 
 #######################################################################################
 ############################ FUNCTIONS TO PREVENT TIMEOUTS ############################
@@ -94,7 +126,8 @@ DT_HYPERPARAMS = dict(
 )
 DECODE_HYPERPARAMS = dict(
     max_depth = 7,
-    criterium = 'log_loss',
+    criterium = ('log_loss', 'brier'),
+    adaptive = True,
     # use_logging = False
 )
 SOFTDTREE_HYPERPARAMS = dict(
@@ -166,17 +199,11 @@ if __name__ == '__main__':
     zone_fid_metrics_df = handle_dataframes(os.path.join(results_path, 'zone_fid_metrics.csv'), args.overwrite, logger)
     complexity_metrics_df = handle_dataframes(os.path.join(results_path, 'complexity_metrics.csv'), args.overwrite, logger)
 
-    timeout_counter, error_counter = dict(), dict()
-    for model in args.model:
-        timeout_counter[model] = dict()
-        error_counter[model] = dict()
-        for surr_model in args.surrogate:
-            timeout_counter[model][surr_model] = 0
-            error_counter[model][surr_model] = 0
-        # Adding also timeout counters for the special DECODE cases
-        for depth in [3, 5, 7]:
-            timeout_counter[model][f'decode_opt_pruned_{depth}'] = 0
-            error_counter[model][f'decode_opt_pruned_{depth}'] = 0
+    counters = handle_counters(json_path = os.path.join(results_path, 'counters.json'), 
+                               overwrite_flag = args.overwrite, 
+                               models = args.model, 
+                               surrogates = args.surrogate, 
+                               logger = logger)
 
     for ds_name in tqdm.tqdm(args.dataset, desc = 'Testing the framework for the datasets'):
 
@@ -198,6 +225,7 @@ if __name__ == '__main__':
         # Transforming the expanded sets 
         require_encoding = ds_name in require_encoding_ds_list
         if require_encoding:
+            from keras.models import load_model
             ae = load_model(os.path.join(configs.folders.models, ds_name.lower(), f"seed_{args.seed}", 'autoencoder.keras'))
             decoder = ae.get_layer('decoder')
         else:
@@ -284,7 +312,7 @@ if __name__ == '__main__':
                     method_hyperparams = overall_hyperparams[surr_model_name]
 
                 # fit the surrogate model, but with a timeout
-                status, result, et = run_with_timeout(fit_model,
+                status, result, _ = run_with_timeout(fit_model,
                                                       model_name = surr_model_name,
                                                       bb_model = bb_model,
                                                       trainX = trainX_aux,
@@ -297,23 +325,23 @@ if __name__ == '__main__':
                                                       method_hyperparams = method_hyperparams,
                                                       dt_hyperparams = overall_hyperparams['dt']) 
                 if status == 'timeout':
-                    timeout_counter[model_name][surr_model_name] += 1
+                    counters['timeout'][model_name][surr_model_name] += 1
                     if surr_model_name == 'decode_opt':
                         for depth in [3, 5, 7]:
-                            timeout_counter[model_name][f'decode_opt_pruned_{depth}'] += 1
+                            counters['timeout'][model_name][f'decode_opt_pruned_{depth}'] += 1
                     logger.warning(f"Timeout occurred while fitting {surr_model_name} for dataset {ds_name} and model {model_name}. Skipping this surrogate model.")
                     continue
                 elif status == 'error':
-                    error_counter[model_name][surr_model_name] += 1
+                    counters['error'][model_name][surr_model_name] += 1
                     if surr_model_name == 'decode_opt':
                         for depth in [3, 5, 7]:
-                            error_counter[model_name][f'decode_opt_pruned_{depth}'] += 1
+                            counters['error'][model_name][f'decode_opt_pruned_{depth}'] += 1
                     logger.error(f"Error occurred while fitting {surr_model_name} for dataset {ds_name} and model {model_name}. Error: {result}")
                     continue
                 else:
                     try:
                         # make predictions
-                        surr_model = result
+                        surr_model, fit_time = result
                         if surr_model_name in ['dt', 'decode', 'decode_unl', 'decode_opt']:
                             real_surr_preds = surr_model.predict(testX)
                             sobol_surr_preds = surr_model.predict(sobol_dataset)
@@ -346,7 +374,7 @@ if __name__ == '__main__':
 
                         # Results to df
                         aux_real_perf_metrics_df = pd.DataFrame([real_perf_metrics], index = [0])
-                        aux_real_perf_metrics_df['et'] = et
+                        aux_real_perf_metrics_df['fit_time'] = fit_time
                         aux_real_xai_metrics_df = pd.DataFrame([real_xai_metrics], index = [0])
                         aux_sobol_xai_metrics_df = pd.DataFrame([sobol_xai_metrics], index = [0])
                         aux_neighbour_fid_metrics_df = pd.DataFrame([neighbour_fid_metrics], index = [0])
@@ -421,7 +449,7 @@ if __name__ == '__main__':
 
                                 # Results to df
                                 aux_real_perf_metrics_df = pd.DataFrame([real_perf_metrics], index = [0])
-                                aux_real_perf_metrics_df['et'] = et
+                                aux_real_perf_metrics_df['fit_time'] = fit_time
                                 aux_real_xai_metrics_df = pd.DataFrame([real_xai_metrics], index = [0])
                                 aux_sobol_xai_metrics_df = pd.DataFrame([sobol_xai_metrics], index = [0])
                                 aux_neighbour_fid_metrics_df = pd.DataFrame([neighbour_fid_metrics], index = [0])
@@ -459,9 +487,6 @@ if __name__ == '__main__':
                         continue
 
     # Store the timeout and error counts in json
-    import json
-    with open(os.path.join(results_path, 'timeout_counts.json'), 'w') as f:
-        json.dump(timeout_counter, f, indent = 4)
-    with open(os.path.join(results_path, 'error_counts.json'), 'w') as f:
-        json.dump(error_counter, f, indent = 4)
+    with open(os.path.join(results_path, 'counters.json'), 'w') as f:
+        json.dump(counters, f, indent = 4)
                         
