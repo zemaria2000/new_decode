@@ -6,7 +6,7 @@
 import numpy as np
 import os
 import pandas as pd
-from decode import ClassificationTree
+from decode import ClassificationTreeNumba
 import yaml
 from munch import Munch
 import optuna
@@ -102,7 +102,7 @@ class OptDECODE:
         self.obj_function = fidelity_score
 
         # Instantiating a DECODE model to be used for the optimisation process - given initialisation is always the same
-        self.base_decode = ClassificationTree(model = self.bb_model,
+        self.base_decode = ClassificationTreeNumba(model = self.bb_model,
                                        scalerX = self.scaler,
                                        dataset = self.trainX,
                                        targets = self.trainY,

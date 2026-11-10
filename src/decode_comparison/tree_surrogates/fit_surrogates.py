@@ -4,22 +4,26 @@
 
 from decode_comparison.utils import scale_data
 import numpy as np
+import time
 
 def _fit_dt_surrogate(trainX, bb_model_preds, hyperparams, seed):
     """
         Fit a Decision Tree surrogate model
     """
     from sklearn.tree import DecisionTreeClassifier
+    t0 = time.perf_counter()
     dt_model = DecisionTreeClassifier(random_state = seed, **hyperparams)
     dt_model.fit(trainX, bb_model_preds)
-    return dt_model
+    t1 = time.perf_counter()
+    return dt_model, t1-t0
 
 def _fit_decode_surrogate(bb_model, trainX, bb_model_preds, bb_model_probs, scaler, ds_info, seed, hyperparams):
     """
         Fit a DECODE surrogate model
     """
-    from decode import ClassificationTree
-    decode_model = ClassificationTree(model = bb_model,
+    from decode import ClassificationTreeNumba
+    t0 = time.perf_counter()
+    decode_model = ClassificationTreeNumba(model = bb_model,
                                       scalerX = scaler,
                                       dataset = trainX,
                                       targets = bb_model_preds,
@@ -29,20 +33,23 @@ def _fit_decode_surrogate(bb_model, trainX, bb_model_preds, bb_model_probs, scal
                                       seed = seed,
                                       use_logging = False)
     decode_model.fit(**hyperparams)
-    return decode_model
+    t1 = time.perf_counter()
+    return decode_model, t1-t0
 
 def _fit_trepan(bb_model, trainX, trainY, seed, cat_feature_idxs, hyperparams):
     """
         Fit a TREPAN surrogate model
     """
     from trepan import Trepan, Oracle
+    t0 = time.perf_counter()
     oracle = Oracle(model = bb_model)
     trepan_model = Trepan(oracle = oracle,
                           categorical_features = cat_feature_idxs,
                           random_state = seed,
                           **hyperparams)
     trepan_model.fit(X = trainX, y = trainY)
-    return trepan_model
+    t1 = time.perf_counter()
+    return trepan_model, t1-t0
 
 def _fit_prelim(bb_model, trainX, trainY, seed, dt_hyperparams, prelim_hyperparams):
     """
@@ -50,6 +57,7 @@ def _fit_prelim(bb_model, trainX, trainY, seed, dt_hyperparams, prelim_hyperpara
     """
     from prelim.prelim import prelim
     from sklearn.tree import DecisionTreeClassifier
+    t0 = time.perf_counter()
     aux_tree = DecisionTreeClassifier(random_state = seed, **dt_hyperparams)
     prelim_model = prelim(X = trainX,
                           y = trainY, 
@@ -58,20 +66,23 @@ def _fit_prelim(bb_model, trainX, trainY, seed, dt_hyperparams, prelim_hyperpara
                           new_size = max(1000, int(1.5*trainX.shape[0])),    # Manual parameter for now...
                           seed = seed,
                           **prelim_hyperparams)
-    return prelim_model
+    t1 = time.perf_counter()
+    return prelim_model, t1-t0
 
 def _fit_bat(bb_model, trainX, trainY, seed, categorical_features_idxs, bat_hyperparams):
     """
         Fit a Born Again Tree surrogate model
     """
     from .bat import BornAgainTree
+    t0 = time.perf_counter()
     bat_model = BornAgainTree(categorical_features = categorical_features_idxs,
                               random_state = seed,
                               **bat_hyperparams)
     bat_model.fit(X_original = trainX, 
                   y_original = trainY,
                   teacher = bb_model)
-    return bat_model
+    t1 = time.perf_counter()
+    return bat_model, t1-t0
 
 def _fit_alpa(bb_model, trainX, seed, categorical_features_idxs, dt_hyperparams, alpa_hyperparams):
     """
@@ -79,13 +90,15 @@ def _fit_alpa(bb_model, trainX, seed, categorical_features_idxs, dt_hyperparams,
     """
     from .alpa import ALPA
     from sklearn.tree import DecisionTreeClassifier
+    t0 = time.perf_counter()
     alpa_model = ALPA(blackbox = bb_model,
                       whitebox = DecisionTreeClassifier(random_state = seed, **dt_hyperparams),
                       random_state = seed,
                       categorical_indices = categorical_features_idxs,
                       **alpa_hyperparams)
     alpa_model.fit(X = trainX)
-    return alpa_model
+    t1 = time.perf_counter()
+    return alpa_model, t1-t0
 
 
 def fit_model(model_name: str, 
