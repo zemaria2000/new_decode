@@ -10,7 +10,7 @@ from decode import ClassificationTree
 import yaml
 from munch import Munch
 import optuna
-optuna.logging.set_verbosity(optuna.logging.INFO)
+import logging
 from ..utils import load_configs, make_serializable
 from ..eval import fidelity_score
 from sklearn.model_selection import train_test_split
@@ -59,16 +59,26 @@ class OptDECODE:
                  model_name: str,
                  X: np.ndarray,
                  y: np.ndarray,
+                 y_prob: np.ndarray,
                  bb_model,
                  scaler,
                  feature_types,
+                 seed: int = 42,
                  opt_direction: str = 'maximize',
+                 logger = None
                  ):
         """  
             The class will directly optimise DECODE based on an already labelled dataset. This means that we already have the original data to be optimised, and the labels provided by the BLACK-BOX model. 
             Args:
                 - ds_name: name of the dataset to be optimised
                 - model_name: name of the black-box model to be optimised
+                - X: input data of the dataset to be optimised
+                - y: true labels of the dataset
+                - y_prob: predicted probabilities of the dataset
+                - bb_model: black-box model to be optimised
+                - scaler: scaler used to scale the dataset
+                - feature_types: types of features in the dataset
+                - seed: random seed for reproducibility
                 - obj_function: name of the objective function to be used for the optimisation. If None, the default will be the Matthews correlation coefficient. Note that the name of the objective function should be compatible with sklearn.metrics (https://scikit-learn.org/stable/modules/model_evaluation.html)
                 - opt_direction: direction of the optimisation. It can be either 'maximize' or 'minimize'
         """
@@ -79,11 +89,13 @@ class OptDECODE:
         self.bb_model = bb_model
         self.scaler = scaler
         self.feature_types = feature_types
+        self.logger = logger if logger is not None else logging.getLogger(__name__)
+        self.seed = seed
 
         try:
-            self.trainX, self.testX, self.trainY, self.testY = train_test_split(X, y, test_size = 0.1, random_state = self.configs.general.seed, stratify = y)
+            self.trainX, self.testX, self.trainY, self.testY, self.trainY_prob, self.testY_prob = train_test_split(X, y, y_prob, test_size = 0.2, random_state = self.seed, stratify = y)
         except:
-            self.trainX, self.testX, self.trainY, self.testY = train_test_split(X, y, test_size = 0.1, random_state = self.configs.general.seed)
+            self.trainX, self.testX, self.trainY, self.testY, self.trainY_prob, self.testY_prob = train_test_split(X, y, y_prob, test_size = 0.2, random_state = self.seed)
 
         # Handling the objective function
         self.opt_direction = opt_direction
@@ -94,16 +106,29 @@ class OptDECODE:
                                        scalerX = self.scaler,
                                        dataset = self.trainX,
                                        targets = self.trainY,
+                                       target_probs = self.trainY_prob,
                                        feature_types = self.feature_types,
-                                       seed = self.configs.general.seed,
+                                       seed = self.seed,
                                        use_logging = False)
+
+    # Callback for logging purposes
+    def log_trial(self, study, trial):
+        if trial.state == optuna.trial.TrialState.COMPLETE:
+            self.logger.debug(
+                f"Trial {trial.number} completed | "
+                f"Value: {trial.value:.6f} | Best: {study.best_value:.6f}"
+            )
+        else:
+            self.logger.warning(
+                f"Trial {trial.number} ended with state: {trial.state.name}"
+            )
 
 
     def generate_hyperparams(self, trial):
 
         # 1. generating the hyperparameters
         max_depth = trial.suggest_int('max_depth', low = 2, high = 10, step = 1)
-        imp_threshold = trial.suggest_float('imp_threshold', 1e-7, 0.05, log = True)
+        imp_threshold = trial.suggest_float('imp_threshold', 1e-7, 1e-2, log = True)
         n_steps = 'auto'
         adaptive = True
         # adaptive = trial.suggest_categorical('adaptive', [True, False])
@@ -180,7 +205,7 @@ class OptDECODE:
         """
         
         self.study = optuna.create_study(direction = self.opt_direction, 
-                                         sampler = optuna.samplers.TPESampler(seed = self.configs.general.seed, warn_independent_sampling = False),
+                                         sampler = optuna.samplers.TPESampler(seed = self.seed, warn_independent_sampling = False),
                                          pruner = optuna.pruners.MedianPruner(n_startup_trials = 10, n_warmup_steps = 5, interval_steps = 10),
                                          load_if_exists = False)
         self.study.optimize(self.objective, 
@@ -189,7 +214,7 @@ class OptDECODE:
                             callbacks = [EarlyStoppingCallback(patience = self.configs.decode.opt.patience)])
 
 
-    def store_opt_results(self, opt_name: str = None, store_params: bool = True):
+    def store_opt_results(self, store_params: bool = True):
         """
             Store the results from the optimisation process, based on the optuna study
             Args:
@@ -212,7 +237,7 @@ class OptDECODE:
         df.rename(columns = {'index': 'trial_no'}, inplace = True)
 
         # Storing the df in the specific folder
-        target_folder_name = os.path.join(self.configs.folders.optimisations, 'decode', self.ds_name, self.model_name)
+        target_folder_name = os.path.join(self.configs.folders.optimisations, 'decode', self.ds_name, f"seed_{self.seed}", self.model_name)
         os.makedirs(target_folder_name, exist_ok = True)
         df.to_csv(os.path.join(target_folder_name, 'opt_results.csv'))
 
