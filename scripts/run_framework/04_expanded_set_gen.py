@@ -48,7 +48,7 @@ def generate_ess_dataset(X,
     if not require_encoding:   # because its dimension is small enough to be handled by the ESS sampling process  
 
         # 2.1. ESS sampling
-        scaled_ess_ds, _ = ess_sampling(X = trainX_scaled,
+        scaled_ess_ds, _ = ess_sampling(X = X,
                                      n_background_samples = n_background_samples,
                                      background_method = background_method,
                                      n_samples = n_samples,
@@ -73,7 +73,7 @@ def generate_ess_dataset(X,
     else:
 
         # 3.1. Prepare the data for the autoencoder
-        ae_X, _ = prepare_data(trainX_scaled, ds_info, return_info = False)
+        ae_X, _ = prepare_data(X, ds_info, return_info = False)
         # 3.2. Encode the data 
         encoded_ae_X = encoder.predict(ae_X, verbose = 0)
         # 3.3. ESS sampling in the latent space
