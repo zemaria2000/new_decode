@@ -33,14 +33,17 @@ if __name__ == '__main__':
             failed_datasets.append(ds)
 
     # removing the datasets that failed to be downloaded from the filtered dataframe
-    ds_names = [ds for ds in ds_names if ds not in failed_datasets]
+    ds_names = [ds for ds in ds_names if ds not in failed_datasets] + ['real_use_case']
 
     # Additional step defining datasets that require encoding
     require_encoding = []
     for ds in ds_names:
-        if filtered_df.loc[filtered_df['dataset'] == ds, 'n_features'].values[0] > 5:
+        if ds != 'real_use_case':
+            if filtered_df.loc[filtered_df['dataset'] == ds, 'n_features'].values[0] > 5:
+                require_encoding.append(ds)
+        else:   # NOTE: the real use case does have more than 5 features, so it requires encoding
             require_encoding.append(ds)
-    
+        
     # storing the final list of datasets that passed the filters and were successfully downloaded
     with open(os.path.join(configs.folders.data, 'final_datasets.yaml'), 'w') as file:
         yaml.dump(ds_names, file)

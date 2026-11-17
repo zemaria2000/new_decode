@@ -5,23 +5,15 @@
 
 import numpy as np
 import os
-from sklearn.model_selection import train_test_split
 import yaml
 from munch import Munch
-import optuna
-from decode_comparison.utils import load_configs, get_logger, load_ds_info, load_ae_hyperparams, load_processed_data, load_scaler, load_ds_info, scale_data, base_bb_models, load_baseline_hyperparams, load_bb_model, load_ae_model, fit_bb_model, set_global_seed, handle_args, inverse_scale_data, transform_synth_datasets, get_or_predict
+from decode_comparison.utils import load_configs, get_logger, load_ds_info, load_scaler, load_ds_info, scale_data, load_bb_model, set_global_seed, handle_args, transform_synth_datasets, get_or_predict
 from decode_comparison.opt.decode_opt import OptDECODE
-from decode_comparison.mixed_ae import transform_preds
 import tqdm
 import argparse
 import warnings
-from keras import callbacks
 from keras.models import load_model
-import joblib
-from copy import deepcopy
-from sklearn.metrics import matthews_corrcoef
 warnings.filterwarnings("ignore", module="sklearn")
-# optuna.logging.set_verbosity(optuna.logging.ERROR)
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()

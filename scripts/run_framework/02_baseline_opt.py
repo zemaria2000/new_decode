@@ -2,7 +2,6 @@
     Script focused on optimising the baseline models for the datasets. It is to be assumed that datasets have already been pre-processed and stored in the corresponding folders.
 """
 
-import numpy as np
 import pandas as pd
 from copy import deepcopy
 from decode_comparison.utils import load_configs, load_processed_data, set_global_seed, get_logger, handle_args, load_baseline_hyperparams, base_bb_models, load_scaler, scale_data, load_ds_info

@@ -4,13 +4,12 @@
 
 import os
 import yaml
-from munch import Munch
 import numpy as np
 import optuna
 optuna.logging.set_verbosity(optuna.logging.INFO)
 from decode_comparison.utils import load_configs, get_logger, load_ds_info, load_ae_hyperparams, load_processed_data, load_scaler, load_ds_info, scale_data, set_global_seed, handle_args
 from decode_comparison.opt.ae_opt_mixed import OptAEMixed
-from decode_comparison.mixed_ae import prepare_data, build_model, fit_model, transform_preds
+from decode_comparison.mixed_ae import prepare_data, build_model
 import tqdm
 import argparse
 import warnings

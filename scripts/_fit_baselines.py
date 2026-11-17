@@ -2,9 +2,7 @@
     Very simple script just to fit specific baseline models individually
 """
 
-import numpy as np
 from decode_comparison.utils import load_configs, load_processed_data, set_global_seed, get_logger, handle_args, load_baseline_hyperparams, base_bb_models, load_scaler
-from decode_comparison.opt.baseline_opt import OptBaseline
 import tqdm
 import argparse
 import warnings

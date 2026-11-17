@@ -2,8 +2,6 @@
     Script dedicated to pre-processing, in a UNIFIED way, the datasets that will be used in the experiments. 
 """
 
-from turtle import st
-
 import numpy as np
 import pandas as pd
 import os
@@ -71,8 +69,12 @@ def pre_process_dataset(ds_name: str, logger, seed: int, store_info: bool = True
     configs = load_configs()
 
     # 1. loading the dataset
-    data = fetch_data(dataset_name = ds_name)
-    features, labels = data.drop(columns = 'target'), data['target']
+    if ds_name == 'real_use_case':
+        data = pd.read_csv('others/real_use_case/real_use_case.csv')
+        features, labels = data.drop(columns = 'result'), data['result']
+    else:
+        data = fetch_data(dataset_name = ds_name)
+        features, labels = data.drop(columns = 'target'), data['target']
     logger.debug(f"Successfully loaded the dataset {ds_name} with shape {features.shape}.")
     feature_names = features.columns.tolist()
     X, y = features.to_numpy(), labels.to_numpy()

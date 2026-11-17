@@ -15,9 +15,8 @@ import traceback
 import time
 import joblib
 import json
-from decode_comparison.utils import load_configs, get_logger, load_ds_info, load_processed_data, load_scaler, scale_data, base_bb_models, load_bb_model, load_decode_hyperparams, handle_args, set_global_seed, transform_synth_datasets, batch_predict, get_or_predict
+from decode_comparison.utils import load_configs, get_logger, load_ds_info, load_processed_data, scale_data, load_bb_model, load_decode_hyperparams, handle_args, set_global_seed, transform_synth_datasets, batch_predict, get_or_predict
 from decode_comparison.tree_surrogates.fit_surrogates import fit_model, extract_complexity_info
-from sklearn.metrics import cohen_kappa_score
 from decode_comparison.eval import multiple_zone_fidelity_test, neighbour_fidelity_test, performance_test, xai_test
 
 
@@ -101,7 +100,13 @@ def run_with_timeout(method, *args, timeout=300, **kwargs):
 
     try:
         if parent.poll(timeout):
-            status, value = parent.recv()
+            try:
+                status, value = parent.recv()
+            except EOFError:
+                process.join(timeout = 1)
+                status = 'error'
+                value = f"Worker closed the pipe before sending a result (exitcode={process.exitcode})"
+                return status, value, _
             process.join()
             return status, value, time.perf_counter() - start
 
