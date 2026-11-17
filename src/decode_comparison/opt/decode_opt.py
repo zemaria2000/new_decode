@@ -127,7 +127,7 @@ class OptDECODE:
     def generate_hyperparams(self, trial):
 
         # 1. generating the hyperparameters
-        max_depth = trial.suggest_int('max_depth', low = 2, high = 10, step = 1)
+        max_depth = trial.suggest_int('max_depth', low = 2, high = 7, step = 1)
         imp_threshold = trial.suggest_float('imp_threshold', 1e-7, 1e-2, log = True)
         n_steps = 'auto'
         adaptive = True
