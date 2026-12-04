@@ -83,8 +83,12 @@ class ALPA:
             raise ValueError('X must be a nonempty finite numerical 2-D array')
         return X
 
-    def _predict(self, X):
-        y = np.asarray(self.blackbox.predict(X))
+    def _predict(self, X, batch_size: int = 5000):
+        if len(X) > batch_size:
+            parts = [np.asarray(self.blackbox.predict(X[i:i + batch_size])) for i in range(0, len(X), batch_size)]
+            y = np.concatenate(parts, axis=0)
+        else:
+            y = np.asarray(self.blackbox.predict(X))
         if y.ndim != 1 or y.shape[0] != len(X):
             raise ValueError('blackbox.predict must yield one class per row')
         return y
@@ -185,9 +189,9 @@ class ALPA:
             raise ValueError('valley_fraction must be in (0, 1]')
         if len(X) < 3:
             raise ValueError('at least three rows are required for train/validation')
-        if not self.rho_values or any(not np.isfinite(r) or r < 0 or r > 2.5
+        if not self.rho_values or any(not np.isfinite(r) or r < 0
                                       for r in self.rho_values):
-            raise ValueError('rho_values must be a nonempty grid within [0, 2.5]')
+            raise ValueError('rho_values must be a nonempty grid of finite values >= 0')
         self._rng = np.random.default_rng(self.random_state)
         self.n_features_in_ = X.shape[1]
         categorical = np.asarray([] if self.categorical_indices is None else self.categorical_indices, dtype=int)

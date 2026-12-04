@@ -218,6 +218,45 @@ overall_hyperparams = {'dt':        DT_HYPERPARAMS,
                        'alpa':      ALPA_HYPERPARAMS, 
                        'bat':       BAT_HYPERPARAMS}
 
+def build_balanced_hyperparams(surr_model_name: str, base_hyperparams: dict, n_ess: int, n_train: int) -> dict:
+    """
+    Return a copy of the surrogate's hyperparameters calibrated to match DECODE's
+    ESS sample budget (`n_ess`: 1k / 5k / 25k / 250k for 2D / 3D / 4D / 5D+ under
+    configs.yaml) in terms of generated synthetic samples. Leaves `dt` and `decode*`
+    untouched.
+    """
+    params = dict(base_hyperparams)
+
+    if 'prelim' in surr_model_name:
+        # Global pool: generate exactly n_ess synthetic samples on top of trainX
+        params['new_size'] = int(n_train + n_ess)
+
+    elif surr_model_name == 'trepan':
+        # Per-node sampling across up to (2 * max_internal_nodes + 1) nodes (255 at depth 7).
+        # Floor at 60 (> required_sample_size(eps=0.05, delta=0.05) = 52) so purity stopping works.
+        max_nodes = 2 * int(params.get('max_internal_nodes', 127)) + 1
+        min_sample = max(60, int(round(n_ess / max_nodes)))
+        params['min_sample'] = min_sample
+        params['max_queries_per_node'] = min_sample
+
+    elif surr_model_name == 'bat':
+        # Per-node smeared sampling across up to min(2^(max_depth+1) - 1, 2*n_train - 1) nodes.
+        max_depth = int(params.get('max_depth', 7))
+        max_nodes = min((1 << (max_depth + 1)) - 1, max(1, 2 * n_train - 1))
+        ns = int(round(n_ess / max_nodes))
+        params['ns'] = max(20, min(2000, ns))
+
+    elif surr_model_name == 'alpa':
+        # Geometric 6-point grid [0, 1/16, 1/8, 1/4, 1/2, 1] * rho_max:
+        # sum(fractions) = 31/16 = 1.9375 -> total synthetic samples across the search
+        # grid matches n_ess (with the largest candidate reaching ~51.6% of n_ess).
+        n_tr_oracle = max(1, (2 * n_train) // 3)
+        fractions = (0.0, 1 / 16, 1 / 8, 1 / 4, 1 / 2, 1.0)
+        rho_max = n_ess / (sum(fractions) * n_tr_oracle)
+        params['rho_values'] = tuple(f * rho_max for f in fractions)
+
+    return params
+
 # Other important definitions
 
 # Set a timeout of 10 mins for surrogate model fitting
@@ -370,6 +409,8 @@ if __name__ == '__main__':
                     bb_probs_aux = None  # Not needed for non-DECODE models
 
                 # Defining the hyperparameters for the surrogate model representations
+                n_ess = ess_fit_dataset.shape[0]
+                n_train = trainX.shape[0]
                 if surr_model_name in ['decode_opt', 'decode_unl']:
                     method_hyperparams = load_decode_hyperparams(configs, ds_name = ds_name, seed = args.seed, model_name = model_name)               
                     if surr_model_name == 'decode_unl':
@@ -380,8 +421,10 @@ if __name__ == '__main__':
                         method_hyperparams.min_samples_split = 2
                 elif 'prelim' in surr_model_name:
                     surr_model_name_aux, sampler = surr_model_name.split('_')
-                    method_hyperparams = overall_hyperparams[surr_model_name_aux]
+                    method_hyperparams = build_balanced_hyperparams(surr_model_name, overall_hyperparams[surr_model_name_aux], n_ess = n_ess, n_train = n_train)
                     method_hyperparams['gen_name'] = sampler
+                elif surr_model_name in ['trepan', 'bat', 'alpa']:
+                    method_hyperparams = build_balanced_hyperparams(surr_model_name, overall_hyperparams[surr_model_name], n_ess = n_ess, n_train = n_train)
                 else:
                     method_hyperparams = overall_hyperparams[surr_model_name]
 

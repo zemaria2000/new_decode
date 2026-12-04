@@ -144,11 +144,18 @@ def _fit_prelim(bb_model, trainX, bb_model_preds, seed, cat_feature_idxs, dt_hyp
             X_synth = gen.sample(n_synth)
         X_synth = _snap_categorical_columns(X_synth, trainX, cat_feature_idxs, gen_name)
         X_combined = np.concatenate([X_synth, trainX], axis = 0)
+        batch_size = 5000
         if proba:
             class_one_idx = int(np.where(bb_model.classes_ == 1)[0][0])
-            y_combined = bb_model.predict_proba(X_combined)[:, class_one_idx]
+            y_combined = np.concatenate([
+                bb_model.predict_proba(X_combined[i:i + batch_size])[:, class_one_idx]
+                for i in range(0, len(X_combined), batch_size)
+            ], axis = 0)
         else:
-            y_synth = bb_model.predict(X_synth)
+            y_synth = np.concatenate([
+                bb_model.predict(X_synth[i:i + batch_size])
+                for i in range(0, len(X_synth), batch_size)
+            ], axis = 0)
             y_combined = np.concatenate([y_synth, bb_model_preds], axis = 0)
     else:
         X_combined = trainX
