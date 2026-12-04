@@ -7,7 +7,7 @@ from sklearn.metrics import cohen_kappa_score, accuracy_score, f1_score, precisi
 from .utils import scale_data
 from sklearn.metrics import pairwise_distances, mean_absolute_error, mean_squared_error, r2_score
 import gower
-from sklearn.neighbors import KNeighborsClassifier as KNN
+from sklearn.neighbors import KNeighborsClassifier as KNN, NearestNeighbors
 
 #######################################################################
 ####################### PERFORMANCE METRICS ###########################
@@ -64,6 +64,8 @@ def fidelity_score(bb_preds: np.ndarray, surr_preds: np.ndarray):
         Returns:
             - fidelity (float): fidelity score between the two sets of predictions
     """
+    if len(bb_preds) == 0:
+        return np.nan
     fidelity = np.sum(surr_preds == bb_preds)/len(bb_preds)
 
     return np.round(fidelity, 3)
@@ -73,6 +75,8 @@ def correctness_score(y_true: np.ndarray, surr_preds: np.ndarray):
     """
         Function that computes the correctness score of a surrogate model, which is defined as the accuracy of the surrogate model predictions with respect to the true labels.
     """
+    if len(y_true) == 0:
+        return np.nan
     correctness = np.sum(surr_preds == y_true)/len(y_true)
 
     return np.round(correctness, 3)
@@ -144,7 +148,100 @@ def xai_test(y_true, y_pred, surr_pred, n_classes):
         'jaccard_per_class': jaccard_per_class
     }
 
-def multiple_zone_fidelity_test(real_ds, synth_ds, synth_bb_preds, synth_surrogate_preds, ds_info, scaler, cat_feature_mask = None):
+def _gower_l1_embed(X, Y=None, cat_feature_mask=None):
+    """
+        Embed mixed numerical/categorical data so that Manhattan (L1) distance divided
+        by n_features equals exact Gower distance without allocating an O(N^2) matrix.
+        Numerical columns are scaled by their combined range; each categorical column is
+        one-hot encoded with value 0.5 so any mismatch contributes 0.5 + 0.5 = 1.0 in L1.
+    """
+    X_arr = np.asarray(X, dtype=float)
+    Y_arr = None if Y is None else np.asarray(Y, dtype=float)
+    n_features = X_arr.shape[1]
+
+    if cat_feature_mask is None:
+        cat_mask = np.zeros(n_features, dtype=bool)
+    else:
+        cat_mask = np.asarray(cat_feature_mask, dtype=bool)
+
+    combined = X_arr if Y_arr is None else np.vstack((X_arr, Y_arr))
+    n_x = X_arr.shape[0]
+    parts = []
+
+    num_idx = np.flatnonzero(~cat_mask)
+    if len(num_idx) > 0:
+        Z_num = combined[:, num_idx].astype(np.float32, copy=True)
+        mins = np.nanmin(Z_num, axis=0)
+        maxs = np.nanmax(Z_num, axis=0)
+        ranges = maxs - mins
+        nonzero = ranges > 0
+        Z_num[:, nonzero] = (Z_num[:, nonzero] - mins[nonzero]) / ranges[nonzero]
+        Z_num[:, ~nonzero] = 0.0
+        parts.append(Z_num)
+
+    cat_idx = np.flatnonzero(cat_mask)
+    for j in cat_idx:
+        col = combined[:, j]
+        uniques, inv = np.unique(col, return_inverse=True)
+        if len(uniques) <= 1:
+            continue
+        oh = np.zeros((combined.shape[0], len(uniques)), dtype=np.float32)
+        oh[np.arange(combined.shape[0]), inv] = 0.5
+        parts.append(oh)
+
+    if not parts:
+        Z_emb = np.zeros((combined.shape[0], 1), dtype=np.float32)
+    else:
+        Z_emb = np.hstack(parts)
+
+    if Y_arr is None:
+        return Z_emb, n_features
+    return Z_emb[:n_x], Z_emb[n_x:], n_features
+
+
+def compute_zone_groups(real_ds, synth_ds, ds_info, scaler, cat_feature_mask=None, kth_neighbor: int = 5):
+    """
+        Precompute the 5 quantile-based distance zone index groups for synth_ds relative
+        to real_ds. Depends only on the dataset (independent of BB model and surrogate).
+    """
+    if cat_feature_mask is None:
+        cat_feature_mask = np.zeros(real_ds.shape[1], dtype=bool)
+    else:
+        cat_feature_mask = np.asarray(cat_feature_mask, dtype=bool)
+
+    k = min(kth_neighbor, len(real_ds))
+    if np.sum(cat_feature_mask) > 0:
+        synth_emb, real_emb, n_features = _gower_l1_embed(synth_ds, real_ds, cat_feature_mask=cat_feature_mask)
+        nn = NearestNeighbors(n_neighbors=k, metric='manhattan')
+        nn.fit(real_emb)
+        dists, _ = nn.kneighbors(synth_emb)
+        nearest_distances = dists[:, -1] / n_features
+    else:
+        if scaler is not None:
+            real_ds_scaled = scale_data(real_ds, scaler=scaler, ds_info=ds_info)
+            synth_ds_scaled = scale_data(synth_ds, scaler=scaler, ds_info=ds_info)
+        else:
+            real_ds_scaled = real_ds
+            synth_ds_scaled = synth_ds
+        nn = NearestNeighbors(n_neighbors=k, metric='euclidean')
+        nn.fit(real_ds_scaled)
+        dists, _ = nn.kneighbors(synth_ds_scaled)
+        nearest_distances = dists[:, -1]
+
+    quantiles = np.quantile(nearest_distances, q=[0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    sobol_ds_groups = dict()
+    for i in range(len(quantiles) - 1):
+        mask = (
+            (nearest_distances >= quantiles[i]) & (nearest_distances < quantiles[i + 1])
+            if i != len(quantiles) - 2
+            else (nearest_distances >= quantiles[i]) & (nearest_distances <= quantiles[i + 1])
+        )
+        sobol_ds_groups[f"zone_{i}"] = np.where(mask)[0]
+
+    return sobol_ds_groups
+
+
+def multiple_zone_fidelity_test(real_ds, synth_ds, synth_bb_preds, synth_surrogate_preds, ds_info, scaler, cat_feature_mask = None, precomputed_zones = None):
     """
         Evaluating the fidelity of the surrogate model across different zones of the input space, based on the distance between the samples in the Sobol test set and those in the training set.
         Args:
@@ -154,45 +251,54 @@ def multiple_zone_fidelity_test(real_ds, synth_ds, synth_bb_preds, synth_surroga
             - synth_surrogate_preds: the surrogate model predictions for the synthetic test set
             - scaler: the scaler used to normalise the data (used for DECODE)
             - cat_feature_mask: a boolean mask indicating which features are categorical
+            - precomputed_zones: optional dict from compute_zone_groups() to avoid recomputing distances
         Returns:
-            - per_group_fidelity (np.array): a list containing the fidelity scores for each group of samples in the synthetic test set, based on their distance to the training set
+            - per_group_fidelity (dict): fidelity scores for each distance quantile zone
     """
-
-    if cat_feature_mask is None:
-        cat_feature_mask = np.zeros(real_ds.shape[1], dtype=bool)
-
-    # 5.1. Calculate distances
-    if np.sum(cat_feature_mask) > 0:
-        # If we have a mixed-type dataset, we will use the Gower distance - https://github.com/wwwjk366/gower/tree/master
-        distances = gower.gower_matrix(synth_ds, real_ds, cat_features = cat_feature_mask)
+    if precomputed_zones is not None:
+        sobol_ds_groups = precomputed_zones
     else:
-        if scaler is not None:
-            real_ds_scaled = scale_data(real_ds, scaler = scaler, ds_info = ds_info)
-            synth_ds_scaled = scale_data(synth_ds, scaler = scaler, ds_info = ds_info)
-            distances = pairwise_distances(synth_ds_scaled, real_ds_scaled, metric = 'euclidean')
-        else:
-            distances = pairwise_distances(synth_ds, real_ds, metric = 'euclidean')
-    # distances = np.min(distances, axis = 1)  # distance to the nearest training sample
-    nearest_distances = np.partition(distances, kth = 4, axis = 1)[:, 4]  #  distance to the 5th nearest training sample (to avoid outliers)
-    
-    # 5.2. Dividing the Sobol test set into 5 quantile based groups
-    quantiles = np.quantile(nearest_distances, q = [0, 0.2, 0.4, 0.6, 0.8, 1.0])
-    sobol_ds_groups = dict()
-    for i in range(len(quantiles) - 1):
-        mask = (nearest_distances >= quantiles[i]) & (nearest_distances < quantiles[i + 1]) if i != len(quantiles) - 2 else (nearest_distances >= quantiles[i]) & (nearest_distances <= quantiles[i + 1])
-        group_indices = np.where(mask)[0]
-        sobol_ds_groups[f"zone_{i}"] = group_indices
+        sobol_ds_groups = compute_zone_groups(
+            real_ds=real_ds,
+            synth_ds=synth_ds,
+            ds_info=ds_info,
+            scaler=scaler,
+            cat_feature_mask=cat_feature_mask,
+        )
 
-    # 5.3. Evaluate fidelity within each group
     per_group_fidelity = dict()
     for key, group in sobol_ds_groups.items():
-        # Fidelity measurements
-        per_group_fidelity[key] = fidelity_score(bb_preds = synth_bb_preds[group], surr_preds = synth_surrogate_preds[group]).round(3)
+        per_group_fidelity[key] = np.round(
+            fidelity_score(bb_preds=synth_bb_preds[group], surr_preds=synth_surrogate_preds[group]),
+            3,
+        )
 
     return per_group_fidelity
 
 
-def neighbour_fidelity_test(synth_ds, scaler, synth_bb_preds, synth_surrogate_preds, ds_info, cat_feature_mask, min_proportion: float = 0.2, **knn_kwargs):
+def compute_boundary_indices(synth_ds, scaler, synth_bb_preds, ds_info, cat_feature_mask, min_proportion: float = 0.2, **knn_kwargs):
+    """
+        Precompute indices of synthetic samples near the black-box decision boundary.
+        Depends only on (dataset, bb_model), independent of the surrogate model.
+        Uses exact Gower-equivalent Manhattan L1 embedding for mixed features to avoid O(N^2) RAM.
+    """
+    cat_mask = np.zeros(synth_ds.shape[1], dtype=bool) if cat_feature_mask is None else np.asarray(cat_feature_mask, dtype=bool)
+    if np.sum(cat_mask) > 0:
+        synth_rep, _ = _gower_l1_embed(synth_ds, None, cat_feature_mask=cat_mask)
+        knn = KNN(metric='manhattan', **knn_kwargs)
+    else:
+        synth_rep = scale_data(synth_ds, scaler=scaler, ds_info=ds_info)
+        knn = KNN(metric='euclidean', **knn_kwargs)
+
+    knn.fit(synth_rep, synth_bb_preds)
+    probs = knn.predict_proba(synth_rep)
+
+    n_supported_classes = np.sum(probs >= min_proportion, axis=1)
+    boundary_mask = n_supported_classes >= 2
+    return np.where(boundary_mask)[0]
+
+
+def neighbour_fidelity_test(synth_ds, scaler, synth_bb_preds, synth_surrogate_preds, ds_info, cat_feature_mask, min_proportion: float = 0.2, precomputed_boundary_idx = None, **knn_kwargs):
     """
         Test focused on evaluating the fidelity of the surrogate model but when focusing on samples closer to the decision boundary.
         Args:
@@ -203,30 +309,31 @@ def neighbour_fidelity_test(synth_ds, scaler, synth_bb_preds, synth_surrogate_pr
             - ds_info: the dataset info object created for the current repository
             - cat_feature_mask: a boolean mask indicating which features are categorical
             - min_proportion: the minimum proportion of neighbours that must belong to a different class for a sample to be considered close to the decision boundary
+            - precomputed_boundary_idx: optional array from compute_boundary_indices() to avoid recomputing k-NN
             - knn_kwargs: additional keyword arguments for the KNN classifier used to find the nearest neighbours
         Returns:
             - metrics (dict): a dictionary containing various fidelity metrics for the samples close to the decision boundary, including fidelity, Jaccard similarity, and Cohen's kappa score
-    """    
-
-    # Fit a KNN model to the test set
-    if np.sum(cat_feature_mask) > 0:
-        D = gower.gower_matrix(synth_ds, cat_features = cat_feature_mask)
-        knn = KNN(metric = 'precomputed', 
-                  **knn_kwargs)
-        knn.fit(D, synth_bb_preds)
+    """
+    if precomputed_boundary_idx is not None:
+        boundary_samples_idx = precomputed_boundary_idx
     else:
-        synth_ds_scaled = scale_data(synth_ds, scaler = scaler, ds_info = ds_info)
-        knn = KNN(metric = 'euclidean',
-                  **knn_kwargs)
-        knn.fit(synth_ds_scaled, synth_bb_preds)
+        boundary_samples_idx = compute_boundary_indices(
+            synth_ds=synth_ds,
+            scaler=scaler,
+            synth_bb_preds=synth_bb_preds,
+            ds_info=ds_info,
+            cat_feature_mask=cat_feature_mask,
+            min_proportion=min_proportion,
+            **knn_kwargs,
+        )
 
-    # obtain prediction probabilities
-    probs = knn.predict_proba(synth_ds_scaled if np.sum(cat_feature_mask) == 0 else D)
-
-    # Obtain the number of samples (neighbour-wise) where at least min_proportion of the neighbours belong to a different class
-    n_supported_classes = np.sum(probs >= min_proportion, axis = 1)
-    boundary_mask = n_supported_classes >= 2
-    boundary_samples_idx = np.where(boundary_mask)[0]
+    if len(boundary_samples_idx) == 0:
+        return {
+            'fidelity': np.nan,
+            'jaccard_global': np.nan,
+            'jaccard_per_class': np.full(ds_info.n_classes, np.nan),
+            'kappa': np.nan
+        }
 
     # Obtain different metrics
     ## fidelity

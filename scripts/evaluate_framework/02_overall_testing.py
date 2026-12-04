@@ -17,7 +17,7 @@ import joblib
 import json
 from decode_comparison.utils import load_configs, get_logger, load_ds_info, load_processed_data, scale_data, load_bb_model, load_decode_hyperparams, handle_args, set_global_seed, transform_synth_datasets, batch_predict, get_or_predict, load_scaler
 from decode_comparison.tree_surrogates.fit_surrogates import fit_model, extract_complexity_info
-from decode_comparison.eval import multiple_zone_fidelity_test, neighbour_fidelity_test, performance_test, xai_test
+from decode_comparison.eval import compute_boundary_indices, compute_zone_groups, multiple_zone_fidelity_test, neighbour_fidelity_test, performance_test, xai_test
 
 
 def parse_args() -> argparse.Namespace:
@@ -187,13 +187,6 @@ DECODE_HYPERPARAMS = dict(
     adaptive = True,
     # use_logging = False
 )
-SOFTDTREE_HYPERPARAMS = dict(
-    max_depth = 7,
-    max_features = 1.0,
-    max_epoch = 50,
-    batch_size = 16,
-    # random_seed = args.seed
-)
 TREPAN_HYPERPARAMS = dict( 
     max_depth = 7,
     max_internal_nodes = 127,   # Depth 7 (internal do not account for the leaves, so 2^7 - 1 = 127)
@@ -303,14 +296,22 @@ if __name__ == '__main__':
                                                  decoder = decoder,
                                                  require_encoding = require_encoding)
 
-        # Scaling the datasets
+        # Scaling the datasets (ess_fit_dataset_scaled is used for black-box predictions; DECODE itself fits on unscaled ess_fit_dataset)
         trainX_scaled, testX_scaled = scale_data(trainX, scaler = scaler, ds_info = ds_info), scale_data(testX, scaler = scaler, ds_info = ds_info)
         sobol_dataset_scaled = scale_data(sobol_dataset, scaler = scaler, ds_info = ds_info)
         ess_fit_dataset_scaled = scale_data(ess_fit_dataset, scaler = scaler, ds_info = ds_info)
-        # NOTE: ess does not need to be scaled as it is only used by the DECODE variations, which accept as inputs the unscaled data
         
         # Categorical feature mask (for future use)
         cat_feature_mask = np.asarray(ds_info.feature_types) == "C"
+
+        # Precompute distance-based Sobol zone groups once per dataset
+        zone_groups = compute_zone_groups(
+            real_ds = trainX,
+            synth_ds = sobol_dataset,
+            ds_info = ds_info,
+            scaler = scaler,
+            cat_feature_mask = cat_feature_mask,
+        )
 
 
         for model_name in tqdm.tqdm(args.model, desc = 'Testing the framework for the models', leave = False):
@@ -337,6 +338,17 @@ if __name__ == '__main__':
                                                  batch_size = 5000)
             bb_model_sobol_preds = np.argmax(bb_model_sobol_probs, axis = 1)
             bb_model_ess_preds = np.argmax(bb_model_ess_probs, axis = 1)
+
+            # Precompute boundary sample indices once per (dataset, black-box model)
+            boundary_idx = compute_boundary_indices(
+                synth_ds = sobol_dataset,
+                scaler = scaler,
+                synth_bb_preds = bb_model_sobol_preds,
+                ds_info = ds_info,
+                cat_feature_mask = cat_feature_mask,
+                min_proportion = 0.2,
+                n_neighbors = 10,
+            )
 
 
             ####################################################################
@@ -420,6 +432,7 @@ if __name__ == '__main__':
                                                                        ds_info = ds_info,
                                                                        cat_feature_mask = cat_feature_mask,
                                                                        min_proportion = 0.2,
+                                                                       precomputed_boundary_idx = boundary_idx,
                                                                        n_neighbors = 10)
                         zone_fid_metrics = multiple_zone_fidelity_test(real_ds = trainX,
                                                                        synth_ds = sobol_dataset,
@@ -427,7 +440,8 @@ if __name__ == '__main__':
                                                                        synth_surrogate_preds = sobol_surr_preds,
                                                                        ds_info = ds_info,
                                                                        cat_feature_mask = cat_feature_mask,
-                                                                       scaler = scaler)
+                                                                       scaler = scaler,
+                                                                       precomputed_zones = zone_groups)
 
                         # extracting complexity information
                         complexity_info_dict = extract_complexity_info(surr_model_name = surr_model_name, surr_model = surr_model)
@@ -497,6 +511,7 @@ if __name__ == '__main__':
                                                                                     ds_info = ds_info,
                                                                                     cat_feature_mask = cat_feature_mask,
                                                                                     min_proportion = 0.2,
+                                                                                    precomputed_boundary_idx = boundary_idx,
                                                                                     n_neighbors = 10)
                                     zone_fid_metrics = multiple_zone_fidelity_test(real_ds = trainX,
                                                                                     synth_ds = sobol_dataset,
@@ -504,9 +519,10 @@ if __name__ == '__main__':
                                                                                     synth_surrogate_preds = sobol_surr_preds,
                                                                                     ds_info = ds_info,
                                                                                     cat_feature_mask = cat_feature_mask,
-                                                                                    scaler = scaler)
+                                                                                    scaler = scaler,
+                                                                                    precomputed_zones = zone_groups)
                                     # extracting complexity information
-                                    complexity_info_dict = extract_complexity_info(surr_model_name = 'decode_optimised', surr_model = pruned_decode)
+                                    complexity_info_dict = extract_complexity_info(surr_model_name = surr_model_name_aux, surr_model = pruned_decode)
 
                                     # Results to df
                                     aux_real_perf_metrics_df = pd.DataFrame([real_perf_metrics], index = [0])

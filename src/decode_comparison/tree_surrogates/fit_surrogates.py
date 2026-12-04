@@ -283,8 +283,14 @@ def extract_complexity_info(surr_model_name: str,
             return lengths
         rule_lengths = _get_rule_lenghts()
         avg_rule_length = np.mean(rule_lengths)
-        # 3. total number of processed samples
-        total_samples = tree.n_node_samples[0]
+        # 3. total number of processed samples & oracle queries
+        total_samples = int(tree.n_node_samples[0])
+        if surr_model_name.lower() == 'alpa':
+            n_real = len(surr_model.train_indices_) + len(surr_model.validation_indices_)
+            n_art_total = sum(int(r['n_artificial']) for r in getattr(surr_model, 'search_results_', []))
+            total_oracle_queries = int(n_real + n_art_total)
+        else:
+            total_oracle_queries = total_samples
 
     elif surr_model_name.lower() == 'trepan':
 
@@ -309,10 +315,11 @@ def extract_complexity_info(surr_model_name: str,
             return lengths
 
         rule_lengths = _get_rule_lengths(nodes_list[0])
-        avg_rule_length = np.mean(rule_lengths)
+        avg_rule_length = float(np.mean(rule_lengths))
 
-        # 2. total number of processed samples
-        total_samples = surr_model.n_generated_instances_   # NOTE: These are just the synthetic instances...
+        # 2. total number of processed samples & oracle queries (real + synthetic)
+        total_oracle_queries = int(surr_model.n_oracle_queries_)
+        total_samples = total_oracle_queries
 
     elif surr_model_name.lower() == 'bat':
         
@@ -338,31 +345,43 @@ def extract_complexity_info(surr_model_name: str,
                 stack.append((node.right, depth + 1))
                 stack.append((node.left, depth + 1))
         total_nodes = n_internal + n_leaves
-        avg_rule_length = np.mean(lengths)
+        avg_rule_length = float(np.mean(lengths))
 
-        # 2. total number of processed samples
-        total_samples = total_nodes * surr_model.ns_ + surr_model.X_original_.shape[0]  # NOTE: For each node, BAT creates ns_ synthetic samples. We also have the original sapmles that were used to fit the model!
+        # 2. exact pre-pruning oracle queries and total processed samples from growth_stats_
+        growth_stats = getattr(surr_model, 'growth_stats_', None)
+        if growth_stats is not None and 'teacher_rows' in growth_stats:
+            total_oracle_queries = int(growth_stats['teacher_rows'])
+            if getattr(surr_model, 'selection', 'original') == 'original':
+                total_samples = int(total_oracle_queries + surr_model.X_original_.shape[0])
+            else:
+                total_samples = total_oracle_queries
+        else:
+            total_samples = int(total_nodes * surr_model.ns_ + surr_model.X_original_.shape[0])
+            total_oracle_queries = total_samples
 
     elif 'decode' in surr_model_name.lower():
 
-        n_leaves = np.sum(np.array(surr_model.LEAF) == 1)
+        leaf_mask = np.array(surr_model.LEAF) == 1
+        depths = np.array(surr_model.DEPTH)
+        n_leaves = int(np.sum(leaf_mask))
         total_nodes = len(surr_model.LEAF)
         n_internal = total_nodes - n_leaves
-        max_depth = max(surr_model.DEPTH)
+        max_depth = int(np.max(depths))
 
-        # extracting all tree paths
-        paths = surr_model.extract_base_paths()
-        rule_lengths = [len(path) for path in paths]
-        avg_rule_length = np.mean(rule_lengths)
+        # Rule length = number of decision splits (depth) to each leaf, matching all other surrogates
+        rule_lengths = depths[leaf_mask]
+        avg_rule_length = float(np.mean(rule_lengths))
 
-        # Total training length
-        total_samples = surr_model.dataset.shape[0]
+        # Total training length & oracle queries
+        total_samples = int(surr_model.dataset.shape[0])
+        total_oracle_queries = total_samples
 
     return {
-        'n_internal_nodes': n_internal,
-        'n_leaves': n_leaves,
-        'total_nodes': total_nodes,
-        'max_depth': max_depth,
-        'avg_rule_length': avg_rule_length,
-        'total_length': total_samples
+        'n_internal_nodes': int(n_internal),
+        'n_leaves': int(n_leaves),
+        'total_nodes': int(total_nodes),
+        'max_depth': int(max_depth),
+        'avg_rule_length': float(avg_rule_length),
+        'total_length': int(total_samples),
+        'total_oracle_queries': int(total_oracle_queries),
     }
