@@ -108,8 +108,17 @@ class ALPA:
             if len(np.unique(valley_labels)) < 2:
                 raise ValueError('The selected valley points contain only one '
                                  'predicted class; increase n_valleys')
-            # For each valley, choose its nearest valley of a DIFFERENT class.
-            squared = ((valleys[:, None, :] - valleys[None, :, :]) ** 2).sum(axis=2)
+            # For each valley, choose its nearest valley of a DIFFERENT class
+            # using squared Euclidean distance on continuous features plus
+            # Hamming mismatch count on categorical features.
+            if len(self.continuous_indices_) > 0:
+                v_cont = valleys[:, self.continuous_indices_]
+                squared = ((v_cont[:, None, :] - v_cont[None, :, :]) ** 2).sum(axis=2)
+            else:
+                squared = np.zeros((len(valleys), len(valleys)), dtype=float)
+            if len(self.categorical_indices_) > 0:
+                v_cat = valleys[:, self.categorical_indices_]
+                squared = squared + (v_cat[:, None, :] != v_cat[None, :, :]).sum(axis=2)
             squared[valley_labels[:, None] == valley_labels[None, :]] = np.inf
             nearest = np.argmin(squared, axis=1)
             if not np.isfinite(squared[np.arange(len(valleys)), nearest]).all():
@@ -181,10 +190,11 @@ class ALPA:
             raise ValueError('rho_values must be a nonempty grid within [0, 2.5]')
         self._rng = np.random.default_rng(self.random_state)
         self.n_features_in_ = X.shape[1]
-        categorical = np.asarray([] if self.categorical_indices is None else self.categorical_indices)
+        categorical = np.asarray([] if self.categorical_indices is None else self.categorical_indices, dtype=int)
+        self.categorical_indices_ = categorical
         self.continuous_indices_ = np.setdiff1d(
             np.arange(self.n_features_in_),
-            categorical.astype(int),
+            categorical,
         )
         oracle_y = self._predict(X)
         # Algorithm 1: reserve 1/3 of original oracle rows for validation.

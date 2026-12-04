@@ -6,6 +6,67 @@ from decode_comparison.utils import scale_data
 import numpy as np
 import time
 
+try:
+    from trepan import Trepan as _BaseTrepan
+except ImportError:
+    _BaseTrepan = object
+
+
+class SafeTrepan(_BaseTrepan):
+    """
+        Trepan subclass enforcing an optional max_depth cap and guarding against
+        empty child instance pools during _refresh_estimates.
+    """
+
+    def __init__(self, *args, max_depth: int | None = None, **kwargs):
+        self.max_depth = max_depth
+        super().__init__(*args, **kwargs)
+
+    def _validate_parameters(self) -> None:
+        super()._validate_parameters()
+        if self.max_depth is not None and self.max_depth < 0:
+            raise ValueError("max_depth must be >= 0 or None")
+
+    def _decide_leaf(self, node) -> bool:
+        if self.max_depth is not None and node.depth >= self.max_depth:
+            return True
+        return super()._decide_leaf(node)
+
+    def _refresh_estimates(self, node) -> None:
+        _, y_pool = node.pool()
+        if len(y_pool) == 0:
+            node.class_counts = {}
+            node.label = node.parent.label if node.parent is not None else None
+            node.fidelity = 1.0
+            return
+        super()._refresh_estimates(node)
+
+
+def _snap_categorical_columns(X_synth: np.ndarray, trainX: np.ndarray, cat_feature_idxs: list, gen_name: str) -> np.ndarray:
+    """
+        Project continuous synthetic values in categorical columns back onto valid
+        discrete category codes observed in trainX.
+    """
+    if not cat_feature_idxs or len(X_synth) == 0:
+        return X_synth
+    X_out = X_synth.copy()
+    for j in cat_feature_idxs:
+        observed = np.sort(np.unique(trainX[:, j]))
+        if len(observed) == 1:
+            X_out[:, j] = observed[0]
+        elif gen_name == 'unif':
+            span = observed[-1] - observed[0]
+            if span > 0:
+                scaled = (X_out[:, j] - observed[0]) / span
+                idx = np.clip(np.floor(scaled * len(observed)).astype(int), 0, len(observed) - 1)
+                X_out[:, j] = observed[idx]
+            else:
+                X_out[:, j] = observed[0]
+        else:
+            idx = np.argmin(np.abs(X_out[:, j:j + 1] - observed[None, :]), axis = 1)
+            X_out[:, j] = observed[idx]
+    return X_out
+
 def _fit_dt_surrogate(trainX, bb_model_preds, hyperparams, seed):
     """
         Fit a Decision Tree surrogate model
@@ -40,34 +101,66 @@ def _fit_trepan(bb_model, trainX, trainY, seed, cat_feature_idxs, hyperparams):
     """
         Fit a TREPAN surrogate model
     """
-    from trepan import Trepan, Oracle
+    from trepan import Oracle
     t0 = time.perf_counter()
     oracle = Oracle(model = bb_model)
-    trepan_model = Trepan(oracle = oracle,
-                          categorical_features = cat_feature_idxs,
-                          random_state = seed,
-                          **hyperparams)
+    trepan_model = SafeTrepan(oracle = oracle,
+                              categorical_features = cat_feature_idxs,
+                              random_state = seed,
+                              **hyperparams)
     trepan_model.fit(X = trainX, y = trainY)
     t1 = time.perf_counter()
     return trepan_model, t1-t0
 
-def _fit_prelim(bb_model, trainX, trainY, seed, dt_hyperparams, prelim_hyperparams):
+def _fit_prelim(bb_model, trainX, bb_model_preds, seed, cat_feature_idxs, dt_hyperparams, prelim_hyperparams):
     """
-        Fit a PRELIM surrogate model
+        Fit a PRELIM surrogate model using black-box predictions on both real and
+        synthetic points, snapping categorical features and avoiding Gen_smote
+        training-row duplication when new_size < 2 * len(trainX).
     """
-    from prelim.prelim import prelim
+    from prelim.generators import build_generator
     from sklearn.tree import DecisionTreeClassifier
+
     t0 = time.perf_counter()
+    params = dict(prelim_hyperparams)
+    gen_name = params['gen_name']
+    proba = params.get('proba', False)
+    new_size = params.get('new_size', max(1000, int(1.5 * trainX.shape[0])))
+    n_train = trainX.shape[0]
+    if new_size < n_train:
+        raise ValueError(f"new_size ({new_size}) must be at least len(trainX) ({n_train})")
+
+    n_synth = new_size - n_train
     aux_tree = DecisionTreeClassifier(random_state = seed, **dt_hyperparams)
-    prelim_model = prelim(X = trainX,
-                          y = trainY, 
-                          bb_model = bb_model,
-                          wb_model = aux_tree,
-                          new_size = max(1000, int(1.5*trainX.shape[0])),    # Manual parameter for now...
-                          seed = seed,
-                          **prelim_hyperparams)
+
+    if n_synth > 0:
+        gen = build_generator(gen_name, seed = seed)
+        gen.fit(trainX, bb_model_preds, metamodel = bb_model)
+        if gen_name == 'smote':
+            # Gen_smote returns trainX followed by synthetic SMOTE rows only when
+            # requested size > n_train; request n_train + n_synth and drop duplicates.
+            X_synth = gen.sample(n_train + n_synth)[n_train:n_train + n_synth]
+        else:
+            X_synth = gen.sample(n_synth)
+        X_synth = _snap_categorical_columns(X_synth, trainX, cat_feature_idxs, gen_name)
+        X_combined = np.concatenate([X_synth, trainX], axis = 0)
+        if proba:
+            class_one_idx = int(np.where(bb_model.classes_ == 1)[0][0])
+            y_combined = bb_model.predict_proba(X_combined)[:, class_one_idx]
+        else:
+            y_synth = bb_model.predict(X_synth)
+            y_combined = np.concatenate([y_synth, bb_model_preds], axis = 0)
+    else:
+        X_combined = trainX
+        if proba:
+            class_one_idx = int(np.where(bb_model.classes_ == 1)[0][0])
+            y_combined = bb_model.predict_proba(trainX)[:, class_one_idx]
+        else:
+            y_combined = bb_model_preds
+
+    aux_tree.fit(X_combined, y_combined)
     t1 = time.perf_counter()
-    return prelim_model, t1-t0
+    return aux_tree, t1-t0
 
 def _fit_bat(bb_model, trainX, trainY, seed, categorical_features_idxs, bat_hyperparams):
     """
@@ -130,7 +223,7 @@ def fit_model(model_name: str,
         raise ValueError(f"Model name {model_name} is not supported. Please choose from ['dt', 'decode', 'trepan', 'prelim', 'alpa', 'bat'].")
     
     # Create auxiliary variables if required
-    if model_name.lower() in ['trepan', 'bat', 'alpa']:
+    if model_name.lower() in ['trepan', 'bat', 'alpa'] or 'prelim' in model_name.lower():
         # extract categorical feature indexes from the ds_info object
         cat_feature_idxs = [i for i, ft in enumerate(ds_info.feature_types) if ft == 'C']
     # Scaling the data
@@ -145,15 +238,16 @@ def fit_model(model_name: str,
     # TREPAN - it does not actually require a y val, as it will continuously query the black-box model. We provide it anyway
     if model_name.lower() == 'trepan':
         return _fit_trepan(bb_model, trainX_scaled, trainY, seed, cat_feature_idxs, method_hyperparams)
-    # PRELIM uses the real labels from the dataset, and it then generates new sets of points which will be labelled by the black-box model
+    # PRELIM - train consistently on black-box predictions for both real and synthetic samples
     if 'prelim' in model_name.lower():
-        return _fit_prelim(bb_model, trainX_scaled, trainY, seed, dt_hyperparams, method_hyperparams)
+        return _fit_prelim(bb_model, trainX_scaled, bb_model_preds, seed, cat_feature_idxs, dt_hyperparams, method_hyperparams)
     # ALPA does not require labels from the dataset
     if model_name.lower() == 'alpa':
         return _fit_alpa(bb_model, trainX_scaled, seed, cat_feature_idxs, dt_hyperparams, method_hyperparams)
-    # Similar to TREPAN, BAT will continuously query the black-box model. Nonetheless, for validation purposes, and if using 'original' mode, it will also require the original dataset labels
+    # BAT - only pass y_original when pruning selection explicitly uses original true labels
     if model_name.lower() == 'bat':
-        return _fit_bat(bb_model, trainX_scaled, trainY, seed, cat_feature_idxs, method_hyperparams)
+        y_bat = trainY if method_hyperparams.get('selection', 'original') == 'original' else None
+        return _fit_bat(bb_model, trainX_scaled, y_bat, seed, cat_feature_idxs, method_hyperparams)
 
 
 

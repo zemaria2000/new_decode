@@ -195,10 +195,12 @@ SOFTDTREE_HYPERPARAMS = dict(
     # random_seed = args.seed
 )
 TREPAN_HYPERPARAMS = dict( 
+    max_depth = 7,
     max_internal_nodes = 127,   # Depth 7 (internal do not account for the leaves, so 2^7 - 1 = 127)
     delta = 0.05,
     min_sample = 1000,
     criterion = 'gain_ratio',
+    max_thresholds_per_feature = 64,
 )
 PRELIM_HYPERPARAMS = dict(
     proba = False
@@ -212,7 +214,8 @@ BAT_HYPERPARAMS = dict(
     # max_leaves = 32,
     ns = 100,
     smear_probability = 0.25,
-    selection = 'original',
+    selection = 'teacher_original',
+    on_sampling_failure = 'leaf',
     min_original_leaf = 1
 )
 overall_hyperparams = {'dt':        DT_HYPERPARAMS, 
