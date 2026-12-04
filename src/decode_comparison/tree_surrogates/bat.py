@@ -258,7 +258,16 @@ class BornAgainTree:
             teacher_X = self.teacher_input_transform(teacher_X)
         self.growth_stats_['teacher_calls'] += 1
         self.growth_stats_['teacher_rows'] += len(X)
-        return self._target(self.teacher_.predict(teacher_X), len(X))
+        batch_size = 5000
+        if len(X) > batch_size:
+            if hasattr(teacher_X, 'iloc'):
+                parts = [np.asarray(self.teacher_.predict(teacher_X.iloc[i:i + batch_size])) for i in range(0, len(X), batch_size)]
+            else:
+                parts = [np.asarray(self.teacher_.predict(teacher_X[i:i + batch_size])) for i in range(0, len(X), batch_size)]
+            raw_preds = np.concatenate(parts, axis=0)
+        else:
+            raw_preds = self.teacher_.predict(teacher_X)
+        return self._target(raw_preds, len(X))
 
     def _smear(self, n):
         X = self.X_original_

@@ -48,7 +48,7 @@ if __name__ == '__main__':
         ds_info = load_ds_info(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
         require_encoding = ds_name in require_encoding_ds_list
         if require_encoding:
-            ae = load_model(os.path.join(configs.folders.models, ds_name.lower(), f"seed_{args.seed}", 'autoencoder.keras'))
+            ae = load_model(os.path.join(configs.folders.models, ds_name, f"seed_{args.seed}", 'autoencoder.keras'))
             decoder = ae.get_layer('decoder')
         else:
             decoder = None
@@ -72,7 +72,9 @@ if __name__ == '__main__':
                                     model_name = model_name,
                                     X = ess_opt_set_scaled,
                                     npz_path = os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}", f"ess_opt_probs.npz"),
-                                    proba = True)
+                                    batch_size = 5000,
+                                    proba = True,
+                                    logger = logger)
             y_pred = np.argmax(y_prob, axis = 1)
 
             # if we only have 1 predicted class...
