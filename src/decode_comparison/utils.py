@@ -279,7 +279,7 @@ def transform_synth_datasets(synth_set: np.ndarray,
     if require_encoding:
         from .mixed_ae import transform_preds
         # decode the dataset
-        decoded_synth_set = decoder.predict(synth_set)
+        decoded_synth_set = decoder.predict(synth_set, batch_size = 4096, verbose = 0)
         # transform the preds back to the original format (espcieally for categorical dataset)
         scaled_synth_set = transform_preds(decoded_synth_set, ds_info)
         # Put the set in the original space (inverse scaling)
@@ -379,30 +379,75 @@ def fit_bb_model(ds_name: str,
         return base_model
 
 
-def batch_predict(model, X, batch_size: int = 5000, proba = False):
+def batch_predict(model, X, batch_size: int = 5000, proba: bool = False, show_progress: bool = False):
     """
-        Function to predict the labels of the data in batches to avoid memory issues
+        Function to predict the labels (or class probabilities) of the data in batches to avoid memory issues.
     """
-    y = None
+    dtype = np.float32 if proba else np.int16
+    n_samples = X.shape[0]
+    if n_samples == 0:
+        return np.empty((0,), dtype=dtype)
 
-    for start in tqdm.tqdm(range(0, X.shape[0], batch_size), desc = "Batch Predicting", unit = "batch"
-    ):
-        end = min(start + batch_size, X.shape[0])
+    y = None
+    starts = range(0, n_samples, batch_size)
+    if show_progress and n_samples > batch_size:
+        starts = tqdm.tqdm(starts, desc = "Batch Predicting", unit = "batch")
+
+    for start in starts:
+        end = min(start + batch_size, n_samples)
         X_batch = X[start:end]
         # Predict current batch
         if proba:
-            batch_y = model.predict_proba(X_batch).astype(np.float32)
-            dtype = np.float32
+            batch_y = np.asarray(model.predict_proba(X_batch), dtype=np.float32)
         else:
-            batch_y = model.predict(X_batch).astype(np.int16)
-            dtype = np.int16
+            batch_y = np.asarray(model.predict(X_batch), dtype=np.int16)
         # Allocate output based on the first batch
         if y is None:
-            y = np.empty((X.shape[0], *batch_y.shape[1:]), dtype=dtype)
+            y = np.empty((n_samples, *batch_y.shape[1:]), dtype=dtype)
         # Store predictions
         y[start:end] = batch_y
 
     return y
+
+
+def invalidate_cached_predictions(data_dir: str | Path,
+                                  model_name: str | None = None,
+                                  filenames: list[str] | None = None) -> None:
+    """
+    Invalidate cached prediction .npz files in `data_dir`.
+
+    - If `model_name` is None, removes the target .npz files entirely (e.g., when
+      synthetic datasets are regenerated).
+    - If `model_name` is provided, removes only that model's key from each existing
+      .npz archive (e.g., when a single black-box model is re-trained).
+    """
+    data_dir = str(data_dir)
+    if filenames is None:
+        filenames = [
+            "train_preds.npz",
+            "test_preds.npz",
+            "ess_opt_probs.npz",
+            "ess_fit_probs.npz",
+            "sobol_probs.npz",
+        ]
+
+    for fname in filenames:
+        npz_path = os.path.join(data_dir, fname)
+        if not os.path.exists(npz_path):
+            continue
+        if model_name is None:
+            os.remove(npz_path)
+            continue
+        with np.load(npz_path) as data:
+            if model_name not in data.files:
+                continue
+            remaining = {k: data[k] for k in data.files if k != model_name}
+        if remaining:
+            tmp_path = f"{npz_path[:-4]}.tmp.npz"
+            np.savez_compressed(tmp_path, **remaining)
+            os.replace(tmp_path, npz_path)
+        else:
+            os.remove(npz_path)
 
 
 def batch_predict(model, X, batch_size: int = 5000):
@@ -439,13 +484,26 @@ def get_or_predict(model, model_name: str, X: np.ndarray, npz_path: str | Path, 
 
     all_preds = {}
     if os.path.exists(npz_path):
-        with np.load(npz_path) as data:
-            if model_name in data.files:
+        try:
+            with np.load(npz_path) as data:
+                all_preds = {k: data[k] for k in data.files}
+        except Exception as e:
+            if logger:
+                logger.warning(f"Failed to read cached predictions at {npz_path} ({e}); recomputing.")
+            all_preds = {}
+
+        if not overwrite and model_name in all_preds:
+            cached = all_preds[model_name]
+            expected_ndim_ok = (cached.ndim >= 2) if proba else (cached.ndim == 1)
+            if cached.shape[0] == X.shape[0] and expected_ndim_ok:
                 if logger:
                     logger.debug(f"Loaded cached predictions for '{model_name}' from {npz_path}")
-                return data[model_name]
-            # Load existing predictions to preserve them when updating the archive
-            all_preds = {k: data[k] for k in data.files}
+                return cached
+            if logger:
+                logger.warning(
+                    f"Cached predictions for '{model_name}' at {npz_path} have shape {cached.shape} "
+                    f"(expected rows={X.shape[0]}, proba={proba}); recomputing."
+                )
 
     if logger:
         logger.info(f"Computing predictions for '{model_name}' on {X.shape[0]} samples (batch_size={batch_size})")
@@ -454,7 +512,9 @@ def get_or_predict(model, model_name: str, X: np.ndarray, npz_path: str | Path, 
     all_preds[model_name] = preds
 
     os.makedirs(os.path.dirname(os.path.abspath(npz_path)), exist_ok=True)
-    np.savez_compressed(npz_path, **all_preds)
+    tmp_path = f"{npz_path[:-4]}.tmp.npz"
+    np.savez_compressed(tmp_path, **all_preds)
+    os.replace(tmp_path, npz_path)
     if logger:
         logger.debug(f"Saved predictions for '{model_name}' to {npz_path}")
 
@@ -481,7 +541,7 @@ def load_decode_hyperparams(configs, ds_name: str, seed: int, model_name: str, p
             if type(hyperparams.criterium) == list:
                 hyperparams.criterium = tuple(hyperparams.criterium)
     except:
-        hyperparams = configs.decode.base_hyperparams
+        hyperparams = deepcopy(configs.decode.base_hyperparams)
 
     return hyperparams
 
