@@ -82,7 +82,7 @@ if __name__ == '__main__':
         ############################################################
 
         # Load the best hyperparameters from the optimisation + data + scaler
-        ae_hyperparams, batch_size = load_ae_hyperparams(configs = configs, ds_name = ds_name, seed = args.seed)
+        ae_hyperparams, batch_size = load_ae_hyperparams(configs = configs, ds_name = ds_name.lower(), seed = args.seed)
         _, _, trainX, _, _, _ = load_processed_data(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
         scaler = load_scaler(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
         trainX_scaled = scale_data(trainX, scaler, ds_info)

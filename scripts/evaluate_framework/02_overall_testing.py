@@ -15,7 +15,7 @@ import traceback
 import time
 import joblib
 import json
-from decode_comparison.utils import load_configs, get_logger, load_ds_info, load_processed_data, scale_data, load_bb_model, load_decode_hyperparams, handle_args, set_global_seed, transform_synth_datasets, batch_predict, get_or_predict
+from decode_comparison.utils import load_configs, get_logger, load_ds_info, load_processed_data, scale_data, load_bb_model, load_decode_hyperparams, handle_args, set_global_seed, transform_synth_datasets, batch_predict, get_or_predict, load_scaler
 from decode_comparison.tree_surrogates.fit_surrogates import fit_model, extract_complexity_info
 from decode_comparison.eval import multiple_zone_fidelity_test, neighbour_fidelity_test, performance_test, xai_test
 
@@ -41,12 +41,22 @@ def handle_dataframes(df_path: str, overwrite_flag: bool, logger):
         df = pd.DataFrame()
     return df
 
+def save_counters(counters: dict, json_path: str):
+    """Atomically persist counters to disk."""
+    os.makedirs(os.path.dirname(os.path.abspath(json_path)), exist_ok = True)
+    tmp_path = f"{json_path}.tmp"
+    with open(tmp_path, "w") as f:
+        json.dump(counters, f, indent = 4)
+    os.replace(tmp_path, json_path)
+
 def handle_counters(json_path: str, overwrite_flag: bool, models: list, surrogates: list, logger):
     """
     Load existing counters or create new ones.
 
     - If overwrite_flag is True, reset all counters.
     - If overwrite_flag is False, preserve existing counters.
+    - Tracks failed/timed-out dataset names per (model, surrogate) under "details"
+      so re-runs are deduplicated and recoveries clear prior failure records.
     - Automatically add missing models and surrogates.
     """
 
@@ -54,24 +64,66 @@ def handle_counters(json_path: str, overwrite_flag: bool, models: list, surrogat
         logger.info(f"Loading existing counters from {json_path}.")
         with open(json_path, "r") as f:
             counters = json.load(f)
+        if "details" not in counters:
+            logger.warning(f"Loaded legacy counters from {json_path} without per-dataset details; preserving existing counts and tracking datasets from this run onward.")
     else:
         logger.info(f"Creating new counters at {json_path}.")
         counters = {
             "timeout": {},
-            "error": {}
+            "error": {},
+            "details": {
+                "timeout": {},
+                "error": {}
+            }
         }
 
     # Include special DECODE cases
     all_surrogates = list(surrogates) + [f"decode_opt_pruned_{depth}" for depth in [3, 5, 7]]
 
     # Add missing keys without overwriting existing values
+    counters.setdefault("details", {})
     for counter_type in ["timeout", "error"]:
         counters.setdefault(counter_type, {})
+        counters["details"].setdefault(counter_type, {})
         for model in models:
             counters[counter_type].setdefault(model, {})
+            counters["details"][counter_type].setdefault(model, {})
             for surrogate in all_surrogates:
                 counters[counter_type][model].setdefault(surrogate, 0)
+                tracked = counters["details"][counter_type][model].setdefault(surrogate, [])
+                counters["details"][counter_type][model][surrogate] = sorted(set(tracked))
     return counters
+
+def update_counters(counters: dict, json_path: str, dataset: str, model: str, surrogates: list, status: str):
+    """
+    Update timeout/error counters for a given (dataset, model, surrogate) without
+    double-counting on re-runs, clearing prior failure records on success, and
+    immediately persisting to disk.
+    """
+    if status not in ("success", "timeout", "error"):
+        raise ValueError(f"Unsupported counter status: {status}")
+
+    counters.setdefault("details", {})
+    for counter_type in ("timeout", "error"):
+        counters.setdefault(counter_type, {}).setdefault(model, {})
+        counters["details"].setdefault(counter_type, {}).setdefault(model, {})
+
+    for surr in surrogates:
+        for counter_type in ("timeout", "error"):
+            counters[counter_type][model].setdefault(surr, 0)
+            tracked = counters["details"][counter_type][model].setdefault(surr, [])
+            was_present = dataset in tracked
+            should_be_present = (status == counter_type)
+
+            if should_be_present and not was_present:
+                tracked.append(dataset)
+                tracked.sort()
+                counters[counter_type][model][surr] += 1
+            elif was_present and not should_be_present:
+                tracked.remove(dataset)
+                counters[counter_type][model][surr] = max(0, counters[counter_type][model][surr] - 1)
+
+    save_counters(counters, json_path)
 
 #######################################################################################
 ############################ FUNCTIONS TO PREVENT TIMEOUTS ############################
@@ -204,11 +256,13 @@ if __name__ == '__main__':
     zone_fid_metrics_df = handle_dataframes(os.path.join(results_path, 'zone_fid_metrics.csv'), args.overwrite, logger)
     complexity_metrics_df = handle_dataframes(os.path.join(results_path, 'complexity_metrics.csv'), args.overwrite, logger)
 
-    counters = handle_counters(json_path = os.path.join(results_path, 'counters.json'), 
+    counters_path = os.path.join(results_path, 'counters.json')
+    counters = handle_counters(json_path = counters_path, 
                                overwrite_flag = args.overwrite, 
                                models = args.model, 
                                surrogates = args.surrogate, 
                                logger = logger)
+    save_counters(counters, counters_path)
 
     for ds_name in tqdm.tqdm(args.dataset, desc = 'Testing the framework for the datasets'):
 
@@ -224,7 +278,7 @@ if __name__ == '__main__':
         sobol_dataset_aux = np.load(os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}", 'sobol_dataset.npy'), allow_pickle = True)
 
         # scaler + ds_info
-        scaler = joblib.load(os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}", 'scaler.pkl'))
+        scaler = load_scaler(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
         ds_info = load_ds_info(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
 
         # Transforming the expanded sets 
@@ -328,19 +382,17 @@ if __name__ == '__main__':
                                                       ds_info = ds_info,
                                                       seed = args.seed,
                                                       method_hyperparams = method_hyperparams,
-                                                      dt_hyperparams = overall_hyperparams['dt']) 
+                                                      dt_hyperparams = overall_hyperparams['dt'],
+                                                      timeout = TIMEOUT) 
+                affected_surrogates = [surr_model_name] + (
+                    [f"decode_opt_pruned_{depth}" for depth in [3, 5, 7]] if surr_model_name == 'decode_opt' else []
+                )
                 if status == 'timeout':
-                    counters['timeout'][model_name][surr_model_name] += 1
-                    if surr_model_name == 'decode_opt':
-                        for depth in [3, 5, 7]:
-                            counters['timeout'][model_name][f'decode_opt_pruned_{depth}'] += 1
+                    update_counters(counters, counters_path, ds_name, model_name, affected_surrogates, 'timeout')
                     logger.warning(f"Timeout occurred while fitting {surr_model_name} for dataset {ds_name} and model {model_name}. Skipping this surrogate model.")
                     continue
                 elif status == 'error':
-                    counters['error'][model_name][surr_model_name] += 1
-                    if surr_model_name == 'decode_opt':
-                        for depth in [3, 5, 7]:
-                            counters['error'][model_name][f'decode_opt_pruned_{depth}'] += 1
+                    update_counters(counters, counters_path, ds_name, model_name, affected_surrogates, 'error')
                     logger.error(f"Error occurred while fitting {surr_model_name} for dataset {ds_name} and model {model_name}. Error: {result}")
                     continue
                 else:
@@ -411,6 +463,7 @@ if __name__ == '__main__':
                         complexity_metrics_df.to_csv(os.path.join(results_path, 'complexity_metrics.csv'), index = False)
 
                             
+                        update_counters(counters, counters_path, ds_name, model_name, [surr_model_name], 'success')
                         logger.info(f"Successfully fitted and evaluated surrogate model {surr_model_name} for dataset {ds_name} and model {model_name}.")
 
                         ####################################################################
@@ -423,75 +476,80 @@ if __name__ == '__main__':
                             for tree_depth in [3, 5, 7]:
 
                                 surr_model_name_aux = f"decode_opt_pruned_{tree_depth}"
+                                try:
+                                    # Pruning the tree to the desired depth
+                                    pruned_decode = surr_model.prune_tree(by = 'depth', threshold = tree_depth)
+                                    # make predictions
+                                    real_surr_preds = pruned_decode.predict(testX)
+                                    sobol_surr_preds = pruned_decode.predict(sobol_dataset)
 
-                                # Pruning the tree to the desired depth
-                                pruned_decode = surr_model.prune_tree(by = 'depth', threshold = tree_depth)
-                                # make predictions
-                                real_surr_preds = pruned_decode.predict(testX)
-                                sobol_surr_preds = pruned_decode.predict(sobol_dataset)
+                                    # running the different tests
+                                    real_perf_metrics = performance_test(y_true = testY, y_pred = real_surr_preds)
+                                    real_xai_metrics = xai_test(y_true = testY, y_pred = bb_model_test_preds, surr_pred = real_surr_preds, n_classes = ds_info.n_classes)
+                                    sobol_xai_metrics = xai_test(y_true = bb_model_sobol_preds, y_pred = bb_model_sobol_preds, surr_pred = sobol_surr_preds, n_classes = ds_info.n_classes)
+                                    neighbour_fid_metrics = neighbour_fidelity_test(synth_ds = sobol_dataset, 
+                                                                                    scaler = scaler,
+                                                                                    synth_bb_preds = bb_model_sobol_preds,
+                                                                                    synth_surrogate_preds = sobol_surr_preds,
+                                                                                    ds_info = ds_info,
+                                                                                    cat_feature_mask = cat_feature_mask,
+                                                                                    min_proportion = 0.2,
+                                                                                    n_neighbors = 10)
+                                    zone_fid_metrics = multiple_zone_fidelity_test(real_ds = trainX,
+                                                                                    synth_ds = sobol_dataset,
+                                                                                    synth_bb_preds = bb_model_sobol_preds,
+                                                                                    synth_surrogate_preds = sobol_surr_preds,
+                                                                                    ds_info = ds_info,
+                                                                                    cat_feature_mask = cat_feature_mask,
+                                                                                    scaler = scaler)
+                                    # extracting complexity information
+                                    complexity_info_dict = extract_complexity_info(surr_model_name = 'decode_optimised', surr_model = pruned_decode)
 
-                                # running the different tests
-                                real_perf_metrics = performance_test(y_true = testY, y_pred = real_surr_preds)
-                                real_xai_metrics = xai_test(y_true = testY, y_pred = bb_model_test_preds, surr_pred = real_surr_preds, n_classes = ds_info.n_classes)
-                                sobol_xai_metrics = xai_test(y_true = bb_model_sobol_preds, y_pred = bb_model_sobol_preds, surr_pred = sobol_surr_preds, n_classes = ds_info.n_classes)
-                                neighbour_fid_metrics = neighbour_fidelity_test(synth_ds = sobol_dataset, 
-                                                                                scaler = scaler,
-                                                                                synth_bb_preds = bb_model_sobol_preds,
-                                                                                synth_surrogate_preds = sobol_surr_preds,
-                                                                                ds_info = ds_info,
-                                                                                cat_feature_mask = cat_feature_mask,
-                                                                                min_proportion = 0.2,
-                                                                                n_neighbors = 10)
-                                zone_fid_metrics = multiple_zone_fidelity_test(real_ds = trainX,
-                                                                                synth_ds = sobol_dataset,
-                                                                                synth_bb_preds = bb_model_sobol_preds,
-                                                                                synth_surrogate_preds = sobol_surr_preds,
-                                                                                ds_info = ds_info,
-                                                                                cat_feature_mask = cat_feature_mask,
-                                                                                scaler = scaler)
-                                # extracting complexity information
-                                complexity_info_dict = extract_complexity_info(surr_model_name = 'decode_optimised', surr_model = pruned_decode)
+                                    # Results to df
+                                    aux_real_perf_metrics_df = pd.DataFrame([real_perf_metrics], index = [0])
+                                    aux_real_perf_metrics_df['fit_time'] = fit_time
+                                    aux_real_xai_metrics_df = pd.DataFrame([real_xai_metrics], index = [0])
+                                    aux_sobol_xai_metrics_df = pd.DataFrame([sobol_xai_metrics], index = [0])
+                                    aux_neighbour_fid_metrics_df = pd.DataFrame([neighbour_fid_metrics], index = [0])
+                                    aux_zone_fid_metrics_df = pd.DataFrame([zone_fid_metrics], index = [0])
+                                    aux_complexity_metrics_df = pd.DataFrame([complexity_info_dict], index = [0])
+                                    for df in [aux_real_perf_metrics_df, aux_real_xai_metrics_df, aux_sobol_xai_metrics_df, aux_neighbour_fid_metrics_df, aux_zone_fid_metrics_df, aux_complexity_metrics_df]:
+                                        df.insert(0, 'dataset', ds_name)
+                                        df.insert(1, 'model', model_name)
+                                        df.insert(2, 'surrogate', surr_model_name_aux)
 
-                                # Results to df
-                                aux_real_perf_metrics_df = pd.DataFrame([real_perf_metrics], index = [0])
-                                aux_real_perf_metrics_df['fit_time'] = fit_time
-                                aux_real_xai_metrics_df = pd.DataFrame([real_xai_metrics], index = [0])
-                                aux_sobol_xai_metrics_df = pd.DataFrame([sobol_xai_metrics], index = [0])
-                                aux_neighbour_fid_metrics_df = pd.DataFrame([neighbour_fid_metrics], index = [0])
-                                aux_zone_fid_metrics_df = pd.DataFrame([zone_fid_metrics], index = [0])
-                                aux_complexity_metrics_df = pd.DataFrame([complexity_info_dict], index = [0])
-                                for df in [aux_real_perf_metrics_df, aux_real_xai_metrics_df, aux_sobol_xai_metrics_df, aux_neighbour_fid_metrics_df, aux_zone_fid_metrics_df, aux_complexity_metrics_df]:
-                                    df.insert(0, 'dataset', ds_name)
-                                    df.insert(1, 'model', model_name)
-                                    df.insert(2, 'surrogate', surr_model_name_aux)
+                                    # Concatenating the results to the main dataframes
+                                    real_perf_metrics_df = pd.concat([real_perf_metrics_df, aux_real_perf_metrics_df], ignore_index = True)
+                                    real_perf_metrics_df = real_perf_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
+                                    real_perf_metrics_df.to_csv(os.path.join(results_path, 'real_perf_metrics.csv'), index = False)
+                                    real_xai_metrics_df = pd.concat([real_xai_metrics_df, aux_real_xai_metrics_df], ignore_index = True)
+                                    real_xai_metrics_df = real_xai_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
+                                    real_xai_metrics_df.to_csv(os.path.join(results_path, 'real_xai_metrics.csv'), index = False)
+                                    sobol_xai_metrics_df = pd.concat([sobol_xai_metrics_df, aux_sobol_xai_metrics_df], ignore_index = True)
+                                    sobol_xai_metrics_df = sobol_xai_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
+                                    sobol_xai_metrics_df.to_csv(os.path.join(results_path, 'sobol_xai_metrics.csv'), index = False)
+                                    neighbour_fid_metrics_df = pd.concat([neighbour_fid_metrics_df, aux_neighbour_fid_metrics_df], ignore_index = True)
+                                    neighbour_fid_metrics_df = neighbour_fid_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
+                                    neighbour_fid_metrics_df.to_csv(os.path.join(results_path, 'neighbour_fid_metrics.csv'), index = False)
+                                    zone_fid_metrics_df = pd.concat([zone_fid_metrics_df, aux_zone_fid_metrics_df], ignore_index = True)
+                                    zone_fid_metrics_df = zone_fid_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
+                                    zone_fid_metrics_df.to_csv(os.path.join(results_path, 'zone_fid_metrics.csv'), index = False)
+                                    complexity_metrics_df = pd.concat([complexity_metrics_df, aux_complexity_metrics_df], ignore_index = True)
+                                    complexity_metrics_df = complexity_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
+                                    complexity_metrics_df.to_csv(os.path.join(results_path, 'complexity_metrics.csv'), index = False)
 
-                                # Concatenating the results to the main dataframes
-                                real_perf_metrics_df = pd.concat([real_perf_metrics_df, aux_real_perf_metrics_df], ignore_index = True)
-                                real_perf_metrics_df = real_perf_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                                real_perf_metrics_df.to_csv(os.path.join(results_path, 'real_perf_metrics.csv'), index = False)
-                                real_xai_metrics_df = pd.concat([real_xai_metrics_df, aux_real_xai_metrics_df], ignore_index = True)
-                                real_xai_metrics_df = real_xai_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                                real_xai_metrics_df.to_csv(os.path.join(results_path, 'real_xai_metrics.csv'), index = False)
-                                sobol_xai_metrics_df = pd.concat([sobol_xai_metrics_df, aux_sobol_xai_metrics_df], ignore_index = True)
-                                sobol_xai_metrics_df = sobol_xai_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                                sobol_xai_metrics_df.to_csv(os.path.join(results_path, 'sobol_xai_metrics.csv'), index = False)
-                                neighbour_fid_metrics_df = pd.concat([neighbour_fid_metrics_df, aux_neighbour_fid_metrics_df], ignore_index = True)
-                                neighbour_fid_metrics_df = neighbour_fid_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                                neighbour_fid_metrics_df.to_csv(os.path.join(results_path, 'neighbour_fid_metrics.csv'), index = False)
-                                zone_fid_metrics_df = pd.concat([zone_fid_metrics_df, aux_zone_fid_metrics_df], ignore_index = True)
-                                zone_fid_metrics_df = zone_fid_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                                zone_fid_metrics_df.to_csv(os.path.join(results_path, 'zone_fid_metrics.csv'), index = False)
-                                complexity_metrics_df = pd.concat([complexity_metrics_df, aux_complexity_metrics_df], ignore_index = True)
-                                complexity_metrics_df = complexity_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                                complexity_metrics_df.to_csv(os.path.join(results_path, 'complexity_metrics.csv'), index = False)
-
-                                logger.info(f"Successfully fitted and evaluated surrogate model {surr_model_name_aux} for dataset {ds_name} and model {model_name}.")                                
+                                    update_counters(counters, counters_path, ds_name, model_name, [surr_model_name_aux], 'success')
+                                    logger.info(f"Successfully fitted and evaluated surrogate model {surr_model_name_aux} for dataset {ds_name} and model {model_name}.")
+                                except Exception as e:
+                                    update_counters(counters, counters_path, ds_name, model_name, [surr_model_name_aux], 'error')
+                                    logger.error(f"Error occurred while evaluating pruned surrogate model {surr_model_name_aux} for dataset {ds_name} and model {model_name}. Error: {e}")
+                                    continue
 
                     except Exception as e:
+                        update_counters(counters, counters_path, ds_name, model_name, affected_surrogates, 'error')
                         logger.error(f"Error occurred while retrieving the fitted surrogate model {surr_model_name} for dataset {ds_name} and model {model_name}. Error: {e}")
                         continue
 
     # Store the timeout and error counts in json
-    with open(os.path.join(results_path, 'counters.json'), 'w') as f:
-        json.dump(counters, f, indent = 4)
+    save_counters(counters, counters_path)
                         
