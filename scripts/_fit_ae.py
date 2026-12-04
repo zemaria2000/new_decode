@@ -77,13 +77,14 @@ if __name__ == '__main__':
                                 monitor = 'val_loss', 
                                 patience = int(configs.ae.fitting.patience), 
                                 restore_best_weights = True),
-                            callbacks.ReduceLROnPlateau(
-                                monitor = 'val_loss',
-                                factor = 0.5,
-                                patience = 5,
-                                min_lr = 1e-6,
-                                mode = 'min',
-                                verbose = 1)]
+                            # callbacks.ReduceLROnPlateau(
+                            #     monitor = 'val_loss',
+                            #     factor = 0.5,
+                            #     patience = 5,
+                            #     min_lr = 1e-6,
+                            #     mode = 'min',
+                            #     verbose = 1)
+                                ]
                 )
         # Save the model and history
         save_model(ae, os.path.join(model_path, 'autoencoder.keras'))

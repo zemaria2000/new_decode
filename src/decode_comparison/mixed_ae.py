@@ -185,14 +185,14 @@ def fit_model(
                 monitor = 'val_loss', 
                 patience = patience, 
                 restore_best_weights = True),
-            callbacks.ReduceLROnPlateau(
-                monitor = 'val_loss',
-                factor = 0.5,
-                patience = 5,
-                min_lr = 1e-6,
-                mode = 'min',
-                verbose = 1
-            )
+            # callbacks.ReduceLROnPlateau(
+            #     monitor = 'val_loss',
+            #     factor = 0.5,
+            #     patience = 5,
+            #     min_lr = 1e-6,
+            #     mode = 'min',
+            #     verbose = 1
+            # )
         ]
     )
 
