@@ -4,7 +4,7 @@ import pandas as pd
 import numpy as np
 import yaml
 from decode_comparison.mixed_ae import prepare_data, transform_preds
-from decode_comparison.utils import load_configs, get_logger, load_ds_info, load_processed_data, load_scaler, load_ds_info, scale_data, load_bb_model, set_global_seed, handle_args
+from decode_comparison.utils import load_configs, get_logger, load_ds_info, load_processed_data, load_scaler, scale_data, load_bb_model, set_global_seed, handle_args, batch_predict, get_or_predict
 from decode_comparison.eval import reconstruction_error_metrics
 import tqdm
 import warnings
@@ -74,7 +74,7 @@ if __name__ == '__main__':
 
         # Create a reconstructed set for the autoencoder
         ae_X, _ = prepare_data(testX_scaled, ds_info, return_info = False)
-        ae_X_preds = ae.predict(ae_X)
+        ae_X_preds = ae.predict(ae_X, batch_size = 4096, verbose = 0)
         ae_X_reconstructed_scaled = transform_preds(ae_X_preds, ds_info)
 
         # Evaluate the reconstruction errors
@@ -88,10 +88,18 @@ if __name__ == '__main__':
         for model_name in tqdm.tqdm(args.model, desc = 'Model', leave = False):
             logger.info(f"Processing model: {model_name}")
 
-            # Load and predict with the black-box model
+            # Load and predict with the black-box model (reuse cached test_preds when available)
             bb_model = load_bb_model(ds_name = ds_name, model_name = model_name, seed = args.seed, model_path = configs.folders.models)
-            test_bb_labels = bb_model.predict(testX_scaled)
-            reconstructed_bb_labels = bb_model.predict(ae_X_reconstructed_scaled)
+            test_bb_labels = get_or_predict(
+                model = bb_model,
+                model_name = model_name,
+                X = testX_scaled,
+                npz_path = os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}", "test_preds.npz"),
+                batch_size = 5000,
+                proba = False,
+                logger = logger,
+            )
+            reconstructed_bb_labels = batch_predict(model = bb_model, X = ae_X_reconstructed_scaled, batch_size = 5000)
 
             # Evaluate the performance of the black-box model on the original and reconstructed data
             # auxiliary variables for future analysis

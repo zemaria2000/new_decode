@@ -2,7 +2,7 @@
     Very simple script just to fit specific baseline models individually
 """
 
-from decode_comparison.utils import load_configs, load_processed_data, set_global_seed, get_logger, handle_args, load_baseline_hyperparams, base_bb_models, load_scaler
+from decode_comparison.utils import load_configs, load_processed_data, set_global_seed, get_logger, handle_args, load_baseline_hyperparams, base_bb_models, load_scaler, invalidate_cached_predictions
 import tqdm
 import argparse
 import warnings
@@ -53,6 +53,10 @@ if __name__ == '__main__':
             base_model.set_params(**best_hyperparams)
             base_model.fit(trainX_scaled, trainY)
             joblib.dump(base_model, os.path.join(model_path, f"{model_name}.joblib"))
+            invalidate_cached_predictions(
+                data_dir = os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}"),
+                model_name = model_name,
+            )
 
             logger.info(f"Finished fitting and storing the baseline model: {model_name} for dataset: {ds_name} in path: {model_path}")
 

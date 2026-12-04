@@ -9,7 +9,7 @@ import numpy as np
 import os
 import tqdm
 import yaml
-from decode_comparison.utils import load_configs, load_ds_info, load_processed_data, load_scaler, scale_data, set_global_seed, handle_args, get_logger, inverse_scale_data
+from decode_comparison.utils import load_configs, load_ds_info, load_processed_data, load_scaler, scale_data, set_global_seed, handle_args, get_logger, inverse_scale_data, invalidate_cached_predictions
 from decode_comparison.mixed_ae import prepare_data
 import argparse
 from keras.models import load_model
@@ -75,7 +75,7 @@ def generate_ess_dataset(X,
         # 3.1. Prepare the data for the autoencoder
         ae_X, _ = prepare_data(X, ds_info, return_info = False)
         # 3.2. Encode the data 
-        encoded_ae_X = encoder.predict(ae_X, verbose = 0)
+        encoded_ae_X = encoder.predict(ae_X, batch_size = 4096, verbose = 0)
         # 3.3. ESS sampling in the latent space
         ess_latent_ds, _ = ess_sampling(X = encoded_ae_X,
                                      n_background_samples = n_background_samples,
@@ -130,7 +130,7 @@ def generate_sobol_dataset(X,
         # 1. Prepare the data for the autoencoder
         ae_X, _ = prepare_data(X, ds_info, return_info = False)
         # 2. Encode the data 
-        encoded_ae_X = encoder.predict(ae_X, verbose = 0)
+        encoded_ae_X = encoder.predict(ae_X, batch_size = 4096, verbose = 0)
 
         # 3. generate the sobol dataset directly on the latent space dimension
         sobolX_latent = sobol_sampling(X = encoded_ae_X,
@@ -214,8 +214,9 @@ if __name__ == '__main__':
                                            seed = seed)
             logger.debug(f"Generated {ess_type} dataset for dataset {ds_name} with {n_samples} samples.")
 
-            # store the ESS dataset
+            # store the ESS dataset and invalidate any stale cached probabilities
             np.save(os.path.join(target_data_path, f"{ess_type}_dataset.npy"), ess_ds.astype(np.float32), allow_pickle = True)
+            invalidate_cached_predictions(data_dir = target_data_path, filenames = [f"{ess_type}_probs.npz"])
             
             logger.info(f"Stored {ess_type} dataset for dataset: {ds_name}.")
 
@@ -240,8 +241,9 @@ if __name__ == '__main__':
         
         logger.debug(f"Generated Sobol dataset for dataset {ds_name} with {n_samples} samples.")
 
-        # store the Sobol dataset
+        # store the Sobol dataset and invalidate any stale cached probabilities
         np.save(os.path.join(target_data_path, f"sobol_dataset.npy"), sobol_dataset.astype(np.float32), allow_pickle = True)
+        invalidate_cached_predictions(data_dir = target_data_path, filenames = ["sobol_probs.npz"])
 
         logger.info(f"Stored Sobol dataset for dataset: {ds_name}.")
 

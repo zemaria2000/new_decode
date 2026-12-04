@@ -4,7 +4,7 @@
 
 import pandas as pd
 from copy import deepcopy
-from decode_comparison.utils import load_configs, load_processed_data, set_global_seed, get_logger, handle_args, load_baseline_hyperparams, base_bb_models, load_scaler, scale_data, load_ds_info
+from decode_comparison.utils import load_configs, load_processed_data, set_global_seed, get_logger, handle_args, load_baseline_hyperparams, base_bb_models, load_scaler, scale_data, load_ds_info, get_or_predict, invalidate_cached_predictions
 from decode_comparison.eval import calculate_performance_metrics
 from decode_comparison.opt.baseline_opt import OptBaseline
 import tqdm
@@ -80,8 +80,21 @@ if __name__ == '__main__':
             model.fit(trainX_scaled, trainY)
             joblib.dump(model, os.path.join(model_path, f"{model_name}.joblib"))
 
+            # Invalidate any previously cached predictions for this re-trained model
+            data_dir = os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}")
+            invalidate_cached_predictions(data_dir = data_dir, model_name = model_name)
+
             ## EVALUATE THE BASELINE MODEL AND STORE THE RESULTS
-            test_preds = model.predict(testX_scaled)
+            test_preds = get_or_predict(
+                model = model,
+                model_name = model_name,
+                X = testX_scaled,
+                npz_path = os.path.join(data_dir, 'test_preds.npz'),
+                batch_size = 5000,
+                proba = False,
+                overwrite = True,
+                logger = logger,
+            )
             perf_metrics = calculate_performance_metrics(testY, test_preds)
             aux_metrics_df = pd.DataFrame(perf_metrics, index = [0])
             aux_metrics_df.insert(0, 'dataset', ds_name)

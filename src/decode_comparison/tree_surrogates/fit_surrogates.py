@@ -2,7 +2,7 @@
     Defining a set of methods to fit different surrogate model variations
 """
 
-from decode_comparison.utils import scale_data
+from decode_comparison.utils import scale_data, batch_predict
 import numpy as np
 import time
 
@@ -144,24 +144,17 @@ def _fit_prelim(bb_model, trainX, bb_model_preds, seed, cat_feature_idxs, dt_hyp
             X_synth = gen.sample(n_synth)
         X_synth = _snap_categorical_columns(X_synth, trainX, cat_feature_idxs, gen_name)
         X_combined = np.concatenate([X_synth, trainX], axis = 0)
-        batch_size = 5000
         if proba:
             class_one_idx = int(np.where(bb_model.classes_ == 1)[0][0])
-            y_combined = np.concatenate([
-                bb_model.predict_proba(X_combined[i:i + batch_size])[:, class_one_idx]
-                for i in range(0, len(X_combined), batch_size)
-            ], axis = 0)
+            y_combined = batch_predict(model = bb_model, X = X_combined, batch_size = 5000, proba = True)[:, class_one_idx]
         else:
-            y_synth = np.concatenate([
-                bb_model.predict(X_synth[i:i + batch_size])
-                for i in range(0, len(X_synth), batch_size)
-            ], axis = 0)
+            y_synth = batch_predict(model = bb_model, X = X_synth, batch_size = 5000, proba = False)
             y_combined = np.concatenate([y_synth, bb_model_preds], axis = 0)
     else:
         X_combined = trainX
         if proba:
             class_one_idx = int(np.where(bb_model.classes_ == 1)[0][0])
-            y_combined = bb_model.predict_proba(trainX)[:, class_one_idx]
+            y_combined = batch_predict(model = bb_model, X = trainX, batch_size = 5000, proba = True)[:, class_one_idx]
         else:
             y_combined = bb_model_preds
 

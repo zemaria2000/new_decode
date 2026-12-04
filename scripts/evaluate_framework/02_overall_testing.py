@@ -158,7 +158,7 @@ def run_with_timeout(method, *args, timeout=300, **kwargs):
                 process.join(timeout = 1)
                 status = 'error'
                 value = f"Worker closed the pipe before sending a result (exitcode={process.exitcode})"
-                return status, value, _
+                return status, value, time.perf_counter() - start
             process.join()
             return status, value, time.perf_counter() - start
 
@@ -320,7 +320,7 @@ if __name__ == '__main__':
         require_encoding = ds_name in require_encoding_ds_list
         if require_encoding:
             from keras.models import load_model
-            ae = load_model(os.path.join(configs.folders.models, ds_name.lower(), f"seed_{args.seed}", 'autoencoder.keras'))
+            ae = load_model(os.path.join(configs.folders.models, ds_name, f"seed_{args.seed}", 'autoencoder.keras'))
             decoder = ae.get_layer('decoder')
         else:
             decoder = None
@@ -360,21 +360,36 @@ if __name__ == '__main__':
             ######################################################################            
 
             bb_model = load_bb_model(ds_name = ds_name, model_name = model_name, seed = args.seed, model_path = configs.folders.models)
-            bb_model_train_preds = batch_predict(model = bb_model, X = trainX_scaled, batch_size = 5000)
-            bb_model_test_preds = batch_predict(model = bb_model, X = testX_scaled, batch_size = 5000)
-            # NOTE: Sobol and ESS preds will use a diff function, that loads existing preds to reduce processing times. Plus, I will also get the probabilities, which I use for the decode model!
+            data_dir = os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}")
+            bb_model_train_preds = get_or_predict(model = bb_model,
+                                                  model_name = model_name,
+                                                  X = trainX_scaled,
+                                                  npz_path = os.path.join(data_dir, "train_preds.npz"),
+                                                  proba = False,
+                                                  batch_size = 5000,
+                                                  logger = logger)
+            bb_model_test_preds = get_or_predict(model = bb_model,
+                                                 model_name = model_name,
+                                                 X = testX_scaled,
+                                                 npz_path = os.path.join(data_dir, "test_preds.npz"),
+                                                 proba = False,
+                                                 batch_size = 5000,
+                                                 logger = logger)
+            # NOTE: Sobol and ESS preds reuse cached probabilities when available, which DECODE also consumes directly
             bb_model_sobol_probs = get_or_predict(model = bb_model,
                                                   model_name = model_name,
                                                   X = sobol_dataset_scaled, 
-                                                  npz_path = os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}", f"sobol_probs.npz"),
+                                                  npz_path = os.path.join(data_dir, "sobol_probs.npz"),
                                                   proba = True, 
-                                                  batch_size = 5000)
+                                                  batch_size = 5000,
+                                                  logger = logger)
             bb_model_ess_probs = get_or_predict(model = bb_model,
                                                  model_name = model_name,
                                                  X = ess_fit_dataset_scaled, 
-                                                 npz_path = os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}", f"ess_fit_probs.npz"),
+                                                 npz_path = os.path.join(data_dir, "ess_fit_probs.npz"),
                                                  proba = True, 
-                                                 batch_size = 5000)
+                                                 batch_size = 5000,
+                                                 logger = logger)
             bb_model_sobol_preds = np.argmax(bb_model_sobol_probs, axis = 1)
             bb_model_ess_preds = np.argmax(bb_model_ess_probs, axis = 1)
 
@@ -458,11 +473,11 @@ if __name__ == '__main__':
                         # make predictions
                         surr_model, fit_time = result
                         if surr_model_name in ['dt', 'decode', 'decode_unl', 'decode_opt']:
-                            real_surr_preds = surr_model.predict(testX)
-                            sobol_surr_preds = surr_model.predict(sobol_dataset)
+                            real_surr_preds = batch_predict(model = surr_model, X = testX, batch_size = 5000)
+                            sobol_surr_preds = batch_predict(model = surr_model, X = sobol_dataset, batch_size = 5000)
                         else:
-                            real_surr_preds = surr_model.predict(testX_scaled)
-                            sobol_surr_preds = surr_model.predict(sobol_dataset_scaled)
+                            real_surr_preds = batch_predict(model = surr_model, X = testX_scaled, batch_size = 5000)
+                            sobol_surr_preds = batch_predict(model = surr_model, X = sobol_dataset_scaled, batch_size = 5000)
                         
                         # running the different tests
                         real_perf_metrics = performance_test(y_true = testY, y_pred = real_surr_preds)
@@ -540,8 +555,8 @@ if __name__ == '__main__':
                                     # Pruning the tree to the desired depth
                                     pruned_decode = surr_model.prune_tree(by = 'depth', threshold = tree_depth)
                                     # make predictions
-                                    real_surr_preds = pruned_decode.predict(testX)
-                                    sobol_surr_preds = pruned_decode.predict(sobol_dataset)
+                                    real_surr_preds = batch_predict(model = pruned_decode, X = testX, batch_size = 5000)
+                                    sobol_surr_preds = batch_predict(model = pruned_decode, X = sobol_dataset, batch_size = 5000)
 
                                     # running the different tests
                                     real_perf_metrics = performance_test(y_true = testY, y_pred = real_surr_preds)

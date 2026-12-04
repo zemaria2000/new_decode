@@ -93,11 +93,15 @@ class ALPA:
             raise ValueError('blackbox.predict must yield one class per row')
         return y
 
-    def _confidence(self, X):
+    def _confidence(self, X, batch_size: int = 5000):
         if self.confidence_fn is not None:
             confidence = np.asarray(self.confidence_fn(X), dtype=float)
         elif hasattr(self.blackbox, 'predict_proba'):
-            probabilities = np.asarray(self.blackbox.predict_proba(X), dtype=float)
+            if len(X) > batch_size:
+                parts = [np.asarray(self.blackbox.predict_proba(X[i:i + batch_size]), dtype=float) for i in range(0, len(X), batch_size)]
+                probabilities = np.concatenate(parts, axis=0)
+            else:
+                probabilities = np.asarray(self.blackbox.predict_proba(X), dtype=float)
             if probabilities.ndim != 2 or probabilities.shape[0] != len(X):
                 raise ValueError('predict_proba must return (n_samples, n_classes)')
             confidence = probabilities.max(axis=1)

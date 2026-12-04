@@ -11,7 +11,7 @@ import yaml
 from munch import Munch
 from sklearn import metrics
 import optuna
-from ..utils import load_configs, make_serializable, load_processed_data, load_processed_data, load_ds_info, load_scaler, scale_data, base_bb_models
+from ..utils import load_configs, make_serializable, load_processed_data, load_ds_info, load_scaler, scale_data, base_bb_models, batch_predict
 from sklearn.model_selection import train_test_split
 from copy import deepcopy
 import warnings
@@ -305,7 +305,7 @@ class OptBaseline:
             model.set_params(**hyperparams)
             model.fit(self.trainX, self.trainY)
             # Evaluating the predictions
-            preds = model.predict(self.testX)
+            preds = batch_predict(model = model, X = self.testX, batch_size = 5000)
             score = self.obj_function(self.testY, preds)
             if trial.should_prune():
                 raise optuna.TrialPruned()
