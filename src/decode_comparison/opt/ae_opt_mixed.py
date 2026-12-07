@@ -111,8 +111,8 @@ class OptAEMixed:
             self.opt_loss = 'mean_squared_error'
 
         # Subsampling the training and testing sets to a maximum of 5000 samples for optimisation purposes
-        self.trainX, _ = subsample_data(X = self.trainX, y = None, max_samples = 5000, seed = self.seed)
-        self.testX, _ = subsample_data(X = self.testX, y = None, max_samples = 5000, seed = self.seed)
+        self.trainX = subsample_data(X = self.trainX, y = None, max_samples = 5000, seed = self.seed)
+        self.testX = subsample_data(X = self.testX, y = None, max_samples = 5000, seed = self.seed)
         
         # Prepare the data for the autoencoder
         self.ae_trainX, self.ae_trainY, self.category_values, self.category_sizes, self.n_numerical_features = prepare_data(self.trainX, self.ds_info, return_info = True)
