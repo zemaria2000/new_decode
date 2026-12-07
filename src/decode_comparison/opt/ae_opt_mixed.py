@@ -55,6 +55,20 @@ class EarlyStoppingCallback:
             print(f"Early stopping: no improvement in {self.patience} consecutive trials.")
             study.stop()
 
+class OptunaPruningCallback(callbacks.Callback):
+    def __init__(self, trial: optuna.Trial, monitor: str = "val_loss"):
+        super().__init__()
+        self.trial = trial
+        self.monitor = monitor
+
+    def on_epoch_end(self, epoch, logs=None):
+        current = (logs or {}).get(self.monitor)
+        if current is None:
+            return
+        self.trial.report(float(current), step=epoch)
+        if self.trial.should_prune():
+            raise optuna.TrialPruned()
+            
 
 class OptAEMixed:
 
@@ -229,8 +243,9 @@ class OptAEMixed:
                       verbose = 0, 
                       validation_split = float(self.fit_kwargs.get('validation_split', 0.1)), 
                       callbacks = [callbacks.EarlyStopping(monitor = 'val_loss', 
-                                                           patience = int(self.fit_kwargs.get('patience', int(self.configs.ae.opt.epochs))), 
-                                                           restore_best_weights = True)])
+                                                           patience = int(self.fit_kwargs.get('patience', int(self.configs.ae.opt.patience))), 
+                                                           restore_best_weights = True),
+                                 OptunaPruningCallback(trial, monitor = 'val_loss')])
             # Evaluating the predictions
             preds = model.predict(self.ae_testX)
             final_preds = transform_preds(preds, self.ds_info)
@@ -240,8 +255,6 @@ class OptAEMixed:
             else:
                 score = mse(self.testX, final_preds)
             keras.backend.clear_session()
-            if trial.should_prune():
-                raise optuna.TrialPruned()
             del model
         except optuna.TrialPruned:
             del model
@@ -264,12 +277,12 @@ class OptAEMixed:
         
         self.study = optuna.create_study(direction = 'minimize', 
                                          sampler = optuna.samplers.TPESampler(seed = self.seed, warn_independent_sampling = False),
-                                         pruner = optuna.pruners.MedianPruner(n_startup_trials = 10, n_warmup_steps = 5, interval_steps = 10),
+                                         pruner = optuna.pruners.MedianPruner(n_startup_trials = 10, n_warmup_steps = 5, interval_steps = 5),
                                          load_if_exists = False)
         self.study.optimize(self.objective, 
                             n_trials = int(self.fit_kwargs.get('n_trials', int(self.configs.ae.opt.n_trials))),
                             n_jobs = 1, 
-                            callbacks = [EarlyStoppingCallback(patience = int(self.fit_kwargs.get('n_trials', int(self.configs.ae.opt.opt_patience)))), self.log_trial])
+                            callbacks = [EarlyStoppingCallback(patience = int(self.fit_kwargs.get('opt_patience', int(self.configs.ae.opt.opt_patience)))), self.log_trial])
 
 
     def store_opt_results(self, store_params: bool = True):
@@ -288,7 +301,7 @@ class OptAEMixed:
             df = pd.concat([df, pd.concat([pd.DataFrame(trial.params, index = [i]), pd.DataFrame([trial.user_attrs], index = [i]), pd.DataFrame(other_params, index = [i]), pd.DataFrame({'test_score': trial.value}, index = [i])], axis = 1)], axis = 0)
         cols_to_delete = [col for col in df.columns if 'aux' in col]
         df.drop(columns = cols_to_delete, inplace = True)
-        df = df.sort_values(by = 'test_score', ascending = True)
+        df = df.sort_values(by = 'test_score', ascending = True, na_position = 'last')
         df.reset_index(drop = False, inplace = True)
         df.rename(columns = {'index': 'trial_no'}, inplace = True)
 
