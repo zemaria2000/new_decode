@@ -450,33 +450,22 @@ def invalidate_cached_predictions(data_dir: str | Path,
             os.remove(npz_path)
 
 
-def batch_predict(model, X, batch_size: int = 5000):
+def get_or_predict(model,
+                   model_name: str,
+                   X: np.ndarray,
+                   npz_path: str | Path,
+                   batch_size: int = 5000,
+                   dtype: np.dtype | None = None,
+                   proba: bool = False,
+                   overwrite: bool = False,
+                   logger: logging.Logger | None = None,
+                   show_progress: bool = False) -> np.ndarray:
     """
-        Function to predict the labels of the data in batches to avoid memory issues
-    """
-    y = np.empty((X.shape[0],), dtype=np.int16)
-    for start in tqdm.tqdm(range(0, X.shape[0], batch_size), desc = "Batch Predicting", unit = "batch"):
-        end = min(start + batch_size, X.shape[0])
-        y[start:end] = model.predict(X[start:end])
-    return y
-
-
-def get_or_predict(model, model_name: str, X: np.ndarray, npz_path: str | Path, batch_size: int = 5000, dtype: np.dtype = np.int16, logger: logging.Logger | None = None) -> np.ndarray:
-    """
-    Retrieves predictions for `model_name` from a compressed .npz archive if available.
-    Otherwise, computes predictions via `batch_predict`, adds/updates them in the .npz archive, and returns the predicted labels.
-
-    Args:
-        model: Fitted black-box model implementing a `.predict()` method.
-        model_name: Name of the model (key in the .npz archive).
-        X: Input samples array of shape (N, ...).
-        npz_path: File path to the .npz archive.
-        batch_size: Batch size for `batch_predict` (default: 2000).
-        dtype: Data type for storing predicted labels (default: np.int64).
-        logger: Optional logger for info/debug messages.
-
-    Returns:
-        np.ndarray: Predicted labels for X.
+    Retrieves predictions (or probabilities when `proba=True`) for `model_name`
+    from a compressed .npz archive if available and compatible in shape and
+    dimensionality with `X` and `proba`.
+    Otherwise, computes predictions via `batch_predict`, atomically updates the
+    .npz archive, and returns the predicted array.
     """
     npz_path = str(npz_path)
     if not npz_path.endswith(".npz"):
@@ -508,7 +497,16 @@ def get_or_predict(model, model_name: str, X: np.ndarray, npz_path: str | Path, 
     if logger:
         logger.info(f"Computing predictions for '{model_name}' on {X.shape[0]} samples (batch_size={batch_size})")
 
-    preds = batch_predict(model = model, X = X, batch_size = batch_size).astype(dtype)
+    if dtype is None:
+        dtype = np.float32 if proba else np.int16
+
+    preds = batch_predict(
+        model = model,
+        X = X,
+        batch_size = batch_size,
+        proba = proba,
+        show_progress = show_progress,
+    ).astype(dtype)
     all_preds[model_name] = preds
 
     os.makedirs(os.path.dirname(os.path.abspath(npz_path)), exist_ok=True)
