@@ -31,6 +31,10 @@ class EarlyStoppingCallback:
         self.counter = 0
 
     def __call__(self, study, trial):
+
+        if trial.state != optuna.trial.TrialState.COMPLETE:
+            return
+        
         current_best = study.best_value
 
         # First trial initializes best_value
