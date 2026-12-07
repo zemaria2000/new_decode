@@ -7,8 +7,86 @@ import numpy as np
 from ess.ess import esa, ToroidalNN
 from ess.samplers import LHCSampler
 from sklearn.preprocessing import MinMaxScaler
-from sklearn_extra.cluster import CLARA, KMedoids
+from scipy.spatial.distance import cdist
 from scipy.stats import qmc
+
+
+def _kmedoids_plus_plus_init(dist_matrix: np.ndarray, n_clusters: int, rng: np.random.Generator) -> np.ndarray:
+    """Initialize medoid indices using the k-medoids++ heuristic."""
+    n_samples = dist_matrix.shape[0]
+    medoids = np.empty(n_clusters, dtype=int)
+    chosen = np.zeros(n_samples, dtype=bool)
+
+    first = int(rng.integers(0, n_samples))
+    medoids[0] = first
+    chosen[first] = True
+    min_dist_sq = dist_matrix[first] ** 2
+
+    for k in range(1, n_clusters):
+        probs = np.where(chosen, 0.0, min_dist_sq)
+        total = probs.sum()
+        if total > 0.0:
+            next_idx = int(rng.choice(n_samples, p=probs / total))
+        else:
+            remaining = np.flatnonzero(~chosen)
+            next_idx = int(rng.choice(remaining))
+        medoids[k] = next_idx
+        chosen[next_idx] = True
+        min_dist_sq = np.minimum(min_dist_sq, dist_matrix[next_idx] ** 2)
+
+    return medoids
+
+
+def _kmedoids_alternate(samples: np.ndarray, n_clusters: int, max_iter: int = 300, seed: int = 127) -> np.ndarray:
+    """Pure-NumPy/SciPy Euclidean K-Medoids (k-medoids++ init + alternate updates)."""
+    rng = np.random.default_rng(seed)
+    dist_matrix = cdist(samples, samples, metric='euclidean')
+    medoids = _kmedoids_plus_plus_init(dist_matrix, n_clusters, rng)
+
+    for _ in range(max_iter):
+        labels = np.argmin(dist_matrix[:, medoids], axis=1)
+        new_medoids = medoids.copy()
+        for k in range(n_clusters):
+            cluster_idx = np.flatnonzero(labels == k)
+            if cluster_idx.size == 0:
+                continue
+            intra_dist = dist_matrix[np.ix_(cluster_idx, cluster_idx)].sum(axis=1)
+            new_medoids[k] = cluster_idx[int(np.argmin(intra_dist))]
+        if np.array_equal(new_medoids, medoids):
+            break
+        medoids = new_medoids
+
+    return medoids
+
+
+def _clara(samples: np.ndarray,
+           n_clusters: int,
+           max_iter: int = 300,
+           n_sampling: int | None = None,
+           n_sampling_iter: int = 5,
+           seed: int = 127) -> np.ndarray:
+    """Pure-NumPy/SciPy CLARA (Clustering Large Applications) using Euclidean K-Medoids."""
+    rng = np.random.default_rng(seed)
+    n_samples = samples.shape[0]
+    if n_sampling is None:
+        n_sampling = min(n_samples, 40 + 2 * n_clusters)
+    n_sampling = max(n_clusters, min(n_samples, n_sampling))
+
+    best_cost = np.inf
+    best_medoids = None
+
+    for _ in range(n_sampling_iter):
+        sub_idx = rng.choice(n_samples, size=n_sampling, replace=False)
+        sub_seed = int(rng.integers(0, 2**31 - 1))
+        local_medoids = _kmedoids_alternate(samples[sub_idx], n_clusters, max_iter=max_iter, seed=sub_seed)
+        cand_medoids = sub_idx[local_medoids]
+        cost = cdist(samples, samples[cand_medoids], metric='euclidean').min(axis=1).sum()
+        if cost < best_cost:
+            best_cost = cost
+            best_medoids = cand_medoids
+
+    return best_medoids
+
 
 def select_ess_background_samples(samples: np.ndarray,
                                 n_background: int,
@@ -34,21 +112,21 @@ def select_ess_background_samples(samples: np.ndarray,
 
     if background_method == 'kmedoid':
         if samples.shape[0] <= clara_threshold:
-            selector = KMedoids(n_clusters = n_background,
-                                metric = 'euclidean',
-                                method = 'alternate',
-                                init = 'k-medoids++',
-                                max_iter = 300, 
-                                random_state = seed)
+            sample_indices = _kmedoids_alternate(
+                samples,
+                n_clusters=n_background,
+                max_iter=300,
+                seed=seed,
+            )
         else:
-            selector = CLARA(n_clusters = n_background,
-                                metric = 'euclidean',
-                                max_iter = 300, 
-                                n_sampling = None,
-                                n_sampling_iter = 5,
-                                random_state = seed)
-        selector.fit(samples)
-        sample_indices = selector.medoid_indices_
+            sample_indices = _clara(
+                samples,
+                n_clusters=n_background,
+                max_iter=300,
+                n_sampling=None,
+                n_sampling_iter=5,
+                seed=seed,
+            )
 
         return sample_indices
 
