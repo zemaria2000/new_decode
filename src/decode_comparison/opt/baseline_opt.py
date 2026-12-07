@@ -11,7 +11,7 @@ import yaml
 from munch import Munch
 from sklearn import metrics
 import optuna
-from ..utils import load_configs, make_serializable, load_processed_data, load_ds_info, load_scaler, scale_data, base_bb_models, batch_predict
+from ..utils import load_configs, make_serializable, load_processed_data, load_ds_info, load_scaler, scale_data, base_bb_models, batch_predict, subsample_data
 from sklearn.model_selection import train_test_split
 from copy import deepcopy
 import warnings
@@ -85,8 +85,16 @@ class OptBaseline:
         self.base_model = base_models[self.model_name]
 
         # Split the data into training and testing (validation) sets for evaluation during optimisation
-        trainX, testX, self.trainY, self.testY = train_test_split(optX, optY, test_size = 0.1, random_state = self.seed)        
+        try:
+            trainX, testX, trainY, testY = train_test_split(optX, optY, test_size = 0.2, random_state = self.seed, stratify = optY)        
+        except ValueError:
+            # If stratified sampling fails, fall back to random sampling without stratification
+            trainX, testX, trainY, testY = train_test_split(optX, optY, test_size = 0.2, random_state = self.seed)
+        self.full_n_samples = len(trainX)
 
+        # Reduce the number of samples to 5000 for optimisation purposes, if the dataset is larger than that
+        trainX, self.trainY = subsample_data(X = trainX, y = trainY, n_samples = 5000, seed = self.seed)
+        testX, self.testY = subsample_data(X = testX, y = testY, n_samples = 5000, seed = self.seed)
         # Scale the data
         self.trainX = scale_data(trainX, self.scaler, self.ds_info)
         self.testX = scale_data(testX, self.scaler, self.ds_info)
@@ -133,7 +141,7 @@ class OptBaseline:
     def _generate_hyperparams_logreg(self, trial):
 
         n_classes = len(np.unique(self.testY))
-        n_samples = len(self.trainX)
+        n_samples = self.full_n_samples
 
         penalty = trial.suggest_categorical('penalty', ['l1', 'l2', 'elasticnet', None])
 
@@ -172,7 +180,7 @@ class OptBaseline:
         return hyperparams
 
     def _generate_hyperparams_svm(self, trial):
-        n_samples = len(self.trainX)
+        n_samples = self.full_n_samples
 
         c = trial.suggest_float("C", 1e-3, 1.0, log=True)
 
@@ -209,7 +217,7 @@ class OptBaseline:
 
     def _generate_hyperparams_mlp(self, trial):
 
-        n_samples = len(self.trainX)
+        n_samples = self.full_n_samples
         # 2-layer nn architectures
         hidden_layer_size_1 = trial.suggest_int('hidden_layer_size_1', 16, 64, step=8)
         hidden_layer_ratio = trial.suggest_categorical('hidden_layer_ratio', [0.25, 0.5, 0.75, 1.0])

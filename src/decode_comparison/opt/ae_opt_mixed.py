@@ -11,7 +11,7 @@ import yaml
 from munch import Munch
 import optuna
 optuna.logging.set_verbosity(optuna.logging.INFO)
-from ..utils import load_configs, make_serializable, load_processed_data, load_processed_data, load_ds_info, load_scaler, scale_data
+from ..utils import load_configs, make_serializable, load_processed_data, load_processed_data, load_ds_info, load_scaler, scale_data, subsample_data
 from ..mixed_ae import prepare_data, build_model, transform_preds
 from sklearn.model_selection import train_test_split
 from keras import callbacks
@@ -101,11 +101,7 @@ class OptAEMixed:
         optX = scale_data(optX, self.scaler, self.ds_info)
 
         # Split the data into training and testing (validation) sets for evaluation during optimisation
-        self.trainX, self.testX = train_test_split(optX, test_size = 0.1, random_state = self.seed)        
-        
-        # Prepare the data for the autoencoder
-        self.ae_trainX, self.ae_trainY, self.category_values, self.category_sizes, self.n_numerical_features = prepare_data(self.trainX, self.ds_info, return_info = True)
-        self.ae_testX, self.ae_testY = prepare_data(self.testX, self.ds_info, return_info = False)
+        self.trainX, self.testX = train_test_split(optX, test_size = 0.2, random_state = self.seed)        
 
         # Auxiliary variables
         self.numerical_ranges = np.ptp(self.trainX, axis = 0)  # peak-to-peak 
@@ -113,6 +109,15 @@ class OptAEMixed:
             self.opt_loss = 'avg_gower_distance'
         else:
             self.opt_loss = 'mean_squared_error'
+
+        # Subsampling the training and testing sets to a maximum of 5000 samples for optimisation purposes
+        self.trainX, _ = subsample_data(X = self.trainX, y = None, n_samples = 5000, seed = self.seed)
+        self.testX, _ = subsample_data(X = self.testX, y = None, n_samples = 5000, seed = self.seed)
+        
+        # Prepare the data for the autoencoder
+        self.ae_trainX, self.ae_trainY, self.category_values, self.category_sizes, self.n_numerical_features = prepare_data(self.trainX, self.ds_info, return_info = True)
+        self.ae_testX, self.ae_testY = prepare_data(self.testX, self.ds_info, return_info = False)
+
 
         # Valid combinations for the hidden layers
         self._define_hidden_layer_combinations()

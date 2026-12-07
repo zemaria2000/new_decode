@@ -9,6 +9,7 @@ import joblib
 from copy import deepcopy
 import argparse
 import tqdm
+from sklearn.model_selection import train_test_split
 
 def load_configs():
     """
@@ -613,3 +614,30 @@ def run_with_timeout(method, *args, timeout=300, **kwargs):
         return "timeout", None, f"Incomplete ({timeout} seconds)"
     finally:
         parent.close()
+
+
+#######################################################################
+######################### OTHER FUNCTIONS #############################
+#######################################################################
+
+def subsample_data(X: np.ndarray, y = None, max_samples: int = 5000, seed: int = 42):
+    """
+        Function to reduce number of samples for optimisation purposes
+    """
+
+    if max_samples is None or len(X) <= max_samples:
+        return (X, y) if y is not None else X
+
+    if y is not None:
+        try:
+            X_sub, _, y_sub, _ = train_test_split(X, y, train_size = max_samples, random_state = seed, stratify = y)
+            return X_sub, y_sub
+        except ValueError:
+            # If stratified sampling fails (e.g., not enough samples in some classes)
+            X_sub, _, y_sub, _ = train_test_split(X, y, train_size = max_samples, random_state = seed)
+            return X_sub, y_sub
+
+    # In case y is None
+    rng = np.random.default_rng(seed)
+    idx = rng.choice(len(X), size = max_samples, replace = False)
+    return X[idx]
