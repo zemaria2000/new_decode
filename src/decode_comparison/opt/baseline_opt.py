@@ -93,8 +93,8 @@ class OptBaseline:
         self.full_n_samples = len(trainX)
 
         # Reduce the number of samples to 5000 for optimisation purposes, if the dataset is larger than that
-        trainX, self.trainY = subsample_data(X = trainX, y = trainY, n_samples = 5000, seed = self.seed)
-        testX, self.testY = subsample_data(X = testX, y = testY, n_samples = 5000, seed = self.seed)
+        trainX, self.trainY = subsample_data(X = trainX, y = trainY, max_samples = 5000, seed = self.seed)
+        testX, self.testY = subsample_data(X = testX, y = testY, max_samples = 5000, seed = self.seed)
         # Scale the data
         self.trainX = scale_data(trainX, self.scaler, self.ds_info)
         self.testX = scale_data(testX, self.scaler, self.ds_info)
