@@ -9,18 +9,17 @@ folders:
   results: 'results'
 
 general:
-  seed: 123
   feature_threshold: 5        # minimum number of features before we use an autoencoder
-  n_background_samples: 500   # just a placeholder if we do not give any background samples to the ESS method
+  back_sample_split: 0.01   # just a placeholder if we do not give any background samples to the ESS method
 
 # default configs for ae building
 ae:
   hyperparams:
-    hidden_layers: [64, 16, 8]
-    latent_dim: 4
+    hidden_layers: [16, 8]
+    latent_dim: 5
     activation: 'leaky_relu'
     dropout_rate: 0.0
-    l1_reg: 0.0001
+    l1_reg: 0.000
     l2_reg: 0.0001
     lr: 0.0001
   fitting:
@@ -36,15 +35,19 @@ ae:
         mode: 'min'
         restore_best_weights: True
   opt:
-    epochs: 20
-    patience: 2
-    n_trials: 250
-    opt_patience: 25
+    epochs: 50
+    patience: 5
+    validation_split: 0.2
+    n_trials: 500    # 500
+    opt_patience: 25 # 25
+    timeout: 600     # per-dataset study cap in seconds (0 or null to disable)
 
 baseline_models:
   opt:
-    n_trials: 250
-    patience: 20
+    n_trials: 200    # 200
+    patience: 20    # 20
+    n_jobs: 1
+    timeout: 300     # per-(dataset, model) study cap in seconds (0 or null to disable)
 
 decode:
   base_hyperparams:
@@ -57,11 +60,25 @@ decode:
     class_weights: None
     criterium: 'soft_log_loss'
   opt:
-    n_trials: 200
-    patience: 20
+    n_trials: 500   # 500
+    patience: 25   # 25
+    n_jobs: 1
+    timeout: 600    # per-(dataset, model) study cap in seconds (0 or null to disable)
 
-latent_space_synth_ds_sizes:
-  2: 5000
-  3: 25000
-  4: 50000
-  5: 50000
+synth_ds_sizes:
+  dim2:
+    ess_fit: 1000
+    ess_opt: 500
+    sobol_test: 500
+  dim3:
+    ess_fit: 5000
+    ess_opt: 1000
+    sobol_test: 1000
+  dim4:
+    ess_fit: 25000
+    ess_opt: 10000
+    sobol_test: 10000
+  dim5:
+    ess_fit: 100000
+    ess_opt: 25000
+    sobol_test: 25000

@@ -4,6 +4,7 @@
 """
 
 from itertools import combinations
+import threading
 import numpy as np
 import os
 import pandas as pd
@@ -11,7 +12,7 @@ import yaml
 from munch import Munch
 import optuna
 optuna.logging.set_verbosity(optuna.logging.INFO)
-from ..utils import load_configs, make_serializable, load_processed_data, load_processed_data, load_ds_info, load_scaler, scale_data, subsample_data
+from ..utils import load_configs, make_serializable, load_processed_data, load_ds_info, load_scaler, scale_data, subsample_data, resolve_optuna_timeout, safe_makedirs
 from ..mixed_ae import prepare_data, build_model, transform_preds
 from sklearn.model_selection import train_test_split
 from keras import callbacks
@@ -29,35 +30,37 @@ class EarlyStoppingCallback:
         self.patience = patience
         self.best_value = None
         self.counter = 0
+        self._lock = threading.Lock()
 
     def __call__(self, study, trial):
 
         if trial.state != optuna.trial.TrialState.COMPLETE:
             return
-        
-        current_best = study.best_value
 
-        # First trial initializes best_value
-        if self.best_value is None:
-            self.best_value = current_best
-            return
+        with self._lock:
+            current_best = study.best_value
 
-        # If improvement -> reset counter
-        if study.direction == optuna.study.StudyDirection.MINIMIZE:
-            improved = current_best < self.best_value
-        else:
-            improved = current_best > self.best_value
+            # First trial initializes best_value
+            if self.best_value is None:
+                self.best_value = current_best
+                return
 
-        if improved:
-            self.best_value = current_best
-            self.counter = 0
-        else:
-            self.counter += 1
+            # If improvement -> reset counter
+            if study.direction == optuna.study.StudyDirection.MINIMIZE:
+                improved = current_best < self.best_value
+            else:
+                improved = current_best > self.best_value
 
-        # Stop if no improvement for "patience" trials
-        if self.counter >= self.patience:
-            print(f"Early stopping: no improvement in {self.patience} consecutive trials.")
-            study.stop()
+            if improved:
+                self.best_value = current_best
+                self.counter = 0
+            else:
+                self.counter += 1
+
+            # Stop if no improvement for "patience" trials
+            if self.counter >= self.patience:
+                print(f"Early stopping: no improvement in {self.patience} consecutive trials.")
+                study.stop()
 
 class OptunaPruningCallback(callbacks.Callback):
     def __init__(self, trial: optuna.Trial, monitor: str = "val_loss"):
@@ -229,12 +232,14 @@ class OptAEMixed:
             Objective function to evaluate our optimisation attempt
         """
         hyperparams = self.generate_hyperparams(trial)
-        
+
         # Fitting the model with the current hyperparams
+        model = None
         try:
             model, _, _ = build_model(input_shape = (self.ae_trainX.shape[1], ),
                                       n_numerical_features = self.n_numerical_features,
                                       category_sizes = self.category_sizes,
+                                      show_summary = False,
                                       **hyperparams)
             # manually defining batch_size based on the number of samples in the training set (to avoid almost full gradient descent for small datasets)
             if self.ae_trainX.shape[0] < 100:
@@ -244,53 +249,56 @@ class OptAEMixed:
             else:
                 batch_size = trial.suggest_categorical("batch_size", [32, 64, 128])
 
-            model.fit(self.ae_trainX, 
-                      self.ae_trainY, 
-                      batch_size = batch_size, 
-                      epochs = int(self.fit_kwargs.get('epochs', int(self.configs.ae.opt.epochs))), 
+            model.fit(self.ae_trainX,
+                      self.ae_trainY,
+                      batch_size = batch_size,
+                      epochs = int(self.fit_kwargs.get('epochs', int(self.configs.ae.opt.epochs))),
                       shuffle = True,
-                      verbose = 0, 
-                      validation_split = float(self.fit_kwargs.get('validation_split', 0.1)), 
-                      callbacks = [callbacks.EarlyStopping(monitor = 'val_loss', 
-                                                           patience = int(self.fit_kwargs.get('patience', int(self.configs.ae.opt.patience))), 
+                      verbose = 0,
+                      validation_split = float(self.fit_kwargs.get('validation_split', 0.1)),
+                      callbacks = [callbacks.EarlyStopping(monitor = 'val_loss',
+                                                           patience = int(self.fit_kwargs.get('patience', int(self.configs.ae.opt.patience))),
                                                            restore_best_weights = True),
                                  OptunaPruningCallback(trial, monitor = 'val_loss')])
             # Evaluating the predictions
-            preds = model.predict(self.ae_testX)
+            preds = model.predict(self.ae_testX, batch_size = 4096, verbose = 0)
             final_preds = transform_preds(preds, self.ds_info)
             # Using either MSE for purely continuous datasets, or Gower distance for mixed datasets
             if 'C' in self.ds_info.feature_types:
                 score = self.gower_reconstruction_loss(self.testX, final_preds, self.ds_info.feature_types, self.numerical_ranges)
             else:
                 score = mse(self.testX, final_preds)
-            keras.backend.clear_session()
-            del model
         except optuna.TrialPruned:
-            del model
-            keras.backend.clear_session()
             raise
         except Exception as e:
             trial.set_user_attr("error", str(e))
-            del model
-            keras.backend.clear_session()
             return 1e8
+        finally:
+            if model is not None:
+                del model
+            keras.backend.clear_session()
 
-        keras.backend.clear_session()
-        
         return score
-        
-    def run_optimisation(self):
-        """  
+
+    def run_optimisation(self, **kwargs):
+        """
             Running the optimisation through optuna
         """
-        
-        self.study = optuna.create_study(direction = 'minimize', 
+
+        timeout = resolve_optuna_timeout(
+            'OPTUNA_AE_TIMEOUT',
+            self.configs.ae.opt.get('timeout', None),
+            kwargs.get('timeout', self.fit_kwargs.get('timeout', None)),
+        )
+
+        self.study = optuna.create_study(direction = 'minimize',
                                          sampler = optuna.samplers.TPESampler(seed = self.seed, warn_independent_sampling = False),
                                          pruner = optuna.pruners.MedianPruner(n_startup_trials = 10, n_warmup_steps = 5, interval_steps = 5),
                                          load_if_exists = False)
-        self.study.optimize(self.objective, 
-                            n_trials = int(self.fit_kwargs.get('n_trials', int(self.configs.ae.opt.n_trials))),
-                            n_jobs = 1, 
+        self.study.optimize(self.objective,
+                            n_trials = int(kwargs.get('n_trials', self.fit_kwargs.get('n_trials', int(self.configs.ae.opt.n_trials)))),
+                            timeout = timeout,
+                            n_jobs = 1,
                             callbacks = [EarlyStoppingCallback(patience = int(self.fit_kwargs.get('opt_patience', int(self.configs.ae.opt.opt_patience)))), self.log_trial])
 
 
@@ -303,44 +311,51 @@ class OptAEMixed:
         """
 
         # Creating a dataframe with results
-        df = pd.DataFrame()
-        # Other important params
         other_params = {'opt_direction': 'minimize'}
-        for i, trial in enumerate(self.study.trials):
-            df = pd.concat([df, pd.concat([pd.DataFrame(trial.params, index = [i]), pd.DataFrame([trial.user_attrs], index = [i]), pd.DataFrame(other_params, index = [i]), pd.DataFrame({'test_score': trial.value}, index = [i])], axis = 1)], axis = 0)
-        cols_to_delete = [col for col in df.columns if 'aux' in col]
-        df.drop(columns = cols_to_delete, inplace = True)
-        df = df.sort_values(by = 'test_score', ascending = True, na_position = 'last')
-        df.reset_index(drop = False, inplace = True)
-        df.rename(columns = {'index': 'trial_no'}, inplace = True)
+        rows = []
+        for trial in self.study.trials:
+            row = {'trial_no': trial.number, **trial.params, **trial.user_attrs, **other_params, 'test_score': trial.value}
+            rows.append(row)
+        df = pd.DataFrame(rows)
+        if not df.empty:
+            cols_to_delete = [col for col in df.columns if 'aux' in col]
+            df.drop(columns = cols_to_delete, inplace = True)
+            df = df.sort_values(by = 'test_score', ascending = True, na_position = 'last').reset_index(drop = True)
 
         # Storing the df in the specific folder
         target_folder_name = os.path.join(self.configs.folders.optimisations, 'autoencoders', self.ds_name, f"seed_{self.seed}")
-        os.makedirs(target_folder_name, exist_ok = True)
+        safe_makedirs(target_folder_name)
         df.to_csv(os.path.join(target_folder_name, 'opt_results.csv'))
 
         # Storing the yaml with main information
         if store_params:
+            completed_trials = [
+                t for t in self.study.trials
+                if t.state == optuna.trial.TrialState.COMPLETE and 'error' not in t.user_attrs
+            ]
+            if not completed_trials:
+                raise RuntimeError(f"No successful Optuna trials for autoencoder on dataset '{self.ds_name}'.")
+
+            best_trial = min(completed_trials, key = lambda t: t.value)
             store_hyperparams = Munch()
             store_hyperparams.ds_name = self.ds_name
             store_hyperparams.opt_function = self.opt_loss
-            store_hyperparams.final_res = np.round(df.loc[0, 'test_score'], 3)
+            store_hyperparams.final_res = float(np.round(best_trial.value, 3))
             # Storing the best hyperparams (with some cleaning to avoid auxiliary optimisation params)
-            params_keys = self.study.best_trial.params.keys()
-            study_best_params = self.study.best_trial.params 
-            user_attrs = self.study.best_trial.user_attrs
-            study_best_params.update(user_attrs)
-            for key in list(params_keys):
+            study_best_params = dict(best_trial.params)
+            study_best_params.update(best_trial.user_attrs)
+            for key in list(study_best_params.keys()):
                 if 'aux' in key:
                     del study_best_params[key]
-            store_hyperparams.hyperparams = Munch(study_best_params)   
+            store_hyperparams.hyperparams = Munch(study_best_params)
             if 'error' in store_hyperparams.hyperparams:
-                del store_hyperparams.hyperparams['error']     
+                del store_hyperparams.hyperparams['error']
             # Changing the hidden layers from tuple to list for better readibility
             if 'hidden_layers' in store_hyperparams.hyperparams:
                 hidden_layers = store_hyperparams.hyperparams['hidden_layers']
-                new_hidden_layers = list(ast.literal_eval(hidden_layers))
-                store_hyperparams.hyperparams['hidden_layers'] = new_hidden_layers
+                if isinstance(hidden_layers, str):
+                    hidden_layers = list(ast.literal_eval(hidden_layers))
+                store_hyperparams.hyperparams['hidden_layers'] = hidden_layers
             store_hyperparams_dict = store_hyperparams.toDict()
             store_hyperparams_dict = make_serializable(store_hyperparams_dict)
             with open(os.path.join(target_folder_name, "hyperparams.yaml"), "w") as f:

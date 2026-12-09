@@ -4,6 +4,7 @@
 """
 
 import logging
+import threading
 import numpy as np
 import os
 import pandas as pd
@@ -11,7 +12,7 @@ import yaml
 from munch import Munch
 from sklearn import metrics
 import optuna
-from ..utils import load_configs, make_serializable, load_processed_data, load_ds_info, load_scaler, scale_data, base_bb_models, batch_predict, subsample_data
+from ..utils import load_configs, make_serializable, load_processed_data, load_ds_info, load_scaler, scale_data, base_bb_models, batch_predict, subsample_data, resolve_optuna_timeout, safe_makedirs
 from sklearn.model_selection import train_test_split
 from copy import deepcopy
 import warnings
@@ -24,31 +25,36 @@ class EarlyStoppingCallback:
         self.patience = patience
         self.best_value = None
         self.counter = 0
+        self._lock = threading.Lock()
 
     def __call__(self, study, trial):
-        current_best = study.best_value
-
-        # First trial initializes best_value
-        if self.best_value is None:
-            self.best_value = current_best
+        if trial.state != optuna.trial.TrialState.COMPLETE:
             return
 
-        # If improvement -> reset counter
-        if study.direction == optuna.study.StudyDirection.MINIMIZE:
-            improved = current_best < self.best_value
-        else:
-            improved = current_best > self.best_value
+        with self._lock:
+            current_best = study.best_value
 
-        if improved:
-            self.best_value = current_best
-            self.counter = 0
-        else:
-            self.counter += 1
+            # First trial initializes best_value
+            if self.best_value is None:
+                self.best_value = current_best
+                return
 
-        # Stop if no improvement for "patience" trials
-        if self.counter >= self.patience:
-            print(f"Early stopping: no improvement in {self.patience} consecutive trials.")
-            study.stop()
+            # If improvement -> reset counter
+            if study.direction == optuna.study.StudyDirection.MINIMIZE:
+                improved = current_best < self.best_value
+            else:
+                improved = current_best > self.best_value
+
+            if improved:
+                self.best_value = current_best
+                self.counter = 0
+            else:
+                self.counter += 1
+
+            # Stop if no improvement for "patience" trials
+            if self.counter >= self.patience:
+                print(f"Early stopping: no improvement in {self.patience} consecutive trials.")
+                study.stop()
 
 
 class OptBaseline:
@@ -82,7 +88,11 @@ class OptBaseline:
 
         # Setting up the base model
         base_models = base_bb_models(seed = self.seed)
-        self.base_model = base_models[self.model_name]
+        self.base_model = deepcopy(base_models[self.model_name])
+        # Disable internal 5-fold Platt scaling CV during Optuna search since objective() only uses predict().
+        # The final fitted model in 02_baseline_opt.py still uses base_bb_models() with probability=True.
+        if self.model_name == 'svm' and hasattr(self.base_model, 'probability'):
+            self.base_model.set_params(probability = False)
 
         # Split the data into training and testing (validation) sets for evaluation during optimisation
         try:
@@ -306,8 +316,9 @@ class OptBaseline:
             Objective function to evaluate our optimisation attempt
         """
         hyperparams = self.generate_hyperparams(trial)
-        
+
         # Fitting the model with the current hyperparams
+        model = None
         try:
             model = deepcopy(self.base_model)
             model.set_params(**hyperparams)
@@ -317,29 +328,43 @@ class OptBaseline:
             score = self.obj_function(self.testY, preds)
             if trial.should_prune():
                 raise optuna.TrialPruned()
-            del model
         except optuna.TrialPruned:
-            del model
             raise
         except Exception as e:
             trial.set_user_attr("error", str(e))
-            del model
             return 1e8 if self.opt_direction == 'minimize' else -1e8
-        
+        finally:
+            if model is not None:
+                del model
+
         return score
-        
+
     def run_optimisation(self, **kwargs):
-        """  
+        """
             Running the optimisation through optuna
         """
-        
-        self.study = optuna.create_study(direction = self.opt_direction, 
+
+        default_n_jobs = int(
+            os.environ.get(
+                'OPTUNA_BASELINE_N_JOBS',
+                os.environ.get('OPTUNA_N_JOBS', self.configs.baseline_models.opt.get('n_jobs', 1))
+            )
+        )
+        n_jobs = int(kwargs.get('n_jobs', default_n_jobs))
+        timeout = resolve_optuna_timeout(
+            'OPTUNA_BASELINE_TIMEOUT',
+            self.configs.baseline_models.opt.get('timeout', None),
+            kwargs.get('timeout', None),
+        )
+
+        self.study = optuna.create_study(direction = self.opt_direction,
                                          sampler = optuna.samplers.TPESampler(seed = self.seed, warn_independent_sampling = False),
                                          pruner = optuna.pruners.MedianPruner(n_startup_trials = 10, n_warmup_steps = 5, interval_steps = 10),
                                          load_if_exists = False)
-        self.study.optimize(self.objective, 
+        self.study.optimize(self.objective,
                             n_trials = kwargs.get('n_trials', self.configs.baseline_models.opt.n_trials),
-                            n_jobs = 1, 
+                            timeout = timeout,
+                            n_jobs = n_jobs,
                             callbacks = [EarlyStoppingCallback(patience = self.configs.baseline_models.opt.patience), self.log_trial])
 
 
@@ -352,42 +377,51 @@ class OptBaseline:
         """
 
         # Creating a dataframe with results
-        df = pd.DataFrame()
-        # Other important params
         other_params = {'obj_function': self.obj_function_name, 'opt_direction': self.opt_direction}
-        for i, trial in enumerate(self.study.trials):
-            df = pd.concat([df, pd.concat([pd.DataFrame(trial.params, index = [i]), pd.DataFrame([trial.user_attrs], index = [i]), pd.DataFrame(other_params, index = [i]), pd.DataFrame({'test_score': trial.value}, index = [i])], axis = 1)], axis = 0)
-        cols_to_delete = [col for col in df.columns if 'aux' in col]
-        df.drop(columns = cols_to_delete, inplace = True)
-        df = df.sort_values(by = 'test_score', ascending = False if self.opt_direction == 'maximize' else True)
-        df.reset_index(drop = False, inplace = True)
-        df.rename(columns = {'index': 'trial_no'}, inplace = True)
+        rows = []
+        for trial in self.study.trials:
+            row = {'trial_no': trial.number, **trial.params, **trial.user_attrs, **other_params, 'test_score': trial.value}
+            rows.append(row)
+        df = pd.DataFrame(rows)
+        if not df.empty:
+            cols_to_delete = [col for col in df.columns if 'aux' in col]
+            df.drop(columns = cols_to_delete, inplace = True)
+            df = df.sort_values(by = 'test_score', ascending = (self.opt_direction == 'minimize'), na_position = 'last').reset_index(drop = True)
 
         # Storing the df in the specific folder
         target_folder_name = os.path.join(self.configs.folders.optimisations, 'baseline', self.ds_name, f"seed_{self.seed}", self.model_name)
-        os.makedirs(target_folder_name, exist_ok = True)
+        safe_makedirs(target_folder_name)
         df.to_csv(os.path.join(target_folder_name, 'opt_results.csv'))
 
         # Storing the yaml with main information
         if store_params:
+            completed_trials = [
+                t for t in self.study.trials
+                if t.state == optuna.trial.TrialState.COMPLETE and 'error' not in t.user_attrs
+            ]
+            if not completed_trials:
+                raise RuntimeError(f"No successful Optuna trials for baseline model '{self.model_name}' on dataset '{self.ds_name}'.")
+
+            best_trial = (
+                min(completed_trials, key = lambda t: t.value)
+                if self.opt_direction == 'minimize'
+                else max(completed_trials, key = lambda t: t.value)
+            )
             store_hyperparams = Munch()
             store_hyperparams.model_name = self.model_name
             store_hyperparams.dataset_name = self.ds_name
-            store_hyperparams.final_res = np.round(df.loc[0, 'test_score'], 3)
+            store_hyperparams.final_res = float(np.round(best_trial.value, 3))
             store_hyperparams.opt_metric = str(self.obj_function_name)
             # Storing the best hyperparams (with some cleaning to avoid auxiliary optimisation params)
-            params_keys = self.study.best_trial.params.keys()
-            study_best_params = self.study.best_trial.params 
-            for key in list(params_keys):
+            study_best_params = dict(best_trial.params)
+            for key in list(study_best_params.keys()):
                 if 'aux' in key or 'size_1' in key or 'hidden_layer_ratio' in key:
                     del study_best_params[key]
             # Adding user attributes
-            user_attrs = self.study.best_trial.user_attrs
-            # del user_attrs['train_score']
-            study_best_params.update(user_attrs)
-            store_hyperparams.hyperparams = Munch(study_best_params)   
+            study_best_params.update(best_trial.user_attrs)
+            store_hyperparams.hyperparams = Munch(study_best_params)
             if 'error' in store_hyperparams.hyperparams:
-                del store_hyperparams.hyperparams['error']         
+                del store_hyperparams.hyperparams['error']
             store_hyperparams_dict = store_hyperparams.toDict()
             store_hyperparams_dict = make_serializable(store_hyperparams_dict)
             with open(os.path.join(target_folder_name, "hyperparams.yaml"), "w") as f:

@@ -11,10 +11,11 @@ import yaml
 from munch import Munch
 import optuna
 import logging
-from ..utils import load_configs, make_serializable
+import threading
+from ..utils import load_configs, make_serializable, resolve_optuna_timeout, safe_makedirs
 from ..eval import fidelity_score
 from sklearn.model_selection import train_test_split
-from copy import deepcopy
+from copy import copy
 import warnings
 warnings.filterwarnings("ignore", module = "sklearn")
 
@@ -25,31 +26,36 @@ class EarlyStoppingCallback:
         self.patience = patience
         self.best_value = None
         self.counter = 0
+        self._lock = threading.Lock()
 
     def __call__(self, study, trial):
-        current_best = study.best_value
-
-        # First trial initializes best_value
-        if self.best_value is None:
-            self.best_value = current_best
+        if trial.state != optuna.trial.TrialState.COMPLETE:
             return
 
-        # If improvement -> reset counter
-        if study.direction == optuna.study.StudyDirection.MINIMIZE:
-            improved = current_best < self.best_value
-        else:
-            improved = current_best > self.best_value
+        with self._lock:
+            current_best = study.best_value
 
-        if improved:
-            self.best_value = current_best
-            self.counter = 0
-        else:
-            self.counter += 1
+            # First trial initializes best_value
+            if self.best_value is None:
+                self.best_value = current_best
+                return
 
-        # Stop if no improvement for "patience" trials
-        if self.counter >= self.patience:
-            print(f"Early stopping: no improvement in {self.patience} consecutive trials.")
-            study.stop()
+            # If improvement -> reset counter
+            if study.direction == optuna.study.StudyDirection.MINIMIZE:
+                improved = current_best < self.best_value
+            else:
+                improved = current_best > self.best_value
+
+            if improved:
+                self.best_value = current_best
+                self.counter = 0
+            else:
+                self.counter += 1
+
+            # Stop if no improvement for "patience" trials
+            if self.counter >= self.patience:
+                print(f"Early stopping: no improvement in {self.patience} consecutive trials.")
+                study.stop()
 
 
 class OptDECODE:
@@ -179,10 +185,12 @@ class OptDECODE:
             Objective function to evaluate our optimisation attempt
         """
         hyperparams = self.generate_hyperparams(trial)
-        
-        # Fitting the model with the current hyperparams
+
+        # Fitting the model with the current hyperparams.
+        # Shallow copy shares read-only training arrays & bb_model instead of deepcopying every trial.
         try:
-            decode = deepcopy(self.base_decode)
+            decode = copy(self.base_decode)
+            decode._reset_tree()
             decode.fit(**hyperparams)
             preds = decode.predict(self.testX)
             # Also store, as an additional parameter, the actual depth of the tree, given that it might be smaller than the max_depth hyperparameter!
@@ -193,25 +201,41 @@ class OptDECODE:
         except optuna.TrialPruned:
             raise
         except Exception as e:
-            print(f"Trial failed with error: {e}")
-            score = 1e8 if self.opt_direction == 'minimize' else 1e-8
-            
+            self.logger.warning(f"Trial {trial.number} failed for dataset={self.ds_name}, model={self.model_name}: {e}")
+            trial.set_user_attr("error", str(e))
+            trial.set_user_attr("actual_depth", np.nan)
+            score = 1e8 if self.opt_direction == 'minimize' else -1e8
+
         return score
 
-        
+
     def run_optimisation(self, **kwargs):
-        """  
+        """
             Running the optimisation through optuna
         """
-        
-        self.study = optuna.create_study(direction = self.opt_direction, 
+
+        default_n_jobs = int(
+            os.environ.get(
+                'OPTUNA_DECODE_N_JOBS',
+                os.environ.get('OPTUNA_N_JOBS', self.configs.decode.opt.get('n_jobs', 1))
+            )
+        )
+        n_jobs = int(kwargs.get('n_jobs', default_n_jobs))
+        timeout = resolve_optuna_timeout(
+            'OPTUNA_DECODE_TIMEOUT',
+            self.configs.decode.opt.get('timeout', None),
+            kwargs.get('timeout', None),
+        )
+
+        self.study = optuna.create_study(direction = self.opt_direction,
                                          sampler = optuna.samplers.TPESampler(seed = self.seed, warn_independent_sampling = False),
                                          pruner = optuna.pruners.MedianPruner(n_startup_trials = 10, n_warmup_steps = 5, interval_steps = 10),
                                          load_if_exists = False)
-        self.study.optimize(self.objective, 
+        self.study.optimize(self.objective,
                             n_trials = kwargs.get('n_trials', self.configs.decode.opt.n_trials),
-                            n_jobs = 1, 
-                            callbacks = [EarlyStoppingCallback(patience = self.configs.decode.opt.patience)])
+                            timeout = timeout,
+                            n_jobs = n_jobs,
+                            callbacks = [EarlyStoppingCallback(patience = self.configs.decode.opt.patience), self.log_trial])
 
 
     def store_opt_results(self, store_params: bool = True):
@@ -223,50 +247,63 @@ class OptDECODE:
         """
 
         # Creating a dataframe with results
-        df = pd.DataFrame()
-        # Other important params
         other_params = {'obj_function': 'fidelity_score', 'opt_direction': self.opt_direction}
+        rows = []
         for trial in self.study.trials:
-            row = {**trial.params, **trial.user_attrs, **other_params, 'test_score': trial.value}
-            df = pd.concat([df, pd.DataFrame([row])], axis = 0)
-        cols_to_delete = [col for col in df.columns if 'aux' in col]
-        df.drop(columns = cols_to_delete, inplace = True)
-        df.reset_index(drop = True, inplace = True)
-        df = df.sort_values(by = ['test_score', 'actual_depth'], ascending = [self.opt_direction == 'minimize', True], kind = 'stable')
-        df.reset_index(drop = False, inplace = True)
-        df.rename(columns = {'index': 'trial_no'}, inplace = True)
+            row = {'trial_no': trial.number, **trial.params, **trial.user_attrs, **other_params, 'test_score': trial.value}
+            rows.append(row)
+        df = pd.DataFrame(rows)
+        if not df.empty:
+            cols_to_delete = [col for col in df.columns if 'aux' in col]
+            df.drop(columns = cols_to_delete, inplace = True)
+            if 'actual_depth' in df.columns:
+                df = df.sort_values(
+                    by = ['test_score', 'actual_depth'],
+                    ascending = [self.opt_direction == 'minimize', True],
+                    kind = 'stable',
+                    na_position = 'last',
+                ).reset_index(drop = True)
+            else:
+                df = df.sort_values(
+                    by = 'test_score',
+                    ascending = (self.opt_direction == 'minimize'),
+                    kind = 'stable',
+                    na_position = 'last',
+                ).reset_index(drop = True)
 
         # Storing the df in the specific folder
         target_folder_name = os.path.join(self.configs.folders.optimisations, 'decode', self.ds_name, f"seed_{self.seed}", self.model_name)
-        os.makedirs(target_folder_name, exist_ok = True)
+        safe_makedirs(target_folder_name)
         df.to_csv(os.path.join(target_folder_name, 'opt_results.csv'))
 
         # Storing the yaml with main information
         if store_params:
+            valid_df = df[df['test_score'].notna()] if not df.empty and 'test_score' in df.columns else pd.DataFrame()
+            if not valid_df.empty and 'error' in valid_df.columns:
+                valid_df = valid_df[valid_df['error'].isna()]
+            if valid_df.empty:
+                raise RuntimeError(f"No successful Optuna trials for DECODE on dataset '{self.ds_name}', model '{self.model_name}'.")
+
+            best_row = valid_df.iloc[0]
             store_hyperparams = Munch()
             store_hyperparams.model_name = self.model_name
             store_hyperparams.dataset_name = self.ds_name
-            store_hyperparams.final_res = np.round(df.loc[0, 'test_score'], 3)
+            store_hyperparams.final_res = float(np.round(best_row['test_score'], 3))
             store_hyperparams.opt_metric = 'fidelity_score'
             # Storing the best hyperparams (with some cleaning to avoid auxiliary optimisation params)
-            best_trial_no = int(df.loc[0, 'trial_no'])
+            best_trial_no = int(best_row['trial_no'])
             best_trial = self.study.trials[best_trial_no]
-            params_keys = best_trial.params.keys()
-            study_best_params = best_trial.params
-            # Adding user attributes
-            for key in list(params_keys):
+            study_best_params = dict(best_trial.params)
+            for key in list(study_best_params.keys()):
                 if 'min_samples_split_ratio' in key:
                     del study_best_params[key]
-            # Adding user attributes
-            user_attrs = best_trial.user_attrs
-            # del user_attrs['train_score']
-            study_best_params.update(user_attrs)
+            study_best_params.update(best_trial.user_attrs)
             # Remove the actual depth
             if 'actual_depth' in study_best_params:
                 del study_best_params['actual_depth']
-            store_hyperparams.hyperparams = Munch(study_best_params)   
+            store_hyperparams.hyperparams = Munch(study_best_params)
             if 'error' in store_hyperparams.hyperparams:
-                del store_hyperparams.hyperparams['error']         
+                del store_hyperparams.hyperparams['error']
             store_hyperparams_dict = store_hyperparams.toDict()
             store_hyperparams_dict = make_serializable(store_hyperparams_dict)
             with open(os.path.join(target_folder_name, "hyperparams.yaml"), "w") as f:

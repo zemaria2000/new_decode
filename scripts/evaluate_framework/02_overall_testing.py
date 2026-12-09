@@ -5,17 +5,38 @@
 
 import numpy as np
 import os
+import sys
 import pandas as pd
 import argparse
 import tqdm
 from munch import Munch
-import yaml 
+import yaml
 import multiprocessing as mp
 import traceback
 import time
 import joblib
 import json
-from decode_comparison.utils import load_configs, get_logger, load_ds_info, load_processed_data, scale_data, load_bb_model, load_decode_hyperparams, handle_args, set_global_seed, transform_synth_datasets, batch_predict, get_or_predict, load_scaler
+from decode_comparison.utils import (
+    load_configs,
+    get_logger,
+    load_ds_info,
+    load_processed_data,
+    scale_data,
+    load_bb_model,
+    load_decode_hyperparams,
+    handle_args,
+    set_global_seed,
+    transform_synth_datasets,
+    batch_predict,
+    get_or_predict,
+    load_scaler,
+    file_lock,
+    reset_csv,
+    upsert_csv_rows,
+    csv_has_row,
+    record_pipeline_failure,
+    safe_makedirs,
+)
 from decode_comparison.tree_surrogates.fit_surrogates import fit_model, extract_complexity_info
 from decode_comparison.eval import compute_boundary_indices, compute_zone_groups, multiple_zone_fidelity_test, neighbour_fidelity_test, performance_test, xai_test
 
@@ -27,6 +48,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("-m", "--model", nargs = "+", help = "Whether to use a specific model or all", default = ['all'], type = str)
     parser.add_argument("-su", "--surrogate", nargs = "+", help = "Whether to use a specific surrogate model or all", default = ['all'], type = str)
     parser.add_argument("-o", "--overwrite", action = "store_true", help = "Whether to overwrite existing results or not. If true, results are overwritten. If false, results are appended and any duplicates are removed")
+    parser.add_argument("--skip-existing", action = "store_true", help = "Skip (dataset, model, surrogate) combinations that already exist in real_perf_metrics.csv")
     return parser.parse_args()
 
 def handle_dataframes(df_path: str, overwrite_flag: bool, logger):
@@ -42,45 +64,16 @@ def handle_dataframes(df_path: str, overwrite_flag: bool, logger):
     return df
 
 def save_counters(counters: dict, json_path: str):
-    """Atomically persist counters to disk."""
-    os.makedirs(os.path.dirname(os.path.abspath(json_path)), exist_ok = True)
-    tmp_path = f"{json_path}.tmp"
+    """Atomically persist counters to disk (caller should hold file_lock when concurrent)."""
+    safe_makedirs(os.path.dirname(os.path.abspath(json_path)))
+    tmp_path = f"{json_path}.{os.getpid()}.tmp"
     with open(tmp_path, "w") as f:
         json.dump(counters, f, indent = 4)
     os.replace(tmp_path, json_path)
 
-def handle_counters(json_path: str, overwrite_flag: bool, models: list, surrogates: list, logger):
-    """
-    Load existing counters or create new ones.
 
-    - If overwrite_flag is True, reset all counters.
-    - If overwrite_flag is False, preserve existing counters.
-    - Tracks failed/timed-out dataset names per (model, surrogate) under "details"
-      so re-runs are deduplicated and recoveries clear prior failure records.
-    - Automatically add missing models and surrogates.
-    """
-
-    if not overwrite_flag and os.path.exists(json_path):
-        logger.info(f"Loading existing counters from {json_path}.")
-        with open(json_path, "r") as f:
-            counters = json.load(f)
-        if "details" not in counters:
-            logger.warning(f"Loaded legacy counters from {json_path} without per-dataset details; preserving existing counts and tracking datasets from this run onward.")
-    else:
-        logger.info(f"Creating new counters at {json_path}.")
-        counters = {
-            "timeout": {},
-            "error": {},
-            "details": {
-                "timeout": {},
-                "error": {}
-            }
-        }
-
-    # Include special DECODE cases
+def _ensure_counter_schema(counters: dict, models: list, surrogates: list) -> dict:
     all_surrogates = list(surrogates) + [f"decode_opt_pruned_{depth}" for depth in [3, 5, 7]]
-
-    # Add missing keys without overwriting existing values
     counters.setdefault("details", {})
     for counter_type in ["timeout", "error"]:
         counters.setdefault(counter_type, {})
@@ -94,36 +87,72 @@ def handle_counters(json_path: str, overwrite_flag: bool, models: list, surrogat
                 counters["details"][counter_type][model][surrogate] = sorted(set(tracked))
     return counters
 
+
+def handle_counters(json_path: str, overwrite_flag: bool, models: list, surrogates: list, logger):
+    """
+    Load existing counters or create new ones under a process-safe file lock.
+    """
+    with file_lock(f"{json_path}.lock"):
+        if not overwrite_flag and os.path.exists(json_path):
+            logger.info(f"Loading existing counters from {json_path}.")
+            with open(json_path, "r") as f:
+                counters = json.load(f)
+            if "details" not in counters:
+                logger.warning(f"Loaded legacy counters from {json_path} without per-dataset details; preserving existing counts and tracking datasets from this run onward.")
+        else:
+            logger.info(f"Creating new counters at {json_path}.")
+            counters = {
+                "timeout": {},
+                "error": {},
+                "details": {
+                    "timeout": {},
+                    "error": {}
+                }
+            }
+        counters = _ensure_counter_schema(counters, models = models, surrogates = surrogates)
+        save_counters(counters, json_path)
+    return counters
+
+
 def update_counters(counters: dict, json_path: str, dataset: str, model: str, surrogates: list, status: str):
     """
-    Update timeout/error counters for a given (dataset, model, surrogate) without
-    double-counting on re-runs, clearing prior failure records on success, and
-    immediately persisting to disk.
+    Concurrency-safe update of timeout/error counters for a given (dataset, model, surrogate).
+    Reloads the latest counters.json under a file lock before applying changes so parallel
+    workers never clobber one another.
     """
     if status not in ("success", "timeout", "error"):
         raise ValueError(f"Unsupported counter status: {status}")
 
-    counters.setdefault("details", {})
-    for counter_type in ("timeout", "error"):
-        counters.setdefault(counter_type, {}).setdefault(model, {})
-        counters["details"].setdefault(counter_type, {}).setdefault(model, {})
+    with file_lock(f"{json_path}.lock"):
+        if os.path.exists(json_path):
+            with open(json_path, "r") as f:
+                disk_counters = json.load(f)
+        else:
+            disk_counters = counters
 
-    for surr in surrogates:
+        disk_counters.setdefault("details", {})
         for counter_type in ("timeout", "error"):
-            counters[counter_type][model].setdefault(surr, 0)
-            tracked = counters["details"][counter_type][model].setdefault(surr, [])
-            was_present = dataset in tracked
-            should_be_present = (status == counter_type)
+            disk_counters.setdefault(counter_type, {}).setdefault(model, {})
+            disk_counters["details"].setdefault(counter_type, {}).setdefault(model, {})
 
-            if should_be_present and not was_present:
-                tracked.append(dataset)
-                tracked.sort()
-                counters[counter_type][model][surr] += 1
-            elif was_present and not should_be_present:
-                tracked.remove(dataset)
-                counters[counter_type][model][surr] = max(0, counters[counter_type][model][surr] - 1)
+        for surr in surrogates:
+            for counter_type in ("timeout", "error"):
+                disk_counters[counter_type][model].setdefault(surr, 0)
+                tracked = disk_counters["details"][counter_type][model].setdefault(surr, [])
+                was_present = dataset in tracked
+                should_be_present = (status == counter_type)
 
-    save_counters(counters, json_path)
+                if should_be_present and not was_present:
+                    tracked.append(dataset)
+                    tracked.sort()
+                    disk_counters[counter_type][model][surr] += 1
+                elif was_present and not should_be_present:
+                    tracked.remove(dataset)
+                    disk_counters[counter_type][model][surr] = max(0, disk_counters[counter_type][model][surr] - 1)
+
+        save_counters(disk_counters, json_path)
+        counters.clear()
+        counters.update(disk_counters)
 
 #######################################################################################
 ############################ FUNCTIONS TO PREVENT TIMEOUTS ############################
@@ -271,145 +300,203 @@ if __name__ == '__main__':
     # initial configs
     configs = load_configs()
     log_dir = os.path.join(configs.folders.logs, "evaluate_framework")
-    os.makedirs(log_dir, exist_ok = True)
+    safe_makedirs(log_dir)
     logger = get_logger(__file__, logs_dir = log_dir)
 
     # handle the arguments
     args = handle_args(args = args, configs = configs)   
 
     results_path = os.path.join(configs.folders.results, 'comparative_testing', f"seed_{args.seed}")
-    os.makedirs(results_path, exist_ok = True)
+    safe_makedirs(results_path)
 
     with open(os.path.join(configs.folders.data, 'require_encoding.yaml'), 'r') as file:
         require_encoding_ds_list = Munch.fromDict(yaml.safe_load(file))
 
-    # Initialize different results instances
-    real_perf_metrics_df = handle_dataframes(os.path.join(results_path, 'real_perf_metrics.csv'), args.overwrite, logger)
-    real_xai_metrics_df = handle_dataframes(os.path.join(results_path, 'real_xai_metrics.csv'), args.overwrite, logger)
-    sobol_xai_metrics_df = handle_dataframes(os.path.join(results_path, 'sobol_xai_metrics.csv'), args.overwrite, logger)
-    neighbour_fid_metrics_df = handle_dataframes(os.path.join(results_path, 'neighbour_fid_metrics.csv'), args.overwrite, logger)
-    zone_fid_metrics_df = handle_dataframes(os.path.join(results_path, 'zone_fid_metrics.csv'), args.overwrite, logger)
-    complexity_metrics_df = handle_dataframes(os.path.join(results_path, 'complexity_metrics.csv'), args.overwrite, logger)
+    # CSV paths (updated atomically under file lock so parallel workers never clobber rows)
+    real_perf_csv = os.path.join(results_path, 'real_perf_metrics.csv')
+    real_xai_csv = os.path.join(results_path, 'real_xai_metrics.csv')
+    sobol_xai_csv = os.path.join(results_path, 'sobol_xai_metrics.csv')
+    neighbour_fid_csv = os.path.join(results_path, 'neighbour_fid_metrics.csv')
+    zone_fid_csv = os.path.join(results_path, 'zone_fid_metrics.csv')
+    complexity_csv = os.path.join(results_path, 'complexity_metrics.csv')
+
+    if args.overwrite:
+        for csv_path in (real_perf_csv, real_xai_csv, sobol_xai_csv, neighbour_fid_csv, zone_fid_csv, complexity_csv):
+            reset_csv(csv_path)
 
     counters_path = os.path.join(results_path, 'counters.json')
-    counters = handle_counters(json_path = counters_path, 
-                               overwrite_flag = args.overwrite, 
-                               models = args.model, 
-                               surrogates = args.surrogate, 
+    counters = handle_counters(json_path = counters_path,
+                               overwrite_flag = args.overwrite,
+                               models = args.model,
+                               surrogates = args.surrogate,
                                logger = logger)
-    save_counters(counters, counters_path)
 
+    def _surrogate_is_done(ds_name: str, model_name: str, surr_model_name: str) -> bool:
+        required = [surr_model_name]
+        if surr_model_name == 'decode_opt':
+            required += [f"decode_opt_pruned_{depth}" for depth in [3, 5]]
+        return all(
+            csv_has_row(real_perf_csv, {"dataset": ds_name, "model": model_name, "surrogate": s})
+            for s in required
+        )
+
+    failed_datasets = []
     for ds_name in tqdm.tqdm(args.dataset, desc = 'Testing the framework for the datasets'):
+
+        if args.skip_existing and not args.overwrite:
+            all_done = all(
+                _surrogate_is_done(ds_name, m, s)
+                for m in args.model
+                for s in args.surrogate
+            )
+            if all_done:
+                logger.info(f"All comparative testing results already exist for dataset {ds_name} (seed {args.seed}); skipping.")
+                continue
 
         ######################################################################
         ########################## LOAD DATA + INFO ##########################
         ######################################################################
 
-        # 1. real data
-        _, _, trainX, trainY, testX, testY = load_processed_data(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
-        # 2. ess fit dataset
-        ess_fit_dataset_aux = np.load(os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}", 'ess_fit_dataset.npy'), allow_pickle = True)
-        # 3. Sobol dataset
-        sobol_dataset_aux = np.load(os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}", 'sobol_dataset.npy'), allow_pickle = True)
-
-        # scaler + ds_info
-        scaler = load_scaler(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
-        ds_info = load_ds_info(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
-
-        # Transforming the expanded sets 
+        ae = None
+        decoder = None
         require_encoding = ds_name in require_encoding_ds_list
-        if require_encoding:
-            from keras.models import load_model
-            ae = load_model(os.path.join(configs.folders.models, ds_name, f"seed_{args.seed}", 'autoencoder.keras'))
-            decoder = ae.get_layer('decoder')
-        else:
-            decoder = None
-        ess_fit_dataset = transform_synth_datasets(synth_set = ess_fit_dataset_aux,
-                                                   ds_info = ds_info,
-                                                   scaler = scaler,
-                                                   decoder = decoder,
-                                                   require_encoding = require_encoding)
-        sobol_dataset = transform_synth_datasets(synth_set = sobol_dataset_aux,
-                                                 ds_info = ds_info,
-                                                 scaler = scaler,
-                                                 decoder = decoder,
-                                                 require_encoding = require_encoding)
+        try:
+            # 1. real data
+            _, _, trainX, trainY, testX, testY = load_processed_data(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
+            # 2. ess fit dataset
+            ess_fit_dataset_aux = np.load(os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}", 'ess_fit_dataset.npy'), allow_pickle = True)
+            # 3. Sobol dataset
+            sobol_dataset_aux = np.load(os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}", 'sobol_dataset.npy'), allow_pickle = True)
 
-        # Scaling the datasets (ess_fit_dataset_scaled is used for black-box predictions; DECODE itself fits on unscaled ess_fit_dataset)
-        trainX_scaled, testX_scaled = scale_data(trainX, scaler = scaler, ds_info = ds_info), scale_data(testX, scaler = scaler, ds_info = ds_info)
-        sobol_dataset_scaled = scale_data(sobol_dataset, scaler = scaler, ds_info = ds_info)
-        ess_fit_dataset_scaled = scale_data(ess_fit_dataset, scaler = scaler, ds_info = ds_info)
-        
-        # Categorical feature mask (for future use)
-        cat_feature_mask = np.asarray(ds_info.feature_types) == "C"
+            # scaler + ds_info
+            scaler = load_scaler(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
+            ds_info = load_ds_info(ds_name = ds_name, seed = args.seed, data_path = configs.folders.data)
 
-        # Precompute distance-based Sobol zone groups once per dataset
-        zone_groups = compute_zone_groups(
-            real_ds = trainX,
-            synth_ds = sobol_dataset,
-            ds_info = ds_info,
-            scaler = scaler,
-            cat_feature_mask = cat_feature_mask,
-        )
+            # Transforming the expanded sets
+            if require_encoding:
+                from keras.models import load_model
+                ae = load_model(os.path.join(configs.folders.models, ds_name, f"seed_{args.seed}", 'autoencoder.keras'))
+                decoder = ae.get_layer('decoder')
+            ess_fit_dataset = transform_synth_datasets(synth_set = ess_fit_dataset_aux,
+                                                       ds_info = ds_info,
+                                                       scaler = scaler,
+                                                       decoder = decoder,
+                                                       require_encoding = require_encoding)
+            sobol_dataset = transform_synth_datasets(synth_set = sobol_dataset_aux,
+                                                     ds_info = ds_info,
+                                                     scaler = scaler,
+                                                     decoder = decoder,
+                                                     require_encoding = require_encoding)
 
+            # Scaling the datasets (ess_fit_dataset_scaled is used for black-box predictions; DECODE itself fits on unscaled ess_fit_dataset)
+            trainX_scaled, testX_scaled = scale_data(trainX, scaler = scaler, ds_info = ds_info), scale_data(testX, scaler = scaler, ds_info = ds_info)
+            sobol_dataset_scaled = scale_data(sobol_dataset, scaler = scaler, ds_info = ds_info)
+            ess_fit_dataset_scaled = scale_data(ess_fit_dataset, scaler = scaler, ds_info = ds_info)
 
+            # Categorical feature mask (for future use)
+            cat_feature_mask = np.asarray(ds_info.feature_types) == "C"
+
+            # Precompute distance-based Sobol zone groups once per dataset
+            zone_groups = compute_zone_groups(
+                real_ds = trainX,
+                synth_ds = sobol_dataset,
+                ds_info = ds_info,
+                scaler = scaler,
+                cat_feature_mask = cat_feature_mask,
+            )
+        except Exception as e:
+            failed_datasets.append(ds_name)
+            logger.exception(f"Error loading/preparing dataset {ds_name} for comparative testing: {e}")
+            record_pipeline_failure(script_name = os.path.basename(__file__), seed = args.seed, dataset = ds_name, error = repr(e))
+            continue
+        finally:
+            if ae is not None:
+                del ae
+            if decoder is not None:
+                del decoder
+            if require_encoding:
+                import keras
+                keras.backend.clear_session()
+
+        ds_model_success = 0
         for model_name in tqdm.tqdm(args.model, desc = 'Testing the framework for the models', leave = False):
+
+            if args.skip_existing and not args.overwrite:
+                pending_surrogates = [s for s in args.surrogate if not _surrogate_is_done(ds_name, model_name, s)]
+                if not pending_surrogates:
+                    logger.info(f"All surrogates already evaluated for dataset={ds_name}, model={model_name}; skipping.")
+                    ds_model_success += 1
+                    continue
+            else:
+                pending_surrogates = list(args.surrogate)
 
             ######################################################################
             ######################### LOAD MODEL + PREDS #########################
-            ######################################################################            
+            ######################################################################
 
-            bb_model = load_bb_model(ds_name = ds_name, model_name = model_name, seed = args.seed, model_path = configs.folders.models)
-            data_dir = os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}")
-            bb_model_train_preds = get_or_predict(model = bb_model,
-                                                  model_name = model_name,
-                                                  X = trainX_scaled,
-                                                  npz_path = os.path.join(data_dir, "train_preds.npz"),
-                                                  proba = False,
-                                                  batch_size = 5000,
-                                                  logger = logger)
-            bb_model_test_preds = get_or_predict(model = bb_model,
-                                                 model_name = model_name,
-                                                 X = testX_scaled,
-                                                 npz_path = os.path.join(data_dir, "test_preds.npz"),
-                                                 proba = False,
-                                                 batch_size = 5000,
-                                                 logger = logger)
-            # NOTE: Sobol and ESS preds reuse cached probabilities when available, which DECODE also consumes directly
-            bb_model_sobol_probs = get_or_predict(model = bb_model,
-                                                  model_name = model_name,
-                                                  X = sobol_dataset_scaled, 
-                                                  npz_path = os.path.join(data_dir, "sobol_probs.npz"),
-                                                  proba = True, 
-                                                  batch_size = 5000,
-                                                  logger = logger)
-            bb_model_ess_probs = get_or_predict(model = bb_model,
-                                                 model_name = model_name,
-                                                 X = ess_fit_dataset_scaled, 
-                                                 npz_path = os.path.join(data_dir, "ess_fit_probs.npz"),
-                                                 proba = True, 
-                                                 batch_size = 5000,
-                                                 logger = logger)
-            bb_model_sobol_preds = np.argmax(bb_model_sobol_probs, axis = 1)
-            bb_model_ess_preds = np.argmax(bb_model_ess_probs, axis = 1)
+            try:
+                bb_model = load_bb_model(ds_name = ds_name, model_name = model_name, seed = args.seed, model_path = configs.folders.models)
+                data_dir = os.path.join(configs.folders.data, ds_name, f"seed_{args.seed}")
+                bb_model_train_preds = get_or_predict(model = bb_model,
+                                                      model_name = model_name,
+                                                      X = trainX_scaled,
+                                                      npz_path = os.path.join(data_dir, "train_preds.npz"),
+                                                      proba = False,
+                                                      batch_size = 5000,
+                                                      logger = logger)
+                bb_model_test_preds = get_or_predict(model = bb_model,
+                                                     model_name = model_name,
+                                                     X = testX_scaled,
+                                                     npz_path = os.path.join(data_dir, "test_preds.npz"),
+                                                     proba = False,
+                                                     batch_size = 5000,
+                                                     logger = logger)
+                # NOTE: Sobol and ESS preds reuse cached probabilities when available, which DECODE also consumes directly
+                bb_model_sobol_probs = get_or_predict(model = bb_model,
+                                                      model_name = model_name,
+                                                      X = sobol_dataset_scaled,
+                                                      npz_path = os.path.join(data_dir, "sobol_probs.npz"),
+                                                      proba = True,
+                                                      batch_size = 5000,
+                                                      logger = logger)
+                bb_model_ess_probs = get_or_predict(model = bb_model,
+                                                     model_name = model_name,
+                                                     X = ess_fit_dataset_scaled,
+                                                     npz_path = os.path.join(data_dir, "ess_fit_probs.npz"),
+                                                     proba = True,
+                                                     batch_size = 5000,
+                                                     logger = logger)
+                bb_model_sobol_preds = np.argmax(bb_model_sobol_probs, axis = 1)
+                bb_model_ess_preds = np.argmax(bb_model_ess_probs, axis = 1)
 
-            # Precompute boundary sample indices once per (dataset, black-box model)
-            boundary_idx = compute_boundary_indices(
-                synth_ds = sobol_dataset,
-                scaler = scaler,
-                synth_bb_preds = bb_model_sobol_preds,
-                ds_info = ds_info,
-                cat_feature_mask = cat_feature_mask,
-                min_proportion = 0.2,
-                n_neighbors = 10,
-            )
+                # Precompute boundary sample indices once per (dataset, black-box model)
+                boundary_idx = compute_boundary_indices(
+                    synth_ds = sobol_dataset,
+                    scaler = scaler,
+                    synth_bb_preds = bb_model_sobol_preds,
+                    ds_info = ds_info,
+                    cat_feature_mask = cat_feature_mask,
+                    min_proportion = 0.2,
+                    n_neighbors = 10,
+                )
+            except Exception as e:
+                logger.exception(f"Error loading/preparing black-box model {model_name} for dataset {ds_name}: {e}")
+                record_pipeline_failure(
+                    script_name = os.path.basename(__file__),
+                    seed = args.seed,
+                    dataset = ds_name,
+                    model = model_name,
+                    error = repr(e),
+                )
+                continue
 
+            ds_model_success += 1
 
             ####################################################################
             ################### DIFFERENT SURROGATE FITTING ####################
             ####################################################################
 
-            for surr_model_name in tqdm.tqdm(args.surrogate, desc = 'Fitting surrogate models', leave = False):
+            for surr_model_name in tqdm.tqdm(pending_surrogates, desc = 'Fitting surrogate models', leave = False):
 
                 # Choosing decode variations' datasets to be trained on
                 if 'decode' in surr_model_name:
@@ -517,25 +604,13 @@ if __name__ == '__main__':
                             df.insert(1, 'model', model_name)
                             df.insert(2, 'surrogate', surr_model_name)
 
-                        # Concatenating the results to the main dataframes
-                        real_perf_metrics_df = pd.concat([real_perf_metrics_df, aux_real_perf_metrics_df], ignore_index = True)
-                        real_perf_metrics_df = real_perf_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                        real_perf_metrics_df.to_csv(os.path.join(results_path, 'real_perf_metrics.csv'), index = False)
-                        real_xai_metrics_df = pd.concat([real_xai_metrics_df, aux_real_xai_metrics_df], ignore_index = True)
-                        real_xai_metrics_df = real_xai_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                        real_xai_metrics_df.to_csv(os.path.join(results_path, 'real_xai_metrics.csv'), index = False)
-                        sobol_xai_metrics_df = pd.concat([sobol_xai_metrics_df, aux_sobol_xai_metrics_df], ignore_index = True)
-                        sobol_xai_metrics_df = sobol_xai_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                        sobol_xai_metrics_df.to_csv(os.path.join(results_path, 'sobol_xai_metrics.csv'), index = False)
-                        neighbour_fid_metrics_df = pd.concat([neighbour_fid_metrics_df, aux_neighbour_fid_metrics_df], ignore_index = True)
-                        neighbour_fid_metrics_df = neighbour_fid_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                        neighbour_fid_metrics_df.to_csv(os.path.join(results_path, 'neighbour_fid_metrics.csv'), index = False)
-                        zone_fid_metrics_df = pd.concat([zone_fid_metrics_df, aux_zone_fid_metrics_df], ignore_index = True)
-                        zone_fid_metrics_df = zone_fid_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                        zone_fid_metrics_df.to_csv(os.path.join(results_path, 'zone_fid_metrics.csv'), index = False)
-                        complexity_metrics_df = pd.concat([complexity_metrics_df, aux_complexity_metrics_df], ignore_index = True)
-                        complexity_metrics_df = complexity_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                        complexity_metrics_df.to_csv(os.path.join(results_path, 'complexity_metrics.csv'), index = False)
+                        # Atomically upserting the results into the shared CSVs
+                        upsert_csv_rows(real_perf_csv, aux_real_perf_metrics_df, subset = ["dataset", "model", "surrogate"])
+                        upsert_csv_rows(real_xai_csv, aux_real_xai_metrics_df, subset = ["dataset", "model", "surrogate"])
+                        upsert_csv_rows(sobol_xai_csv, aux_sobol_xai_metrics_df, subset = ["dataset", "model", "surrogate"])
+                        upsert_csv_rows(neighbour_fid_csv, aux_neighbour_fid_metrics_df, subset = ["dataset", "model", "surrogate"])
+                        upsert_csv_rows(zone_fid_csv, aux_zone_fid_metrics_df, subset = ["dataset", "model", "surrogate"])
+                        upsert_csv_rows(complexity_csv, aux_complexity_metrics_df, subset = ["dataset", "model", "surrogate"])
 
                             
                         update_counters(counters, counters_path, ds_name, model_name, [surr_model_name], 'success')
@@ -548,7 +623,7 @@ if __name__ == '__main__':
 
                         if surr_model_name == 'decode_opt':
 
-                            for tree_depth in [3, 5, 7]:
+                            for tree_depth in [3, 5]:
 
                                 surr_model_name_aux = f"decode_opt_pruned_{tree_depth}"
                                 try:
@@ -595,25 +670,13 @@ if __name__ == '__main__':
                                         df.insert(1, 'model', model_name)
                                         df.insert(2, 'surrogate', surr_model_name_aux)
 
-                                    # Concatenating the results to the main dataframes
-                                    real_perf_metrics_df = pd.concat([real_perf_metrics_df, aux_real_perf_metrics_df], ignore_index = True)
-                                    real_perf_metrics_df = real_perf_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                                    real_perf_metrics_df.to_csv(os.path.join(results_path, 'real_perf_metrics.csv'), index = False)
-                                    real_xai_metrics_df = pd.concat([real_xai_metrics_df, aux_real_xai_metrics_df], ignore_index = True)
-                                    real_xai_metrics_df = real_xai_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                                    real_xai_metrics_df.to_csv(os.path.join(results_path, 'real_xai_metrics.csv'), index = False)
-                                    sobol_xai_metrics_df = pd.concat([sobol_xai_metrics_df, aux_sobol_xai_metrics_df], ignore_index = True)
-                                    sobol_xai_metrics_df = sobol_xai_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                                    sobol_xai_metrics_df.to_csv(os.path.join(results_path, 'sobol_xai_metrics.csv'), index = False)
-                                    neighbour_fid_metrics_df = pd.concat([neighbour_fid_metrics_df, aux_neighbour_fid_metrics_df], ignore_index = True)
-                                    neighbour_fid_metrics_df = neighbour_fid_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                                    neighbour_fid_metrics_df.to_csv(os.path.join(results_path, 'neighbour_fid_metrics.csv'), index = False)
-                                    zone_fid_metrics_df = pd.concat([zone_fid_metrics_df, aux_zone_fid_metrics_df], ignore_index = True)
-                                    zone_fid_metrics_df = zone_fid_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                                    zone_fid_metrics_df.to_csv(os.path.join(results_path, 'zone_fid_metrics.csv'), index = False)
-                                    complexity_metrics_df = pd.concat([complexity_metrics_df, aux_complexity_metrics_df], ignore_index = True)
-                                    complexity_metrics_df = complexity_metrics_df.drop_duplicates(subset = ["dataset", "model", "surrogate"], keep = "last").reset_index(drop = True)
-                                    complexity_metrics_df.to_csv(os.path.join(results_path, 'complexity_metrics.csv'), index = False)
+                                    # Atomically upserting the results into the shared CSVs
+                                    upsert_csv_rows(real_perf_csv, aux_real_perf_metrics_df, subset = ["dataset", "model", "surrogate"])
+                                    upsert_csv_rows(real_xai_csv, aux_real_xai_metrics_df, subset = ["dataset", "model", "surrogate"])
+                                    upsert_csv_rows(sobol_xai_csv, aux_sobol_xai_metrics_df, subset = ["dataset", "model", "surrogate"])
+                                    upsert_csv_rows(neighbour_fid_csv, aux_neighbour_fid_metrics_df, subset = ["dataset", "model", "surrogate"])
+                                    upsert_csv_rows(zone_fid_csv, aux_zone_fid_metrics_df, subset = ["dataset", "model", "surrogate"])
+                                    upsert_csv_rows(complexity_csv, aux_complexity_metrics_df, subset = ["dataset", "model", "surrogate"])
 
                                     update_counters(counters, counters_path, ds_name, model_name, [surr_model_name_aux], 'success')
                                     logger.info(f"Successfully fitted and evaluated surrogate model {surr_model_name_aux} for dataset {ds_name} and model {model_name}.")
@@ -627,6 +690,11 @@ if __name__ == '__main__':
                         logger.error(f"Error occurred while retrieving the fitted surrogate model {surr_model_name} for dataset {ds_name} and model {model_name}. Error: {e}")
                         continue
 
-    # Store the timeout and error counts in json
-    save_counters(counters, counters_path)
+        if ds_model_success == 0 and len(args.model) > 0:
+            failed_datasets.append(ds_name)
+
+    if failed_datasets:
+        logger.warning(f"Comparative testing finished with {len(failed_datasets)}/{len(args.dataset)} completely failed dataset(s): {failed_datasets}")
+    if len(failed_datasets) == len(args.dataset) and len(args.dataset) > 0:
+        sys.exit(1)
                         

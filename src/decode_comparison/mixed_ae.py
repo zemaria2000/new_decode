@@ -31,7 +31,7 @@ def prepare_data(X: np.ndarray, ds_info, return_info: bool = False):
     } 
     category_sizes = [category_values[idx] for idx in cat_idx]
 
-    X_cat_onehot = np.empty((X.shape[0], 0))
+    X_cat_onehot = np.empty((X.shape[0], 0), dtype = np.float32)
     y_ae = {}
 
     # directly processing numerical inputs
@@ -43,13 +43,13 @@ def prepare_data(X: np.ndarray, ds_info, return_info: bool = False):
 
         allowed_vals = np.arange(category_values[idx])
 
-        encoder = OneHotEncoder(categories = [allowed_vals], sparse_output = True)
+        encoder = OneHotEncoder(categories = [allowed_vals], sparse_output = True, handle_unknown = 'ignore')
         encoded_data = encoder.fit_transform(X[:, idx].reshape(-1, 1)).toarray().astype(np.float32)
 
         X_cat_onehot = np.hstack((X_cat_onehot, encoded_data))
         y_ae[f"cat_{j}"] = encoded_data
 
-    X_ae = np.hstack((X_num, X_cat_onehot))
+    X_ae = np.hstack((X_num, X_cat_onehot)).astype(np.float32)
     if return_info:
         return X_ae, y_ae, category_values, category_sizes, n_numerical_features
     else:
@@ -68,6 +68,7 @@ def build_model(
                 l2_reg: float = 0.001,
                 lr: float = 0.001,
                 seed: int = 42,
+                show_summary: bool = False,
                 ):
 
     """
@@ -140,7 +141,8 @@ def build_model(
         metrics = metrics
     )
 
-    autoencoder.summary()
+    if show_summary:
+        autoencoder.summary()
 
     return autoencoder, encoder, decoder
 
@@ -199,19 +201,33 @@ def fit_model(
     return autoencoder, encoder, decoder, history
 
 
-def transform_preds(preds: np.ndarray, ds_info):
+def transform_preds(preds, ds_info):
 
     """
         Function to predict the mixed autoencoder model
     """
 
-    # Outputting the predictions through their original format 
+    # Outputting the predictions through their original format
     num_feature_idx = [i for i, t in enumerate(ds_info.feature_types) if t == 'N']
     cat_feature_idx = [i for i, t in enumerate(ds_info.feature_types) if t == 'C']
 
-    final_preds = np.zeros((preds['numerical'].shape[0], len(ds_info.feature_types)))
+    if isinstance(preds, dict):
+        if not preds:
+            raise ValueError("Empty prediction dictionary received from autoencoder.")
+        n_samples = next(iter(preds.values())).shape[0]
+    else:
+        n_samples = preds.shape[0]
+        if len(num_feature_idx) > 0 and len(cat_feature_idx) == 0:
+            preds = {'numerical': preds}
+        elif len(cat_feature_idx) == 1 and len(num_feature_idx) == 0:
+            preds = {'cat_0': preds}
+        else:
+            raise ValueError("Expected dict predictions for multi-output mixed autoencoder.")
+
+    final_preds = np.zeros((n_samples, len(ds_info.feature_types)))
     # handling the numerical features
-    final_preds[:, num_feature_idx] = preds['numerical']
+    if num_feature_idx:
+        final_preds[:, num_feature_idx] = preds['numerical']
     # handling the categorical features
     for j, idx in enumerate(cat_feature_idx):
         prob_feat_data = preds[f'cat_{j}']

@@ -1,4 +1,7 @@
 from pathlib import Path
+from contextlib import contextmanager
+import errno
+import fcntl
 import yaml
 from munch import Munch
 import logging
@@ -25,7 +28,7 @@ def load_configs():
     for folder in configs.folders.values():
         folder_path = project_root / folder
         if not folder_path.exists():
-            folder_path.mkdir(parents = True, exist_ok = True)
+            safe_makedirs(folder_path)
     
     return configs
 
@@ -75,9 +78,15 @@ def handle_args(args: argparse.Namespace,
 
     return args
 
-def set_global_seed(seed: int):
-    import keras
-    keras.utils.set_random_seed(seed)
+def set_global_seed(seed: int, include_keras: bool = False):
+    import random
+    import sys
+
+    random.seed(seed)
+    np.random.seed(seed)
+    if include_keras or "keras" in sys.modules:
+        import keras
+        keras.utils.set_random_seed(seed)
 
 def get_logger(
     script_file: str,
@@ -99,7 +108,7 @@ def get_logger(
     else:
         logs_path = Path(logs_dir)
 
-    logs_path.mkdir(parents=True, exist_ok=True)
+    safe_makedirs(logs_path)
 
     logger = logging.getLogger(script_name)
     logger.setLevel(logging.DEBUG)
@@ -213,10 +222,12 @@ def inverse_scale_data(scaled_data, scaler, ds_info: Munch):
         Function that will inverse scale the scaled data using the scaler that was fitted on the training data
     """
     if scaler is None:
-        raise ValueError("Scaler is None. Cannot inverse scale the data.")
+        return scaled_data
 
     feature_types = ds_info.feature_types
     num_feature_indices = [i for i, ft in enumerate(feature_types) if ft == 'N']
+    if not num_feature_indices:
+        return scaled_data
     # inverse scale the data
     scaled_data_inv = scaled_data.copy()
     scaled_data_inv[:, num_feature_indices] = scaler.inverse_transform(scaled_data[:, num_feature_indices])
@@ -243,18 +254,29 @@ def load_ae_hyperparams(configs, ds_name: str, seed: int, path = None):
     """
         Function that simply loads the hyperparameters for the optimised autoencoder (it has a small detail regarding separating the batch size from the rest of the hyperparameters)
     """
-    if path is None:
-        path = os.path.join(configs.folders.optimisations, 'autoencoders', ds_name, f"seed_{seed}", 'hyperparams.yaml')
+    candidate_paths = []
+    if path is not None:
+        candidate_paths.append(path)
+    else:
+        exact_path = os.path.join(configs.folders.optimisations, 'autoencoders', ds_name, f"seed_{seed}", 'hyperparams.yaml')
+        lower_path = os.path.join(configs.folders.optimisations, 'autoencoders', ds_name.lower(), f"seed_{seed}", 'hyperparams.yaml')
+        candidate_paths.append(exact_path)
+        if lower_path != exact_path:
+            candidate_paths.append(lower_path)
 
-    try:
-        with open(path, 'r') as f:
-            hyperparams = Munch.fromDict(yaml.safe_load(f)).hyperparams
-            batch_size = hyperparams.pop('batch_size', int(configs.ae.fitting.batch_size))
+    for candidate in candidate_paths:
+        if os.path.exists(candidate):
+            try:
+                with open(candidate, 'r') as f:
+                    hyperparams = Munch.fromDict(yaml.safe_load(f)).hyperparams
+                    batch_size = hyperparams.pop('batch_size', int(configs.ae.fitting.batch_size))
+                return hyperparams, batch_size
+            except Exception:
+                continue
+
     # Otherwise, reset to default
-    except:
-        hyperparams = configs.ae.hyperparams
-        batch_size = configs.ae.fitting.batch_size
-
+    hyperparams = deepcopy(configs.ae.hyperparams)
+    batch_size = configs.ae.fitting.batch_size
     return hyperparams, batch_size
 
 def load_ae_model(ds_name: str, seed: int, model_path: str):
@@ -373,7 +395,7 @@ def fit_bb_model(ds_name: str,
     base_model.fit(X, y)
     # 3. Save the model
     model_path = os.path.join(configs.folders.models, 'baseline', ds_name)
-    os.makedirs(model_path, exist_ok = True)
+    safe_makedirs(model_path)
     joblib.dump(base_model, os.path.join(model_path, f'{model_name}.joblib'))
 
     if return_model:
@@ -436,19 +458,22 @@ def invalidate_cached_predictions(data_dir: str | Path,
         npz_path = os.path.join(data_dir, fname)
         if not os.path.exists(npz_path):
             continue
-        if model_name is None:
-            os.remove(npz_path)
-            continue
-        with np.load(npz_path) as data:
-            if model_name not in data.files:
+        with file_lock(f"{npz_path}.lock"):
+            if not os.path.exists(npz_path):
                 continue
-            remaining = {k: data[k] for k in data.files if k != model_name}
-        if remaining:
-            tmp_path = f"{npz_path[:-4]}.tmp.npz"
-            np.savez_compressed(tmp_path, **remaining)
-            os.replace(tmp_path, npz_path)
-        else:
-            os.remove(npz_path)
+            if model_name is None:
+                os.remove(npz_path)
+                continue
+            with np.load(npz_path) as data:
+                if model_name not in data.files:
+                    continue
+                remaining = {k: data[k] for k in data.files if k != model_name}
+            if remaining:
+                tmp_path = f"{npz_path[:-4]}.{os.getpid()}.tmp.npz"
+                np.savez_compressed(tmp_path, **remaining)
+                os.replace(tmp_path, npz_path)
+            else:
+                os.remove(npz_path)
 
 
 def get_or_predict(model,
@@ -510,10 +535,20 @@ def get_or_predict(model,
     ).astype(dtype)
     all_preds[model_name] = preds
 
-    os.makedirs(os.path.dirname(os.path.abspath(npz_path)), exist_ok=True)
-    tmp_path = f"{npz_path[:-4]}.tmp.npz"
-    np.savez_compressed(tmp_path, **all_preds)
-    os.replace(tmp_path, npz_path)
+    safe_makedirs(os.path.dirname(os.path.abspath(npz_path)))
+    with file_lock(f"{npz_path}.lock"):
+        # Re-read inside lock so concurrent writers do not drop keys
+        merged_preds = {}
+        if os.path.exists(npz_path):
+            try:
+                with np.load(npz_path) as data:
+                    merged_preds = {k: data[k] for k in data.files}
+            except Exception:
+                merged_preds = {}
+        merged_preds[model_name] = preds
+        tmp_path = f"{npz_path[:-4]}.{os.getpid()}.tmp.npz"
+        np.savez_compressed(tmp_path, **merged_preds)
+        os.replace(tmp_path, npz_path)
     if logger:
         logger.debug(f"Saved predictions for '{model_name}' to {npz_path}")
 
@@ -641,3 +676,183 @@ def subsample_data(X: np.ndarray, y = None, max_samples: int = 5000, seed: int =
     rng = np.random.default_rng(seed)
     idx = rng.choice(len(X), size = max_samples, replace = False)
     return X[idx]
+
+
+#######################################################################
+################### CONCURRENCY-SAFE I/O & TRACKING ###################
+#######################################################################
+
+def safe_makedirs(path: str | Path, retries: int = 8, base_delay: float = 0.1) -> None:
+    """
+    NFS / shared-filesystem safe directory creation.
+    Defeats cross-node metadata/negative-dentry races where `os.makedirs(..., exist_ok=True)`
+    raises transient ENOENT / ESTALE / EEXIST on clustered filesystems like /slurm_shared.
+    """
+    target = os.fspath(path)
+    if not target or os.path.isdir(target):
+        return
+
+    transient_errnos = {
+        errno.ENOENT,
+        errno.EEXIST,
+        errno.EAGAIN,
+        getattr(errno, "ESTALE", -1),
+    }
+
+    last_exc = None
+    for attempt in range(retries):
+        try:
+            os.makedirs(target, exist_ok = True)
+            if os.path.isdir(target):
+                return
+        except OSError as e:
+            last_exc = e
+            if e.errno not in transient_errnos or attempt == retries - 1:
+                raise
+            # Trigger parent directory lookup/revalidation to clear stale NFS negative dentries
+            parent = os.path.dirname(os.path.abspath(target))
+            while parent and parent != os.path.dirname(parent):
+                if os.path.isdir(parent):
+                    try:
+                        os.listdir(parent)
+                    except OSError:
+                        pass
+                    break
+                parent = os.path.dirname(parent)
+            time.sleep(base_delay * (1.5 ** attempt))
+
+    if not os.path.isdir(target) and last_exc is not None:
+        raise last_exc
+
+
+@contextmanager
+def file_lock(lock_path: str | Path):
+    """Process-safe advisory file lock using fcntl.flock."""
+    lock_path = str(lock_path)
+    parent = os.path.dirname(os.path.abspath(lock_path))
+    if parent:
+        safe_makedirs(parent)
+    with open(lock_path, "a+") as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+
+def reset_csv(csv_path: str | Path) -> None:
+    """Safely remove an existing CSV file (used when --overwrite is set)."""
+    csv_path = str(csv_path)
+    parent = os.path.dirname(os.path.abspath(csv_path))
+    if parent:
+        safe_makedirs(parent)
+    with file_lock(f"{csv_path}.lock"):
+        if os.path.exists(csv_path):
+            os.remove(csv_path)
+
+
+def upsert_csv_rows(csv_path: str | Path,
+                    new_df: pd.DataFrame,
+                    subset: list[str]) -> pd.DataFrame:
+    """
+    Concurrency-safe read-modify-write for shared results CSVs.
+    Acquires a file lock, reloads the latest CSV from disk, appends `new_df`,
+    deduplicates on `subset` (keeping the latest row), and atomically replaces
+    the target file.
+    """
+    csv_path = str(csv_path)
+    parent = os.path.dirname(os.path.abspath(csv_path))
+    if parent:
+        safe_makedirs(parent)
+
+    with file_lock(f"{csv_path}.lock"):
+        existing_df = pd.DataFrame()
+        if os.path.exists(csv_path) and os.path.getsize(csv_path) > 0:
+            try:
+                existing_df = pd.read_csv(csv_path)
+            except pd.errors.EmptyDataError:
+                existing_df = pd.DataFrame()
+
+        merged_df = pd.concat([existing_df, new_df], ignore_index = True)
+        if subset and all(col in merged_df.columns for col in subset):
+            merged_df = merged_df.drop_duplicates(subset = subset, keep = "last").reset_index(drop = True)
+
+        tmp_path = f"{csv_path}.{os.getpid()}.tmp"
+        merged_df.to_csv(tmp_path, index = False)
+        os.replace(tmp_path, csv_path)
+        return merged_df
+
+
+def csv_has_row(csv_path: str | Path, filters: dict) -> bool:
+    """Check whether `csv_path` already contains a row matching all `filters`."""
+    csv_path = str(csv_path)
+    if not os.path.exists(csv_path) or os.path.getsize(csv_path) == 0:
+        return False
+    try:
+        with file_lock(f"{csv_path}.lock"):
+            if not os.path.exists(csv_path) or os.path.getsize(csv_path) == 0:
+                return False
+            df = pd.read_csv(csv_path)
+    except Exception:
+        return False
+
+    if df.empty or not all(col in df.columns for col in filters):
+        return False
+
+    mask = np.ones(len(df), dtype = bool)
+    for col, val in filters.items():
+        mask &= (df[col].astype(str) == str(val))
+    return bool(mask.any())
+
+
+def record_pipeline_failure(script_name: str,
+                            seed: int,
+                            dataset: str,
+                            error: str,
+                            model: str = "-",
+                            log_path: str | Path | None = None) -> None:
+    """
+    Append a structured TSV line describing a dataset/model failure.
+    Uses PIPELINE_FAILURE_LOG env var when `log_path` is not passed explicitly.
+    """
+    target_path = log_path or os.environ.get("PIPELINE_FAILURE_LOG")
+    if not target_path:
+        return
+
+    target_path = str(target_path)
+    parent = os.path.dirname(os.path.abspath(target_path))
+    if parent:
+        safe_makedirs(parent)
+
+    ts = pd.Timestamp.now().strftime("%Y-%m-%d %H:%M:%S")
+    clean_error = str(error).replace("\t", " ").replace("\r", " ").replace("\n", " | ").strip()
+    if len(clean_error) > 500:
+        clean_error = clean_error[:497] + "..."
+
+    line = f"{ts}\tseed_{seed}\t{script_name}\t{dataset}\t{model}\t{clean_error}\n"
+    with file_lock(f"{target_path}.lock"):
+        with open(target_path, "a", encoding = "utf-8") as f:
+            f.write(line)
+
+
+def resolve_optuna_timeout(env_var: str,
+                           config_default = None,
+                           override = None) -> float | None:
+    """
+    Resolve an Optuna study timeout (seconds). Values <= 0, None, or 'none'
+    disable the timeout (return None).
+    """
+    raw = override
+    if raw is None:
+        env_val = os.environ.get(env_var)
+        if env_val is not None and env_val.strip() != "":
+            raw = env_val
+        else:
+            raw = config_default
+
+    if raw is None:
+        return None
+    if isinstance(raw, str) and raw.strip().lower() in ("", "none", "null", "off", "0"):
+        return None
+    val = float(raw)
+    return val if val > 0 else None

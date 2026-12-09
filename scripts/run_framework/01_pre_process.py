@@ -5,7 +5,8 @@
 import numpy as np
 import pandas as pd
 import os
-from decode_comparison.utils import load_configs, get_logger, handle_args, set_global_seed
+import sys
+from decode_comparison.utils import load_configs, get_logger, handle_args, set_global_seed, record_pipeline_failure, safe_makedirs
 import yaml
 from pmlb import fetch_data
 from sklearn.preprocessing import LabelEncoder, StandardScaler
@@ -19,6 +20,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("-s", "--seed", type=int, required=True, help = "Seed for reproducibility")
     parser.add_argument("-d", "--dataset", nargs = '+', help = "Whether to use a specific dataset or all", default = ['all'], type = str)
     parser.add_argument("-m", "--model", nargs = "+", help = "Whether to use a specific model or all", default = ['all'], type = str)
+    parser.add_argument("--skip-existing", action = "store_true", help = "Skip datasets whose pre-processed files already exist")
     return parser.parse_args()
 
 
@@ -115,7 +117,7 @@ def pre_process_dataset(ds_name: str, logger, seed: int, store_info: bool = True
     # 7. Storing the pre-processed dataeset
     if store_info:
         save_dir = os.path.join(configs.folders.data, ds_name, f"seed_{seed}")
-        os.makedirs(save_dir, exist_ok = True)
+        safe_makedirs(save_dir)
         # saving the data
         np.savez_compressed(os.path.join(save_dir, 'data.npz'),
                             data = X,
@@ -154,17 +156,28 @@ if __name__ == '__main__':
     args = handle_args(args = args, configs = configs)
 
     log_dir = os.path.join(configs.folders.logs, "run_framework")
-    os.makedirs(log_dir, exist_ok = True)
+    safe_makedirs(log_dir)
     logger = get_logger(__file__, logs_dir = log_dir)
     logger.info(f"Script started with seed: {args.seed}")
     logger.info("Starting pre-processing...")
 
     # pre-processing all the datasets
+    failed_datasets = []
     for ds in tqdm.tqdm(args.dataset, desc = 'Pre-processing datasets'):
+        save_dir = os.path.join(configs.folders.data, ds, f"seed_{args.seed}")
+        if args.skip_existing and os.path.exists(os.path.join(save_dir, 'data.npz')) and os.path.exists(os.path.join(save_dir, 'info.yaml')):
+            logger.info(f"Pre-processed data already exists for dataset {ds} (seed {args.seed}); skipping.")
+            continue
         try:
             pre_process_dataset(ds_name = ds, seed = args.seed, store_info = True, logger = logger)
             logger.info(f"Dataset {ds} pre-processed successfully.")
         except Exception as e:
-            logger.error(f"Error pre-processing dataset {ds}: {e}")
+            failed_datasets.append(ds)
+            logger.exception(f"Error pre-processing dataset {ds}: {e}")
+            record_pipeline_failure(script_name = os.path.basename(__file__), seed = args.seed, dataset = ds, error = repr(e))
 
+    if failed_datasets:
+        logger.warning(f"Pre-processing finished with {len(failed_datasets)}/{len(args.dataset)} failed dataset(s): {failed_datasets}")
     logger.info("Pre-processing completed for all datasets.\n\n\n")
+    if len(failed_datasets) == len(args.dataset) and len(args.dataset) > 0:
+        sys.exit(1)

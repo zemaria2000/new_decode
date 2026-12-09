@@ -1,26 +1,38 @@
-!/bin/bash
-YAML_FILE="data/filtered_datasets.yaml"
+#!/bin/bash
 
-while IFS= read -r dataset; do
-    [[ -z "$dataset" ]] && continue
-    dataset="${dataset#- }"
+set -euo pipefail
 
-    echo "Running ae_opt.py for dataset: $dataset"
-    python scripts/opt/ae_opt.py -d "$dataset"
-done < "$YAML_FILE"
+seeds=(5 29 47 71 97)   # seeds=(42 123 etc)
+yaml_file="data/final_datasets.yaml"
 
-# Ordem dos scripts
-# python scripts/00_define_datasets.py
-# python scripts/01_preprocess_data.py
-# python scripts/opt/ae_opt.py
-python scripts/02_create_datasets.py
-# otimizações (restantes)
-# python scripts/opt/baseline_opt.py
-python scripts/opt/decode_opt.py
-# python scripts/03_test_framework.py
-python scripts/multiple_surrogates/unified_tests.py
+script_pipeline_1=(
+    "scripts/run_framework/01_pre_process.py"
+    "scripts/run_framework/02_baseline_opt.py"
+    "scripts/run_framework/03_ae_opt.py"
+    "scripts/run_framework/04_expanded_set_gen.py"
+    "scripts/run_framework/05_decode_opt.py"
+)
+script_pipeline_2=(
+    "scripts/evaluate_framework/01_ae_reconstruction.py"
+    "scripts/evaluate_framework/02_overall_testing.py"
+)
 
-python scripts/multiple_surrogates/prelim_variations.py
-python scripts/multiple_surrogates/pruning_decode_tests.py
+for seed in "${seeds[@]}"; do
+    mapfile -t datasets < <(
+        python -c "import yaml; print('\n'.join(yaml.safe_load(open('$yaml_file'))))"
+    )
+    for dataset in "${datasets[@]}"; do
+        for script in "${script_pipeline_1[@]}"; do
+            echo "Running $script with seed $seed and dataset $dataset"
+            python "$script" -s "$seed" -d "$dataset"
+        done
+    done
 
-# Scripts de teste
+    for dataset in "${datasets[@]}"; do
+        for script in "${script_pipeline_2[@]}"; do
+            echo "Running $script with seed $seed and dataset $dataset"
+            python "$script" -s "$seed" -d "$dataset"
+        done
+
+    done
+done

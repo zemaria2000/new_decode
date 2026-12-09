@@ -9,26 +9,18 @@
             "type": "debugpy",
             "request": "launch",
             "program": "${file}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Args Debugger",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
             "console": "integratedTerminal",
+            // "args": ["-d", "titanic", "-s", "42", "-m", "rf", "-su", "decode_opt"],
+            "args": ["-d", "real_use_case", "-s", "29"],
+            // "args": ["-d", "clean1", "glass2", "titanic", "-s", "42", "-m", "logreg", "gaussian", "rf"],
             "justMyCode": false
-        },
-        {
-            "name": "Single model + dataset",
-            "type": "debugpy",
-            "request": "launch",
-            "program": "${file}",
-            "console": "integratedTerminal",
-            "justMyCode": false,
-            "args": ["-d", "irish", "-m", "mlp"]
-        },
-        {
-            "name": "Surrogate tests",
-            "type": "debugpy",
-            "request": "launch",
-            "program": "${file}",
-            "console": "integratedTerminal",
-            "justMyCode": false,
-            "args": ["-d", "irish", "-m", "mlp", "-s", "alpa"]
         }
     ]
 }
