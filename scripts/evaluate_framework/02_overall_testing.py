@@ -212,8 +212,8 @@ DT_HYPERPARAMS = dict(
 )
 DECODE_HYPERPARAMS = dict(
     max_depth = 7,
-    criterium = ('log_loss', 'brier'),
-    adaptive = True,
+    criterium = 'gini',
+    adaptive = False,
     # use_logging = False
 )
 TREPAN_HYPERPARAMS = dict( 
