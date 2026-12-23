@@ -1,0 +1,27 @@
+\begin{table*}[htbp]
+\centering
+\caption{Dataset-level zone fidelity evolution from nearest (Zone 0) to farthest (Zone 4) expanded-set quantiles across $N=70$ datasets (per-dataset mean across retained baselines). $\Delta(\text{Z4}-\text{Z0})$ reports the mean paired shift in percentage points (pp) with 95\% dataset-level BCa bootstrap intervals ($B=10{,}000$). Two-sided Wilcoxon signed-rank $p$-values test Zone 4 vs.\ Zone 0 and are Holm--Bonferroni adjusted across all 14 surrogates; $r_{\mathrm{rb}}$ is the matched-pairs rank-biserial correlation. Best depth-constrained values per zone are shown in \textbf{bold}; $^\star$denotes the unconstrained reference (DECODE-UNL).}
+\label{tab:zone_fidelity_summary}
+\begin{tabular}{lccccccc}
+\toprule
+Surrogate & Zone 0 & Zone 2 & Zone 4 & $\Delta(\text{Z4}-\text{Z0})$ pp [95\% BCa CI] & Degraded (\%) & $r_{\mathrm{rb}}$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+DT & $0.819$ & $0.785$ & $0.744$ & $-7.44$ $[-9.90, -5.06]$ & $81.4$ & $-0.727$ & $1.12 \times 10^{-6}$ \\
+TREPAN & $0.839$ & $0.832$ & $0.810$ & $-2.90$ $[-5.41, -0.63]$ & $60.0$ & $-0.302$ & $0.0560$ \\
+BAT & $0.852$ & $0.823$ & $0.792$ & $-6.06$ $[-8.23, -4.08]$ & $82.9$ & $-0.739$ & $7.65 \times 10^{-7}$ \\
+ALPA & $0.825$ & $0.787$ & $0.745$ & $-8.07$ $[-10.38, -5.73]$ & $88.6$ & $-0.793$ & $8.86 \times 10^{-8}$ \\
+PRELIM-KDE & $0.878$ & $0.846$ & $0.807$ & $-7.14$ $[-9.34, -5.12]$ & $90.0$ & $-0.816$ & $3.77 \times 10^{-8}$ \\
+PRELIM-UNIF & $0.842$ & $0.854$ & $0.852$ & $+1.04$ $[-0.84, +3.04]$ & $50.0$ & $+0.114$ & $0.4076$ \\
+PRELIM-SMOTE & $0.846$ & $0.808$ & $0.761$ & $-8.50$ $[-10.80, -6.30]$ & $90.0$ & $-0.826$ & $2.64 \times 10^{-8}$ \\
+PRELIM-GMM & $0.875$ & $0.843$ & $0.806$ & $-6.90$ $[-9.03, -4.99]$ & $87.1$ & $-0.809$ & $4.79 \times 10^{-8}$ \\
+\midrule
+DECODE & $0.930$ & $0.945$ & $0.950$ & $+2.07$ $[+0.96, +3.12]$ & $28.6$ & $+0.516$ & $8.80 \times 10^{-4}$ \\
+DECODE-OPT & $\mathbf{0.948}$ & $\mathbf{0.960}$ & $\mathbf{0.965}$ & $+1.66$ $[+0.85, +2.45]$ & $30.0$ & $+0.538$ & $6.40 \times 10^{-4}$ \\
+\midrule
+DECODE-P3 & $0.869$ & $0.889$ & $0.894$ & $+2.52$ $[+0.51, +4.36]$ & $35.7$ & $+0.399$ & $0.0112$ \\
+DECODE-P5 & $0.907$ & $0.924$ & $0.930$ & $+2.25$ $[+0.80, +3.60]$ & $31.4$ & $+0.462$ & $0.0032$ \\
+DECODE-P7 & $0.931$ & $0.946$ & $0.950$ & $+1.97$ $[+0.88, +2.99]$ & $30.0$ & $+0.524$ & $8.45 \times 10^{-4}$ \\
+DECODE-UNL$^\star$ & $0.966$ & $0.974$ & $0.977$ & $+1.14$ $[+0.60, +1.68]$ & $28.6$ & $+0.548$ & $5.32 \times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

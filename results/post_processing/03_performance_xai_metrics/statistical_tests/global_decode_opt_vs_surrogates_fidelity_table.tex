@@ -1,0 +1,22 @@
+\begin{table*}[htbp]
+\centering
+\caption{Global paired fidelity comparison of DECODE-OPT against every other competitive surrogate on the empirical (real) and expanded test sets across $N=70$ datasets (per-dataset mean across retained baselines; $\Delta = \mathrm{Fidelity}_{\text{DECODE-OPT}} - \mathrm{Fidelity}_{\text{comparator}}$, reported in percentage points, pp). Confidence intervals are 95\% dataset-level BCa bootstrap intervals ($B=10{,}000$). Two-sided Wilcoxon signed-rank $p$-values are Holm--Bonferroni adjusted across all $\binom{7}{2}=21$ competitive pairs per test set; $r_{\mathrm{rb}}$ is the matched-pairs rank-biserial correlation.}
+\label{tab:global_decode_opt_vs_surrogates_fidelity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+& \multicolumn{4}{c}{Real test set Fidelity ($N=70$)} & \multicolumn{4}{c}{Expanded test set Fidelity ($N=70$)} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+Comparator & Mean $\Delta$ pp [95\% BCa CI] & W / T / L & $r_{\mathrm{rb}}$ & $p_{\mathrm{Holm}}$ & Mean $\Delta$ pp [95\% BCa CI] & W / T / L & $r_{\mathrm{rb}}$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+DT & $-4.27$ $[-7.15, -2.42]$ & 23 / 1 / 46 & $-0.505$ & $0.0024$ & $+17.56$ $[+15.25, +20.44]$ & 70 / 0 / 0 & $+1.000$ & $7.47 \times 10^{-12}$ \\
+TREPAN & $-2.50$ $[-5.36, -0.42]$ & 26 / 0 / 44 & $-0.293$ & $0.0852$ & $+13.11$ $[+11.17, +15.69]$ & 70 / 0 / 0 & $+1.000$ & $7.47 \times 10^{-12}$ \\
+BAT & $-5.17$ $[-7.96, -3.51]$ & 20 / 0 / 50 & $-0.697$ & $5.54 \times 10^{-6}$ & $+13.70$ $[+11.88, +16.08]$ & 70 / 0 / 0 & $+1.000$ & $7.47 \times 10^{-12}$ \\
+ALPA & $-3.99$ $[-6.85, -2.14]$ & 22 / 0 / 48 & $-0.455$ & $0.0075$ & $+17.28$ $[+15.01, +20.10]$ & 70 / 0 / 0 & $+1.000$ & $7.47 \times 10^{-12}$ \\
+PRELIM-KDE & $-6.53$ $[-9.29, -5.02]$ & 6 / 0 / 64 & $-0.948$ & $1.11 \times 10^{-10}$ & $+11.43$ $[+9.62, +13.95]$ & 70 / 0 / 0 & $+1.000$ & $7.47 \times 10^{-12}$ \\
+\midrule
+DECODE & $+1.74$ $[+1.07, +2.55]$ & 56 / 2 / 12 & $+0.720$ & $3.76 \times 10^{-6}$ & $+1.60$ $[+1.31, +1.98]$ & 66 / 0 / 4 & $+0.972$ & $1.43 \times 10^{-11}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

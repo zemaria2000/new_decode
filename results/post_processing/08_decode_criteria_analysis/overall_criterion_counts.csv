@@ -1,0 +1,11 @@
+criterium,criterium_label,family,family_label,uses_soft_labels,count,pct,search_space_prior_pct,enrichment_vs_prior,median_fidelity,mean_alpha
+gini,Gini,hard,Hard-label,False,189,8.97,10.0,0.897,0.954,
+log_loss,Log-Loss,hard,Hard-label,False,258,12.25,10.0,1.225,0.9705,
+soft_gini,Soft Gini,soft,Soft-label,True,223,10.59,10.0,1.059,0.955,
+soft_log_loss,Soft Log-Loss,soft,Soft-label,True,222,10.54,10.0,1.054,0.965,
+mutual_info,Mutual Info,soft,Soft-label,True,86,4.08,10.0,0.408,0.954,
+js,JS Div.,soft,Soft-label,True,183,8.69,10.0,0.869,0.967,
+brier,Brier,soft,Soft-label,True,95,4.51,10.0,0.451,0.97,
+gini+js,Gini + JS,mixed,Mixed (Hard + Soft),True,169,8.02,10.0,0.802,0.963,0.4082
+gini+mutual_info,Gini + MI,mixed,Mixed (Hard + Soft),True,344,16.33,10.0,1.633,0.96,0.4631
+gini+brier,Gini + Brier,mixed,Mixed (Hard + Soft),True,337,16.0,10.0,1.6,0.967,0.4995

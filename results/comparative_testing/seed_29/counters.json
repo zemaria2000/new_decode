@@ -1,0 +1,487 @@
+{
+    "timeout": {
+        "logreg": {
+            "dt": 0,
+            "trepan": 0,
+            "prelim_kde": 0,
+            "prelim_unif": 0,
+            "prelim_smote": 0,
+            "prelim_gmm": 1,
+            "alpa": 0,
+            "bat": 0,
+            "decode": 0,
+            "decode_opt": 0,
+            "decode_unl": 1,
+            "decode_opt_pruned_3": 0,
+            "decode_opt_pruned_5": 0,
+            "decode_opt_pruned_7": 0
+        },
+        "gaussian": {
+            "dt": 0,
+            "trepan": 0,
+            "prelim_kde": 0,
+            "prelim_unif": 0,
+            "prelim_smote": 0,
+            "prelim_gmm": 1,
+            "alpa": 0,
+            "bat": 0,
+            "decode": 0,
+            "decode_opt": 0,
+            "decode_unl": 0,
+            "decode_opt_pruned_3": 0,
+            "decode_opt_pruned_5": 0,
+            "decode_opt_pruned_7": 0
+        },
+        "rf": {
+            "dt": 0,
+            "trepan": 0,
+            "prelim_kde": 0,
+            "prelim_unif": 0,
+            "prelim_smote": 0,
+            "prelim_gmm": 1,
+            "alpa": 0,
+            "bat": 0,
+            "decode": 0,
+            "decode_opt": 0,
+            "decode_unl": 1,
+            "decode_opt_pruned_3": 0,
+            "decode_opt_pruned_5": 0,
+            "decode_opt_pruned_7": 0
+        },
+        "svm": {
+            "dt": 0,
+            "trepan": 0,
+            "prelim_kde": 0,
+            "prelim_unif": 0,
+            "prelim_smote": 0,
+            "prelim_gmm": 1,
+            "alpa": 1,
+            "bat": 1,
+            "decode": 0,
+            "decode_opt": 0,
+            "decode_unl": 1,
+            "decode_opt_pruned_3": 0,
+            "decode_opt_pruned_5": 0,
+            "decode_opt_pruned_7": 0
+        },
+        "knn": {
+            "dt": 0,
+            "trepan": 0,
+            "prelim_kde": 0,
+            "prelim_unif": 0,
+            "prelim_smote": 0,
+            "prelim_gmm": 1,
+            "alpa": 0,
+            "bat": 0,
+            "decode": 0,
+            "decode_opt": 0,
+            "decode_unl": 4,
+            "decode_opt_pruned_3": 0,
+            "decode_opt_pruned_5": 0,
+            "decode_opt_pruned_7": 0
+        },
+        "mlp": {
+            "dt": 0,
+            "trepan": 0,
+            "prelim_kde": 0,
+            "prelim_unif": 0,
+            "prelim_smote": 0,
+            "prelim_gmm": 1,
+            "alpa": 0,
+            "bat": 0,
+            "decode": 0,
+            "decode_opt": 0,
+            "decode_unl": 1,
+            "decode_opt_pruned_3": 0,
+            "decode_opt_pruned_5": 0,
+            "decode_opt_pruned_7": 0
+        }
+    },
+    "error": {
+        "logreg": {
+            "dt": 0,
+            "trepan": 0,
+            "prelim_kde": 0,
+            "prelim_unif": 0,
+            "prelim_smote": 0,
+            "prelim_gmm": 0,
+            "alpa": 2,
+            "bat": 0,
+            "decode": 0,
+            "decode_opt": 0,
+            "decode_unl": 0,
+            "decode_opt_pruned_3": 0,
+            "decode_opt_pruned_5": 0,
+            "decode_opt_pruned_7": 0
+        },
+        "gaussian": {
+            "dt": 0,
+            "trepan": 0,
+            "prelim_kde": 0,
+            "prelim_unif": 0,
+            "prelim_smote": 0,
+            "prelim_gmm": 0,
+            "alpa": 5,
+            "bat": 0,
+            "decode": 0,
+            "decode_opt": 0,
+            "decode_unl": 1,
+            "decode_opt_pruned_3": 0,
+            "decode_opt_pruned_5": 0,
+            "decode_opt_pruned_7": 0
+        },
+        "rf": {
+            "dt": 0,
+            "trepan": 0,
+            "prelim_kde": 0,
+            "prelim_unif": 0,
+            "prelim_smote": 0,
+            "prelim_gmm": 0,
+            "alpa": 1,
+            "bat": 0,
+            "decode": 0,
+            "decode_opt": 0,
+            "decode_unl": 0,
+            "decode_opt_pruned_3": 0,
+            "decode_opt_pruned_5": 0,
+            "decode_opt_pruned_7": 0
+        },
+        "svm": {
+            "dt": 0,
+            "trepan": 0,
+            "prelim_kde": 0,
+            "prelim_unif": 0,
+            "prelim_smote": 0,
+            "prelim_gmm": 0,
+            "alpa": 22,
+            "bat": 0,
+            "decode": 0,
+            "decode_opt": 2,
+            "decode_unl": 0,
+            "decode_opt_pruned_3": 2,
+            "decode_opt_pruned_5": 2,
+            "decode_opt_pruned_7": 2
+        },
+        "knn": {
+            "dt": 0,
+            "trepan": 0,
+            "prelim_kde": 0,
+            "prelim_unif": 0,
+            "prelim_smote": 0,
+            "prelim_gmm": 0,
+            "alpa": 2,
+            "bat": 0,
+            "decode": 0,
+            "decode_opt": 0,
+            "decode_unl": 0,
+            "decode_opt_pruned_3": 0,
+            "decode_opt_pruned_5": 0,
+            "decode_opt_pruned_7": 0
+        },
+        "mlp": {
+            "dt": 0,
+            "trepan": 0,
+            "prelim_kde": 0,
+            "prelim_unif": 0,
+            "prelim_smote": 0,
+            "prelim_gmm": 0,
+            "alpa": 2,
+            "bat": 0,
+            "decode": 0,
+            "decode_opt": 1,
+            "decode_unl": 0,
+            "decode_opt_pruned_3": 1,
+            "decode_opt_pruned_5": 1,
+            "decode_opt_pruned_7": 1
+        }
+    },
+    "details": {
+        "timeout": {
+            "logreg": {
+                "dt": [],
+                "trepan": [],
+                "prelim_kde": [],
+                "prelim_unif": [],
+                "prelim_smote": [],
+                "prelim_gmm": [
+                    "sleep"
+                ],
+                "alpa": [],
+                "bat": [],
+                "decode": [],
+                "decode_opt": [],
+                "decode_unl": [
+                    "Hill_Valley_with_noise"
+                ],
+                "decode_opt_pruned_3": [],
+                "decode_opt_pruned_5": [],
+                "decode_opt_pruned_7": []
+            },
+            "gaussian": {
+                "dt": [],
+                "trepan": [],
+                "prelim_kde": [],
+                "prelim_unif": [],
+                "prelim_smote": [],
+                "prelim_gmm": [
+                    "sleep"
+                ],
+                "alpa": [],
+                "bat": [],
+                "decode": [],
+                "decode_opt": [],
+                "decode_unl": [],
+                "decode_opt_pruned_3": [],
+                "decode_opt_pruned_5": [],
+                "decode_opt_pruned_7": []
+            },
+            "rf": {
+                "dt": [],
+                "trepan": [],
+                "prelim_kde": [],
+                "prelim_unif": [],
+                "prelim_smote": [],
+                "prelim_gmm": [
+                    "sleep"
+                ],
+                "alpa": [],
+                "bat": [],
+                "decode": [],
+                "decode_opt": [],
+                "decode_unl": [
+                    "Hill_Valley_without_noise"
+                ],
+                "decode_opt_pruned_3": [],
+                "decode_opt_pruned_5": [],
+                "decode_opt_pruned_7": []
+            },
+            "svm": {
+                "dt": [],
+                "trepan": [],
+                "prelim_kde": [],
+                "prelim_unif": [],
+                "prelim_smote": [],
+                "prelim_gmm": [
+                    "sleep"
+                ],
+                "alpa": [
+                    "sleep"
+                ],
+                "bat": [
+                    "sleep"
+                ],
+                "decode": [],
+                "decode_opt": [],
+                "decode_unl": [
+                    "clean1"
+                ],
+                "decode_opt_pruned_3": [],
+                "decode_opt_pruned_5": [],
+                "decode_opt_pruned_7": []
+            },
+            "knn": {
+                "dt": [],
+                "trepan": [],
+                "prelim_kde": [],
+                "prelim_unif": [],
+                "prelim_smote": [],
+                "prelim_gmm": [
+                    "sleep"
+                ],
+                "alpa": [],
+                "bat": [],
+                "decode": [],
+                "decode_opt": [],
+                "decode_unl": [
+                    "Hill_Valley_with_noise",
+                    "Hill_Valley_without_noise",
+                    "clean1",
+                    "clean2"
+                ],
+                "decode_opt_pruned_3": [],
+                "decode_opt_pruned_5": [],
+                "decode_opt_pruned_7": []
+            },
+            "mlp": {
+                "dt": [],
+                "trepan": [],
+                "prelim_kde": [],
+                "prelim_unif": [],
+                "prelim_smote": [],
+                "prelim_gmm": [
+                    "sleep"
+                ],
+                "alpa": [],
+                "bat": [],
+                "decode": [],
+                "decode_opt": [],
+                "decode_unl": [
+                    "clean1"
+                ],
+                "decode_opt_pruned_3": [],
+                "decode_opt_pruned_5": [],
+                "decode_opt_pruned_7": []
+            }
+        },
+        "error": {
+            "logreg": {
+                "dt": [],
+                "trepan": [],
+                "prelim_kde": [],
+                "prelim_unif": [],
+                "prelim_smote": [],
+                "prelim_gmm": [],
+                "alpa": [
+                    "analcatdata_aids",
+                    "hypothyroid"
+                ],
+                "bat": [],
+                "decode": [],
+                "decode_opt": [],
+                "decode_unl": [],
+                "decode_opt_pruned_3": [],
+                "decode_opt_pruned_5": [],
+                "decode_opt_pruned_7": []
+            },
+            "gaussian": {
+                "dt": [],
+                "trepan": [],
+                "prelim_kde": [],
+                "prelim_unif": [],
+                "prelim_smote": [],
+                "prelim_gmm": [],
+                "alpa": [
+                    "analcatdata_boxing1",
+                    "analcatdata_creditscore",
+                    "analcatdata_cyyoung9302",
+                    "dis",
+                    "glass2"
+                ],
+                "bat": [],
+                "decode": [],
+                "decode_opt": [],
+                "decode_unl": [
+                    "irish"
+                ],
+                "decode_opt_pruned_3": [],
+                "decode_opt_pruned_5": [],
+                "decode_opt_pruned_7": []
+            },
+            "rf": {
+                "dt": [],
+                "trepan": [],
+                "prelim_kde": [],
+                "prelim_unif": [],
+                "prelim_smote": [],
+                "prelim_gmm": [],
+                "alpa": [
+                    "analcatdata_boxing2"
+                ],
+                "bat": [],
+                "decode": [],
+                "decode_opt": [],
+                "decode_unl": [],
+                "decode_opt_pruned_3": [],
+                "decode_opt_pruned_5": [],
+                "decode_opt_pruned_7": []
+            },
+            "svm": {
+                "dt": [],
+                "trepan": [],
+                "prelim_kde": [],
+                "prelim_unif": [],
+                "prelim_smote": [],
+                "prelim_gmm": [],
+                "alpa": [
+                    "Hill_Valley_with_noise",
+                    "adult",
+                    "analcatdata_aids",
+                    "analcatdata_asbestos",
+                    "analcatdata_boxing1",
+                    "analcatdata_cyyoung8092",
+                    "analcatdata_cyyoung9302",
+                    "appendicitis",
+                    "backache",
+                    "breast_cancer",
+                    "bupa",
+                    "coil2000",
+                    "dis",
+                    "hepatitis",
+                    "hypothyroid",
+                    "labor",
+                    "lupus",
+                    "phoneme",
+                    "profb",
+                    "saheart",
+                    "schizo",
+                    "spectf"
+                ],
+                "bat": [],
+                "decode": [],
+                "decode_opt": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "decode_unl": [],
+                "decode_opt_pruned_3": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "decode_opt_pruned_5": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "decode_opt_pruned_7": [
+                    "breast_cancer",
+                    "lupus"
+                ]
+            },
+            "knn": {
+                "dt": [],
+                "trepan": [],
+                "prelim_kde": [],
+                "prelim_unif": [],
+                "prelim_smote": [],
+                "prelim_gmm": [],
+                "alpa": [
+                    "analcatdata_cyyoung8092",
+                    "backache"
+                ],
+                "bat": [],
+                "decode": [],
+                "decode_opt": [],
+                "decode_unl": [],
+                "decode_opt_pruned_3": [],
+                "decode_opt_pruned_5": [],
+                "decode_opt_pruned_7": []
+            },
+            "mlp": {
+                "dt": [],
+                "trepan": [],
+                "prelim_kde": [],
+                "prelim_unif": [],
+                "prelim_smote": [],
+                "prelim_gmm": [],
+                "alpa": [
+                    "appendicitis",
+                    "dis"
+                ],
+                "bat": [],
+                "decode": [],
+                "decode_opt": [
+                    "dis"
+                ],
+                "decode_unl": [],
+                "decode_opt_pruned_3": [
+                    "dis"
+                ],
+                "decode_opt_pruned_5": [
+                    "dis"
+                ],
+                "decode_opt_pruned_7": [
+                    "dis"
+                ]
+            }
+        }
+    }
+}

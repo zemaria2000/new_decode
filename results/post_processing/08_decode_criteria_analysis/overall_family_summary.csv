@@ -1,0 +1,5 @@
+group,group_label,n_criteria_in_space,count,pct,search_space_prior_pct,per_criterion_avg_count,per_criterion_avg_pct,enrichment_vs_prior
+hard,Hard-label,2,447,21.23,20.0,223.5,10.61,1.061
+soft,Soft-label,5,809,38.41,50.0,161.8,7.68,0.768
+mixed,Mixed (Hard + Soft),3,850,40.36,30.0,283.33,13.45,1.345
+soft_or_mixed,Any Soft (Soft + Mixed),8,1659,78.77,80.0,207.38,9.85,0.985

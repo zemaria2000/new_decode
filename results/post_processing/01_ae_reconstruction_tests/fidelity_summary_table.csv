@@ -1,0 +1,7 @@
+Model,Mean fidelity,Median fidelity,Std fidelity,perc_over_0.8
+gaussian,0.864,0.865,0.009,0.796
+knn,0.891,0.89,0.008,0.815
+logreg,0.857,0.863,0.011,0.759
+mlp,0.853,0.85,0.009,0.741
+rf,0.86,0.856,0.006,0.759
+svm,0.89,0.889,0.006,0.87

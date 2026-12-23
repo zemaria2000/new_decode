@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Global paired comparison of real-test MCC between each surrogate and its teacher baseline across $N=70$ datasets (per-dataset mean across retained baselines; $\Delta\mathrm{MCC} = \mathrm{MCC}_{\text{surrogate}} - \mathrm{MCC}_{\text{teacher}}$). Confidence intervals are 95\% dataset-level BCa bootstrap intervals ($B=10{,}000$). Two-sided Wilcoxon signed-rank $p$-values are Holm--Bonferroni adjusted across the eight comparisons; $r_{\mathrm{rb}}$ is the matched-pairs rank-biserial correlation.}
+\label{tab:global_baseline_vs_surrogates_mcc}
+\begin{tabular}{lccccc}
+\toprule
+Surrogate & Mean $\Delta\mathrm{MCC}$ [95\% BCa CI] & Median $\Delta\mathrm{MCC}$ [IQR] & W / T / L & $r_{\mathrm{rb}}$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+DT & $-0.035$ $[-0.058, -0.018]$ & $-0.006$ $[-0.059, +0.010]$ & 30 / 1 / 39 & $-0.401$ & $0.0038$ \\
+TREPAN & $-0.073$ $[-0.101, -0.052]$ & $-0.032$ $[-0.116, -0.002]$ & 15 / 1 / 54 & $-0.763$ & $1.80 \times 10^{-7}$ \\
+BAT & $-0.040$ $[-0.064, -0.024]$ & $-0.015$ $[-0.060, +0.007]$ & 21 / 0 / 49 & $-0.542$ & $2.43 \times 10^{-4}$ \\
+ALPA & $-0.048$ $[-0.071, -0.031]$ & $-0.023$ $[-0.082, +0.003]$ & 21 / 0 / 49 & $-0.609$ & $3.82 \times 10^{-5}$ \\
+PRELIM-KDE & $-0.030$ $[-0.053, -0.016]$ & $-0.011$ $[-0.039, +0.008]$ & 23 / 2 / 45 & $-0.482$ & $0.0011$ \\
+\midrule
+DECODE & $-0.118$ $[-0.160, -0.089]$ & $-0.067$ $[-0.187, -0.014]$ & 8 / 0 / 62 & $-0.887$ & $9.18 \times 10^{-10}$ \\
+DECODE-OPT & $-0.107$ $[-0.142, -0.079]$ & $-0.066$ $[-0.163, -0.010]$ & 12 / 0 / 58 & $-0.857$ & $2.80 \times 10^{-9}$ \\
+DECODE-UNL & $-0.086$ $[-0.116, -0.063]$ & $-0.057$ $[-0.117, -0.011]$ & 11 / 0 / 59 & $-0.860$ & $2.76 \times 10^{-9}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,7 @@
+,dt,trepan,bat,alpa,prelim_kde,decode,decode_opt
+logreg,17,7,10,15,30,6,11
+gaussian,13,15,10,9,35,7,5
+rf,10,10,15,14,42,7,15
+svm,8,12,12,13,36,1,3
+knn,10,8,16,5,29,7,15
+mlp,11,14,12,9,33,1,15

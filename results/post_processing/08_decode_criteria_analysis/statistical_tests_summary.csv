@@ -1,0 +1,10 @@
+test,observed_k,n,observed_rate,null_rate,statistic,p_value
+Binomial: Any Soft (Soft + Mixed) > 50% parity,1659,2106,0.7877,0.5,,1.9279229166161782e-163
+Binomial: Any Soft (Soft + Mixed) > 80% search-space prior (8/10),1659,2106,0.7877,0.8,,0.9232433067757755
+Binomial: Pure Soft vs Hard > 50% parity (excl. Mixed),809,1256,0.6441,0.5,,5.457888035219209e-25
+Binomial: Pure Soft vs Hard > 71.4% search-space prior (5/7),809,1256,0.6441,0.7143,,0.9999999704552548
+Chi-square GOF: 3 families (Hard/Soft/Mixed) vs (20%/50%/30%) prior,2106,2106,,,133.4778,1.0367047284039199e-29
+Chi-square GOF: 10 individual criteria vs uniform (10% each),2106,2106,,0.1,323.6011,2.5475866278709213e-64
+Dataset-level sign test: datasets where Any Soft > Hard (excl. ties),72,72,1.0,0.5,,2.117582368135751e-22
+Wilcoxon signed-rank (opt_results.csv): Best Any Soft (Soft + Mixed) vs. Best Hard > 0,1485,1838,0.8079,0.5,1461821.5,2.9945263892601887e-162
+Wilcoxon signed-rank (opt_results.csv): Best Pure Soft vs. Best Hard > 0,1193,1862,0.6407,0.5,1146840.0,8.860647348819891e-34

@@ -1,0 +1,3 @@
+comparison,n_paired_studies,wins,ties,losses,win_pct,win_or_tie_pct,mean_delta_fidelity,median_delta_fidelity,wilcoxon_stat,wilcoxon_p_value
+Best Any Soft (Soft + Mixed) vs. Best Hard,2098,1485,260,353,70.78,83.17,0.00633,0.004,1461821.5,2.9945263892601887e-162
+Best Pure Soft vs. Best Hard,2098,1193,236,669,56.86,68.11,0.00236,0.002,1146840.0,8.860647348819891e-34

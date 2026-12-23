@@ -1,0 +1,10 @@
+depth_regime,metric,rep_hard,rep_soft,rep_hybrid
+full,sobol_fidelity,gini,soft_gini,gini+brier
+full,boundary_fidelity,gini,soft_gini,gini+brier
+full,real_fidelity,gini,brier,gini+brier
+pruned_5,sobol_fidelity,gini,brier,gini+brier
+pruned_5,boundary_fidelity,gini,soft_gini,gini+brier
+pruned_5,real_fidelity,gini,js,gini+brier
+pruned_3,sobol_fidelity,gini,brier,gini+brier
+pruned_3,boundary_fidelity,gini,soft_gini,gini+brier
+pruned_3,real_fidelity,gini,brier,gini+brier

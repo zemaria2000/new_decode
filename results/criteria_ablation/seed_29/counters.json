@@ -1,0 +1,987 @@
+{
+    "timeout": {
+        "logreg": {
+            "gini": 0,
+            "gini__pruned_3": 0,
+            "gini__pruned_5": 0,
+            "log_loss": 0,
+            "log_loss__pruned_3": 0,
+            "log_loss__pruned_5": 0,
+            "soft_gini": 0,
+            "soft_gini__pruned_3": 0,
+            "soft_gini__pruned_5": 0,
+            "soft_log_loss": 0,
+            "soft_log_loss__pruned_3": 0,
+            "soft_log_loss__pruned_5": 0,
+            "mutual_info": 0,
+            "mutual_info__pruned_3": 0,
+            "mutual_info__pruned_5": 0,
+            "js": 0,
+            "js__pruned_3": 0,
+            "js__pruned_5": 0,
+            "brier": 0,
+            "brier__pruned_3": 0,
+            "brier__pruned_5": 0,
+            "gini+js": 0,
+            "gini+js__pruned_3": 0,
+            "gini+js__pruned_5": 0,
+            "gini+mutual_info": 0,
+            "gini+mutual_info__pruned_3": 0,
+            "gini+mutual_info__pruned_5": 0,
+            "gini+brier": 0,
+            "gini+brier__pruned_3": 0,
+            "gini+brier__pruned_5": 0
+        },
+        "gaussian": {
+            "gini": 0,
+            "gini__pruned_3": 0,
+            "gini__pruned_5": 0,
+            "log_loss": 0,
+            "log_loss__pruned_3": 0,
+            "log_loss__pruned_5": 0,
+            "soft_gini": 0,
+            "soft_gini__pruned_3": 0,
+            "soft_gini__pruned_5": 0,
+            "soft_log_loss": 0,
+            "soft_log_loss__pruned_3": 0,
+            "soft_log_loss__pruned_5": 0,
+            "mutual_info": 0,
+            "mutual_info__pruned_3": 0,
+            "mutual_info__pruned_5": 0,
+            "js": 0,
+            "js__pruned_3": 0,
+            "js__pruned_5": 0,
+            "brier": 0,
+            "brier__pruned_3": 0,
+            "brier__pruned_5": 0,
+            "gini+js": 0,
+            "gini+js__pruned_3": 0,
+            "gini+js__pruned_5": 0,
+            "gini+mutual_info": 0,
+            "gini+mutual_info__pruned_3": 0,
+            "gini+mutual_info__pruned_5": 0,
+            "gini+brier": 0,
+            "gini+brier__pruned_3": 0,
+            "gini+brier__pruned_5": 0
+        },
+        "rf": {
+            "gini": 0,
+            "gini__pruned_3": 0,
+            "gini__pruned_5": 0,
+            "log_loss": 0,
+            "log_loss__pruned_3": 0,
+            "log_loss__pruned_5": 0,
+            "soft_gini": 0,
+            "soft_gini__pruned_3": 0,
+            "soft_gini__pruned_5": 0,
+            "soft_log_loss": 0,
+            "soft_log_loss__pruned_3": 0,
+            "soft_log_loss__pruned_5": 0,
+            "mutual_info": 0,
+            "mutual_info__pruned_3": 0,
+            "mutual_info__pruned_5": 0,
+            "js": 0,
+            "js__pruned_3": 0,
+            "js__pruned_5": 0,
+            "brier": 0,
+            "brier__pruned_3": 0,
+            "brier__pruned_5": 0,
+            "gini+js": 0,
+            "gini+js__pruned_3": 0,
+            "gini+js__pruned_5": 0,
+            "gini+mutual_info": 0,
+            "gini+mutual_info__pruned_3": 0,
+            "gini+mutual_info__pruned_5": 0,
+            "gini+brier": 0,
+            "gini+brier__pruned_3": 0,
+            "gini+brier__pruned_5": 0
+        },
+        "svm": {
+            "gini": 0,
+            "gini__pruned_3": 0,
+            "gini__pruned_5": 0,
+            "log_loss": 0,
+            "log_loss__pruned_3": 0,
+            "log_loss__pruned_5": 0,
+            "soft_gini": 0,
+            "soft_gini__pruned_3": 0,
+            "soft_gini__pruned_5": 0,
+            "soft_log_loss": 0,
+            "soft_log_loss__pruned_3": 0,
+            "soft_log_loss__pruned_5": 0,
+            "mutual_info": 0,
+            "mutual_info__pruned_3": 0,
+            "mutual_info__pruned_5": 0,
+            "js": 0,
+            "js__pruned_3": 0,
+            "js__pruned_5": 0,
+            "brier": 0,
+            "brier__pruned_3": 0,
+            "brier__pruned_5": 0,
+            "gini+js": 0,
+            "gini+js__pruned_3": 0,
+            "gini+js__pruned_5": 0,
+            "gini+mutual_info": 0,
+            "gini+mutual_info__pruned_3": 0,
+            "gini+mutual_info__pruned_5": 0,
+            "gini+brier": 0,
+            "gini+brier__pruned_3": 0,
+            "gini+brier__pruned_5": 0
+        },
+        "knn": {
+            "gini": 0,
+            "gini__pruned_3": 0,
+            "gini__pruned_5": 0,
+            "log_loss": 0,
+            "log_loss__pruned_3": 0,
+            "log_loss__pruned_5": 0,
+            "soft_gini": 0,
+            "soft_gini__pruned_3": 0,
+            "soft_gini__pruned_5": 0,
+            "soft_log_loss": 0,
+            "soft_log_loss__pruned_3": 0,
+            "soft_log_loss__pruned_5": 0,
+            "mutual_info": 0,
+            "mutual_info__pruned_3": 0,
+            "mutual_info__pruned_5": 0,
+            "js": 0,
+            "js__pruned_3": 0,
+            "js__pruned_5": 0,
+            "brier": 0,
+            "brier__pruned_3": 0,
+            "brier__pruned_5": 0,
+            "gini+js": 0,
+            "gini+js__pruned_3": 0,
+            "gini+js__pruned_5": 0,
+            "gini+mutual_info": 0,
+            "gini+mutual_info__pruned_3": 0,
+            "gini+mutual_info__pruned_5": 0,
+            "gini+brier": 0,
+            "gini+brier__pruned_3": 0,
+            "gini+brier__pruned_5": 0
+        },
+        "mlp": {
+            "gini": 0,
+            "gini__pruned_3": 0,
+            "gini__pruned_5": 0,
+            "log_loss": 0,
+            "log_loss__pruned_3": 0,
+            "log_loss__pruned_5": 0,
+            "soft_gini": 0,
+            "soft_gini__pruned_3": 0,
+            "soft_gini__pruned_5": 0,
+            "soft_log_loss": 0,
+            "soft_log_loss__pruned_3": 0,
+            "soft_log_loss__pruned_5": 0,
+            "mutual_info": 0,
+            "mutual_info__pruned_3": 0,
+            "mutual_info__pruned_5": 0,
+            "js": 0,
+            "js__pruned_3": 0,
+            "js__pruned_5": 0,
+            "brier": 0,
+            "brier__pruned_3": 0,
+            "brier__pruned_5": 0,
+            "gini+js": 0,
+            "gini+js__pruned_3": 0,
+            "gini+js__pruned_5": 0,
+            "gini+mutual_info": 0,
+            "gini+mutual_info__pruned_3": 0,
+            "gini+mutual_info__pruned_5": 0,
+            "gini+brier": 0,
+            "gini+brier__pruned_3": 0,
+            "gini+brier__pruned_5": 0
+        }
+    },
+    "error": {
+        "logreg": {
+            "gini": 0,
+            "gini__pruned_3": 0,
+            "gini__pruned_5": 0,
+            "log_loss": 0,
+            "log_loss__pruned_3": 0,
+            "log_loss__pruned_5": 0,
+            "soft_gini": 0,
+            "soft_gini__pruned_3": 0,
+            "soft_gini__pruned_5": 0,
+            "soft_log_loss": 0,
+            "soft_log_loss__pruned_3": 0,
+            "soft_log_loss__pruned_5": 0,
+            "mutual_info": 0,
+            "mutual_info__pruned_3": 0,
+            "mutual_info__pruned_5": 0,
+            "js": 1,
+            "js__pruned_3": 1,
+            "js__pruned_5": 1,
+            "brier": 0,
+            "brier__pruned_3": 0,
+            "brier__pruned_5": 0,
+            "gini+js": 0,
+            "gini+js__pruned_3": 0,
+            "gini+js__pruned_5": 0,
+            "gini+mutual_info": 0,
+            "gini+mutual_info__pruned_3": 0,
+            "gini+mutual_info__pruned_5": 0,
+            "gini+brier": 0,
+            "gini+brier__pruned_3": 0,
+            "gini+brier__pruned_5": 0
+        },
+        "gaussian": {
+            "gini": 1,
+            "gini__pruned_3": 1,
+            "gini__pruned_5": 1,
+            "log_loss": 0,
+            "log_loss__pruned_3": 0,
+            "log_loss__pruned_5": 0,
+            "soft_gini": 1,
+            "soft_gini__pruned_3": 1,
+            "soft_gini__pruned_5": 1,
+            "soft_log_loss": 0,
+            "soft_log_loss__pruned_3": 0,
+            "soft_log_loss__pruned_5": 0,
+            "mutual_info": 0,
+            "mutual_info__pruned_3": 0,
+            "mutual_info__pruned_5": 0,
+            "js": 1,
+            "js__pruned_3": 1,
+            "js__pruned_5": 1,
+            "brier": 1,
+            "brier__pruned_3": 1,
+            "brier__pruned_5": 1,
+            "gini+js": 1,
+            "gini+js__pruned_3": 1,
+            "gini+js__pruned_5": 1,
+            "gini+mutual_info": 0,
+            "gini+mutual_info__pruned_3": 0,
+            "gini+mutual_info__pruned_5": 0,
+            "gini+brier": 1,
+            "gini+brier__pruned_3": 1,
+            "gini+brier__pruned_5": 1
+        },
+        "rf": {
+            "gini": 0,
+            "gini__pruned_3": 0,
+            "gini__pruned_5": 0,
+            "log_loss": 0,
+            "log_loss__pruned_3": 0,
+            "log_loss__pruned_5": 0,
+            "soft_gini": 0,
+            "soft_gini__pruned_3": 0,
+            "soft_gini__pruned_5": 0,
+            "soft_log_loss": 0,
+            "soft_log_loss__pruned_3": 0,
+            "soft_log_loss__pruned_5": 0,
+            "mutual_info": 0,
+            "mutual_info__pruned_3": 0,
+            "mutual_info__pruned_5": 0,
+            "js": 0,
+            "js__pruned_3": 0,
+            "js__pruned_5": 0,
+            "brier": 0,
+            "brier__pruned_3": 0,
+            "brier__pruned_5": 0,
+            "gini+js": 0,
+            "gini+js__pruned_3": 0,
+            "gini+js__pruned_5": 0,
+            "gini+mutual_info": 0,
+            "gini+mutual_info__pruned_3": 0,
+            "gini+mutual_info__pruned_5": 0,
+            "gini+brier": 0,
+            "gini+brier__pruned_3": 0,
+            "gini+brier__pruned_5": 0
+        },
+        "svm": {
+            "gini": 5,
+            "gini__pruned_3": 5,
+            "gini__pruned_5": 5,
+            "log_loss": 4,
+            "log_loss__pruned_3": 4,
+            "log_loss__pruned_5": 4,
+            "soft_gini": 2,
+            "soft_gini__pruned_3": 2,
+            "soft_gini__pruned_5": 2,
+            "soft_log_loss": 2,
+            "soft_log_loss__pruned_3": 2,
+            "soft_log_loss__pruned_5": 2,
+            "mutual_info": 2,
+            "mutual_info__pruned_3": 2,
+            "mutual_info__pruned_5": 2,
+            "js": 2,
+            "js__pruned_3": 2,
+            "js__pruned_5": 2,
+            "brier": 2,
+            "brier__pruned_3": 2,
+            "brier__pruned_5": 2,
+            "gini+js": 2,
+            "gini+js__pruned_3": 2,
+            "gini+js__pruned_5": 2,
+            "gini+mutual_info": 2,
+            "gini+mutual_info__pruned_3": 2,
+            "gini+mutual_info__pruned_5": 2,
+            "gini+brier": 2,
+            "gini+brier__pruned_3": 2,
+            "gini+brier__pruned_5": 2
+        },
+        "knn": {
+            "gini": 0,
+            "gini__pruned_3": 0,
+            "gini__pruned_5": 0,
+            "log_loss": 0,
+            "log_loss__pruned_3": 0,
+            "log_loss__pruned_5": 0,
+            "soft_gini": 0,
+            "soft_gini__pruned_3": 0,
+            "soft_gini__pruned_5": 0,
+            "soft_log_loss": 0,
+            "soft_log_loss__pruned_3": 0,
+            "soft_log_loss__pruned_5": 0,
+            "mutual_info": 0,
+            "mutual_info__pruned_3": 0,
+            "mutual_info__pruned_5": 0,
+            "js": 0,
+            "js__pruned_3": 0,
+            "js__pruned_5": 0,
+            "brier": 0,
+            "brier__pruned_3": 0,
+            "brier__pruned_5": 0,
+            "gini+js": 0,
+            "gini+js__pruned_3": 0,
+            "gini+js__pruned_5": 0,
+            "gini+mutual_info": 0,
+            "gini+mutual_info__pruned_3": 0,
+            "gini+mutual_info__pruned_5": 0,
+            "gini+brier": 0,
+            "gini+brier__pruned_3": 0,
+            "gini+brier__pruned_5": 0
+        },
+        "mlp": {
+            "gini": 1,
+            "gini__pruned_3": 1,
+            "gini__pruned_5": 1,
+            "log_loss": 1,
+            "log_loss__pruned_3": 1,
+            "log_loss__pruned_5": 1,
+            "soft_gini": 1,
+            "soft_gini__pruned_3": 1,
+            "soft_gini__pruned_5": 1,
+            "soft_log_loss": 1,
+            "soft_log_loss__pruned_3": 1,
+            "soft_log_loss__pruned_5": 1,
+            "mutual_info": 1,
+            "mutual_info__pruned_3": 1,
+            "mutual_info__pruned_5": 1,
+            "js": 1,
+            "js__pruned_3": 1,
+            "js__pruned_5": 1,
+            "brier": 1,
+            "brier__pruned_3": 1,
+            "brier__pruned_5": 1,
+            "gini+js": 1,
+            "gini+js__pruned_3": 1,
+            "gini+js__pruned_5": 1,
+            "gini+mutual_info": 1,
+            "gini+mutual_info__pruned_3": 1,
+            "gini+mutual_info__pruned_5": 1,
+            "gini+brier": 1,
+            "gini+brier__pruned_3": 1,
+            "gini+brier__pruned_5": 1
+        }
+    },
+    "details": {
+        "timeout": {
+            "logreg": {
+                "gini": [],
+                "gini__pruned_3": [],
+                "gini__pruned_5": [],
+                "log_loss": [],
+                "log_loss__pruned_3": [],
+                "log_loss__pruned_5": [],
+                "soft_gini": [],
+                "soft_gini__pruned_3": [],
+                "soft_gini__pruned_5": [],
+                "soft_log_loss": [],
+                "soft_log_loss__pruned_3": [],
+                "soft_log_loss__pruned_5": [],
+                "mutual_info": [],
+                "mutual_info__pruned_3": [],
+                "mutual_info__pruned_5": [],
+                "js": [],
+                "js__pruned_3": [],
+                "js__pruned_5": [],
+                "brier": [],
+                "brier__pruned_3": [],
+                "brier__pruned_5": [],
+                "gini+js": [],
+                "gini+js__pruned_3": [],
+                "gini+js__pruned_5": [],
+                "gini+mutual_info": [],
+                "gini+mutual_info__pruned_3": [],
+                "gini+mutual_info__pruned_5": [],
+                "gini+brier": [],
+                "gini+brier__pruned_3": [],
+                "gini+brier__pruned_5": []
+            },
+            "gaussian": {
+                "gini": [],
+                "gini__pruned_3": [],
+                "gini__pruned_5": [],
+                "log_loss": [],
+                "log_loss__pruned_3": [],
+                "log_loss__pruned_5": [],
+                "soft_gini": [],
+                "soft_gini__pruned_3": [],
+                "soft_gini__pruned_5": [],
+                "soft_log_loss": [],
+                "soft_log_loss__pruned_3": [],
+                "soft_log_loss__pruned_5": [],
+                "mutual_info": [],
+                "mutual_info__pruned_3": [],
+                "mutual_info__pruned_5": [],
+                "js": [],
+                "js__pruned_3": [],
+                "js__pruned_5": [],
+                "brier": [],
+                "brier__pruned_3": [],
+                "brier__pruned_5": [],
+                "gini+js": [],
+                "gini+js__pruned_3": [],
+                "gini+js__pruned_5": [],
+                "gini+mutual_info": [],
+                "gini+mutual_info__pruned_3": [],
+                "gini+mutual_info__pruned_5": [],
+                "gini+brier": [],
+                "gini+brier__pruned_3": [],
+                "gini+brier__pruned_5": []
+            },
+            "rf": {
+                "gini": [],
+                "gini__pruned_3": [],
+                "gini__pruned_5": [],
+                "log_loss": [],
+                "log_loss__pruned_3": [],
+                "log_loss__pruned_5": [],
+                "soft_gini": [],
+                "soft_gini__pruned_3": [],
+                "soft_gini__pruned_5": [],
+                "soft_log_loss": [],
+                "soft_log_loss__pruned_3": [],
+                "soft_log_loss__pruned_5": [],
+                "mutual_info": [],
+                "mutual_info__pruned_3": [],
+                "mutual_info__pruned_5": [],
+                "js": [],
+                "js__pruned_3": [],
+                "js__pruned_5": [],
+                "brier": [],
+                "brier__pruned_3": [],
+                "brier__pruned_5": [],
+                "gini+js": [],
+                "gini+js__pruned_3": [],
+                "gini+js__pruned_5": [],
+                "gini+mutual_info": [],
+                "gini+mutual_info__pruned_3": [],
+                "gini+mutual_info__pruned_5": [],
+                "gini+brier": [],
+                "gini+brier__pruned_3": [],
+                "gini+brier__pruned_5": []
+            },
+            "svm": {
+                "gini": [],
+                "gini__pruned_3": [],
+                "gini__pruned_5": [],
+                "log_loss": [],
+                "log_loss__pruned_3": [],
+                "log_loss__pruned_5": [],
+                "soft_gini": [],
+                "soft_gini__pruned_3": [],
+                "soft_gini__pruned_5": [],
+                "soft_log_loss": [],
+                "soft_log_loss__pruned_3": [],
+                "soft_log_loss__pruned_5": [],
+                "mutual_info": [],
+                "mutual_info__pruned_3": [],
+                "mutual_info__pruned_5": [],
+                "js": [],
+                "js__pruned_3": [],
+                "js__pruned_5": [],
+                "brier": [],
+                "brier__pruned_3": [],
+                "brier__pruned_5": [],
+                "gini+js": [],
+                "gini+js__pruned_3": [],
+                "gini+js__pruned_5": [],
+                "gini+mutual_info": [],
+                "gini+mutual_info__pruned_3": [],
+                "gini+mutual_info__pruned_5": [],
+                "gini+brier": [],
+                "gini+brier__pruned_3": [],
+                "gini+brier__pruned_5": []
+            },
+            "knn": {
+                "gini": [],
+                "gini__pruned_3": [],
+                "gini__pruned_5": [],
+                "log_loss": [],
+                "log_loss__pruned_3": [],
+                "log_loss__pruned_5": [],
+                "soft_gini": [],
+                "soft_gini__pruned_3": [],
+                "soft_gini__pruned_5": [],
+                "soft_log_loss": [],
+                "soft_log_loss__pruned_3": [],
+                "soft_log_loss__pruned_5": [],
+                "mutual_info": [],
+                "mutual_info__pruned_3": [],
+                "mutual_info__pruned_5": [],
+                "js": [],
+                "js__pruned_3": [],
+                "js__pruned_5": [],
+                "brier": [],
+                "brier__pruned_3": [],
+                "brier__pruned_5": [],
+                "gini+js": [],
+                "gini+js__pruned_3": [],
+                "gini+js__pruned_5": [],
+                "gini+mutual_info": [],
+                "gini+mutual_info__pruned_3": [],
+                "gini+mutual_info__pruned_5": [],
+                "gini+brier": [],
+                "gini+brier__pruned_3": [],
+                "gini+brier__pruned_5": []
+            },
+            "mlp": {
+                "gini": [],
+                "gini__pruned_3": [],
+                "gini__pruned_5": [],
+                "log_loss": [],
+                "log_loss__pruned_3": [],
+                "log_loss__pruned_5": [],
+                "soft_gini": [],
+                "soft_gini__pruned_3": [],
+                "soft_gini__pruned_5": [],
+                "soft_log_loss": [],
+                "soft_log_loss__pruned_3": [],
+                "soft_log_loss__pruned_5": [],
+                "mutual_info": [],
+                "mutual_info__pruned_3": [],
+                "mutual_info__pruned_5": [],
+                "js": [],
+                "js__pruned_3": [],
+                "js__pruned_5": [],
+                "brier": [],
+                "brier__pruned_3": [],
+                "brier__pruned_5": [],
+                "gini+js": [],
+                "gini+js__pruned_3": [],
+                "gini+js__pruned_5": [],
+                "gini+mutual_info": [],
+                "gini+mutual_info__pruned_3": [],
+                "gini+mutual_info__pruned_5": [],
+                "gini+brier": [],
+                "gini+brier__pruned_3": [],
+                "gini+brier__pruned_5": []
+            }
+        },
+        "error": {
+            "logreg": {
+                "gini": [],
+                "gini__pruned_3": [],
+                "gini__pruned_5": [],
+                "log_loss": [],
+                "log_loss__pruned_3": [],
+                "log_loss__pruned_5": [],
+                "soft_gini": [],
+                "soft_gini__pruned_3": [],
+                "soft_gini__pruned_5": [],
+                "soft_log_loss": [],
+                "soft_log_loss__pruned_3": [],
+                "soft_log_loss__pruned_5": [],
+                "mutual_info": [],
+                "mutual_info__pruned_3": [],
+                "mutual_info__pruned_5": [],
+                "js": [
+                    "analcatdata_boxing2"
+                ],
+                "js__pruned_3": [
+                    "analcatdata_boxing2"
+                ],
+                "js__pruned_5": [
+                    "analcatdata_boxing2"
+                ],
+                "brier": [],
+                "brier__pruned_3": [],
+                "brier__pruned_5": [],
+                "gini+js": [],
+                "gini+js__pruned_3": [],
+                "gini+js__pruned_5": [],
+                "gini+mutual_info": [],
+                "gini+mutual_info__pruned_3": [],
+                "gini+mutual_info__pruned_5": [],
+                "gini+brier": [],
+                "gini+brier__pruned_3": [],
+                "gini+brier__pruned_5": []
+            },
+            "gaussian": {
+                "gini": [
+                    "allhyper"
+                ],
+                "gini__pruned_3": [
+                    "allhyper"
+                ],
+                "gini__pruned_5": [
+                    "allhyper"
+                ],
+                "log_loss": [],
+                "log_loss__pruned_3": [],
+                "log_loss__pruned_5": [],
+                "soft_gini": [
+                    "allhyper"
+                ],
+                "soft_gini__pruned_3": [
+                    "allhyper"
+                ],
+                "soft_gini__pruned_5": [
+                    "allhyper"
+                ],
+                "soft_log_loss": [],
+                "soft_log_loss__pruned_3": [],
+                "soft_log_loss__pruned_5": [],
+                "mutual_info": [],
+                "mutual_info__pruned_3": [],
+                "mutual_info__pruned_5": [],
+                "js": [
+                    "allhyper"
+                ],
+                "js__pruned_3": [
+                    "allhyper"
+                ],
+                "js__pruned_5": [
+                    "allhyper"
+                ],
+                "brier": [
+                    "allhyper"
+                ],
+                "brier__pruned_3": [
+                    "allhyper"
+                ],
+                "brier__pruned_5": [
+                    "allhyper"
+                ],
+                "gini+js": [
+                    "allhyper"
+                ],
+                "gini+js__pruned_3": [
+                    "allhyper"
+                ],
+                "gini+js__pruned_5": [
+                    "allhyper"
+                ],
+                "gini+mutual_info": [],
+                "gini+mutual_info__pruned_3": [],
+                "gini+mutual_info__pruned_5": [],
+                "gini+brier": [
+                    "allhyper"
+                ],
+                "gini+brier__pruned_3": [
+                    "allhyper"
+                ],
+                "gini+brier__pruned_5": [
+                    "allhyper"
+                ]
+            },
+            "rf": {
+                "gini": [],
+                "gini__pruned_3": [],
+                "gini__pruned_5": [],
+                "log_loss": [],
+                "log_loss__pruned_3": [],
+                "log_loss__pruned_5": [],
+                "soft_gini": [],
+                "soft_gini__pruned_3": [],
+                "soft_gini__pruned_5": [],
+                "soft_log_loss": [],
+                "soft_log_loss__pruned_3": [],
+                "soft_log_loss__pruned_5": [],
+                "mutual_info": [],
+                "mutual_info__pruned_3": [],
+                "mutual_info__pruned_5": [],
+                "js": [],
+                "js__pruned_3": [],
+                "js__pruned_5": [],
+                "brier": [],
+                "brier__pruned_3": [],
+                "brier__pruned_5": [],
+                "gini+js": [],
+                "gini+js__pruned_3": [],
+                "gini+js__pruned_5": [],
+                "gini+mutual_info": [],
+                "gini+mutual_info__pruned_3": [],
+                "gini+mutual_info__pruned_5": [],
+                "gini+brier": [],
+                "gini+brier__pruned_3": [],
+                "gini+brier__pruned_5": []
+            },
+            "svm": {
+                "gini": [
+                    "backache",
+                    "breast_cancer",
+                    "dis",
+                    "hypothyroid",
+                    "lupus"
+                ],
+                "gini__pruned_3": [
+                    "backache",
+                    "breast_cancer",
+                    "dis",
+                    "hypothyroid",
+                    "lupus"
+                ],
+                "gini__pruned_5": [
+                    "backache",
+                    "breast_cancer",
+                    "dis",
+                    "hypothyroid",
+                    "lupus"
+                ],
+                "log_loss": [
+                    "breast_cancer",
+                    "dis",
+                    "hypothyroid",
+                    "lupus"
+                ],
+                "log_loss__pruned_3": [
+                    "breast_cancer",
+                    "dis",
+                    "hypothyroid",
+                    "lupus"
+                ],
+                "log_loss__pruned_5": [
+                    "breast_cancer",
+                    "dis",
+                    "hypothyroid",
+                    "lupus"
+                ],
+                "soft_gini": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "soft_gini__pruned_3": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "soft_gini__pruned_5": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "soft_log_loss": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "soft_log_loss__pruned_3": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "soft_log_loss__pruned_5": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "mutual_info": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "mutual_info__pruned_3": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "mutual_info__pruned_5": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "js": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "js__pruned_3": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "js__pruned_5": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "brier": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "brier__pruned_3": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "brier__pruned_5": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "gini+js": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "gini+js__pruned_3": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "gini+js__pruned_5": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "gini+mutual_info": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "gini+mutual_info__pruned_3": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "gini+mutual_info__pruned_5": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "gini+brier": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "gini+brier__pruned_3": [
+                    "breast_cancer",
+                    "lupus"
+                ],
+                "gini+brier__pruned_5": [
+                    "breast_cancer",
+                    "lupus"
+                ]
+            },
+            "knn": {
+                "gini": [],
+                "gini__pruned_3": [],
+                "gini__pruned_5": [],
+                "log_loss": [],
+                "log_loss__pruned_3": [],
+                "log_loss__pruned_5": [],
+                "soft_gini": [],
+                "soft_gini__pruned_3": [],
+                "soft_gini__pruned_5": [],
+                "soft_log_loss": [],
+                "soft_log_loss__pruned_3": [],
+                "soft_log_loss__pruned_5": [],
+                "mutual_info": [],
+                "mutual_info__pruned_3": [],
+                "mutual_info__pruned_5": [],
+                "js": [],
+                "js__pruned_3": [],
+                "js__pruned_5": [],
+                "brier": [],
+                "brier__pruned_3": [],
+                "brier__pruned_5": [],
+                "gini+js": [],
+                "gini+js__pruned_3": [],
+                "gini+js__pruned_5": [],
+                "gini+mutual_info": [],
+                "gini+mutual_info__pruned_3": [],
+                "gini+mutual_info__pruned_5": [],
+                "gini+brier": [],
+                "gini+brier__pruned_3": [],
+                "gini+brier__pruned_5": []
+            },
+            "mlp": {
+                "gini": [
+                    "dis"
+                ],
+                "gini__pruned_3": [
+                    "dis"
+                ],
+                "gini__pruned_5": [
+                    "dis"
+                ],
+                "log_loss": [
+                    "dis"
+                ],
+                "log_loss__pruned_3": [
+                    "dis"
+                ],
+                "log_loss__pruned_5": [
+                    "dis"
+                ],
+                "soft_gini": [
+                    "dis"
+                ],
+                "soft_gini__pruned_3": [
+                    "dis"
+                ],
+                "soft_gini__pruned_5": [
+                    "dis"
+                ],
+                "soft_log_loss": [
+                    "dis"
+                ],
+                "soft_log_loss__pruned_3": [
+                    "dis"
+                ],
+                "soft_log_loss__pruned_5": [
+                    "dis"
+                ],
+                "mutual_info": [
+                    "dis"
+                ],
+                "mutual_info__pruned_3": [
+                    "dis"
+                ],
+                "mutual_info__pruned_5": [
+                    "dis"
+                ],
+                "js": [
+                    "dis"
+                ],
+                "js__pruned_3": [
+                    "dis"
+                ],
+                "js__pruned_5": [
+                    "dis"
+                ],
+                "brier": [
+                    "dis"
+                ],
+                "brier__pruned_3": [
+                    "dis"
+                ],
+                "brier__pruned_5": [
+                    "dis"
+                ],
+                "gini+js": [
+                    "dis"
+                ],
+                "gini+js__pruned_3": [
+                    "dis"
+                ],
+                "gini+js__pruned_5": [
+                    "dis"
+                ],
+                "gini+mutual_info": [
+                    "dis"
+                ],
+                "gini+mutual_info__pruned_3": [
+                    "dis"
+                ],
+                "gini+mutual_info__pruned_5": [
+                    "dis"
+                ],
+                "gini+brier": [
+                    "dis"
+                ],
+                "gini+brier__pruned_3": [
+                    "dis"
+                ],
+                "gini+brier__pruned_5": [
+                    "dis"
+                ]
+            }
+        }
+    }
+}

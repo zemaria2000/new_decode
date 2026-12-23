@@ -1,0 +1,20 @@
+\begin{table*}[htbp]
+\centering
+\caption{Per-teacher tree complexity reported as Mean Nodes (Mean Max Depth) for DECODE, DECODE-OPT, and unconstrained DECODE-UNL$^\star$ ($\text{max\_depth}=25$), together with the size blowup ratio (UNL$^\star$/OPT) and paired expanded-set and decision-boundary fidelity gains from removing the depth cap. The Average row aggregates independent dataset-level means ($N=70$) for consistency with Table~\ref{tab:tree_complexity_summary}.}
+\label{tab:teacher_adaptive_complexity}
+\begin{tabular}{lcccccc}
+\toprule
+Teacher ($n$) & DECODE & DECODE-OPT & DECODE-UNL$^\star$ & Size Ratio & $\Delta$ Exp. & $\Delta$ Bnd. \\
+ & Nodes (Depth) & Nodes (Depth) & Nodes (Depth) & (UNL$^\star$/OPT) & (pp) & (pp) \\
+\midrule
+GaussianNB (70) & $143.9$ ($7.00$) & $297.3$ ($8.59$) & $2{,}384.5$ ($19.91$) & $8.0\times$ & $+1.15$ & $+8.47$ \\
+RF (70) & $150.1$ ($6.94$) & $302.4$ ($8.36$) & $2{,}255.0$ ($18.19$) & $7.5\times$ & $+0.98$ & $+5.38$ \\
+SVM (57) & $178.5$ ($6.99$) & $421.0$ ($8.67$) & $3{,}236.0$ ($19.31$) & $7.7\times$ & $+1.32$ & $+8.34$ \\
+LogReg (70) & $186.1$ ($6.93$) & $472.5$ ($8.81$) & $3{,}871.7$ ($18.86$) & $8.2\times$ & $+1.58$ & $+7.63$ \\
+MLP (70) & $201.2$ ($7.00$) & $542.6$ ($9.03$) & $5{,}288.8$ ($21.19$) & $9.7\times$ & $+1.99$ & $+9.28$ \\
+KNN (70) & $197.4$ ($7.00$) & $549.3$ ($8.84$) & $5{,}622.7$ ($22.05$) & $10.2\times$ & $+1.74$ & $+8.83$ \\
+\midrule
+\textbf{Average (70)} & $\mathbf{176.0}$ ($\mathbf{6.98}$) & $\mathbf{430.9}$ ($\mathbf{8.72}$) & $\mathbf{3{,}810.5}$ ($\mathbf{19.97}$) & $\mathbf{8.8\times}$ & $\mathbf{+1.46}$ & $\mathbf{+7.98}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

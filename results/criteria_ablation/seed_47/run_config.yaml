@@ -1,0 +1,30 @@
+seed: 47
+criteria:
+- gini
+- log_loss
+- soft_gini
+- soft_log_loss
+- mutual_info
+- js
+- brier
+- gini+js
+- gini+mutual_info
+- gini+brier
+fixed_constraints:
+  max_depth: 7
+  prune_depths:
+  - 3
+  - 5
+  imp_threshold: 1.0e-05
+  min_impurity_decrease: 1.0e-05
+  min_samples_split: 2
+  alpha: 0.5
+  adaptive: true
+  n_steps: auto
+  class_weights: null
+evaluation_suites:
+- real_perf_metrics.csv
+- real_xai_metrics.csv
+- sobol_xai_metrics.csv
+- neighbour_fid_metrics.csv
+- complexity_metrics.csv
